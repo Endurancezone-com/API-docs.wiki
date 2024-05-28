@@ -1,3 +1,6 @@
+[[_TOC_]]
+
+
 # Endurance Zone API
 
 ## Overview of the API
