@@ -17,7 +17,7 @@ The Endurance Zone API is available in both our staging and production environme
 
 | Environment       | URL													   |
 | ----------        | -------------											   |  
-| Test              | [https://api.test.myezrewards.com/swagger](https://api.test.myezrewards.com/swagger) |
-| Production        | [https://api.myezrewards.com/swagger](https://api.myezrewards.com/swagger)       |
+| Test              | [https://api.test.myezrewards.com/swagger](https://api.test.myezrewards.com/swagger/index.html?urls.primaryName=v2) |
+| Production        | [https://api.myezrewards.com/swagger](https://api.myezrewards.com/swagger/index.html?urls.primaryName=v2)       |
 
 Where ```version``` is the version of the API that you wish to access (currently v2). Access to the API must be made using TLS1.2 (less secure versions of TLS are not supported). Calls made over plain HTTP will fail.
