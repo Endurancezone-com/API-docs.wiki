@@ -9,11 +9,19 @@ Endpoints will return a ```401``` status code if the API Key provided is missing
 
 See below for an example of an API key being used
 
+### Curl
 ````
-curl --location 'https://api.test.myezrewards.com/v1/members/' \
---header 'apikey: {APIKEY}' \
---header 'Content-Type: application/json' \
---data-raw '{
-    "EmailAddress": "test@test.com",
-    "Type": "Lookup"
-}````
+curl --location 'https://api.test.myezrewards.com/v2/lookupmember?EmailAddress=EMAILADDRESS' \
+--header 'apikey: ••••••' \
+--data ''
+````
+
+
+### HTTP
+
+````
+GET /v2/lookupmember?EmailAddress=EMAILADDRESS HTTP/1.1
+Host: api.test.myezrewards.com
+apikey: ••••••
+
+````
