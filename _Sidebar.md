@@ -4,4 +4,8 @@
     * [Authorisation](Authorisation_v1)
     * [End Points](Version-1)
       * [Create New member](Version-1#create-new-member)
+      * [Renew Member](VVersion-1#renew-member)
+      * [Manage Member](Version-1#manage-member)
+      * [Cancel Member](Version-1#cancel-member)
+      * [Lookup Member](Version-1#lookup-member)
   * [V2](Version-1)
