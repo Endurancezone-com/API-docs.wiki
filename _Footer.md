@@ -1,1 +1,6 @@
-<p style="text-align:center;white-space:pre-wrap;" class=""><a href="/terms-and-conditions"><span class="sqsrte-text-color--black"><strong>Terms and Conditions</strong></span></a><span class="sqsrte-text-color--black"><strong>        </strong></span><a href="/privacy-policy"><span class="sqsrte-text-color--black"><strong>Privacy Policy</strong></span></a><span class="sqsrte-text-color--black"><strong>        </strong></span><a href="/acceptable-use-policy"><span class="sqsrte-text-color--black"><strong>Acceptable Use Policy</strong></span></a><span class="sqsrte-text-color--black"><strong>        </strong></span><a href="cookie-policy"><span class="sqsrte-text-color--black"><strong>Cookie Policy</strong></span></a></p>
+
+
+[Terms and Conditions](https://www.endurancezone.com/terms-and-conditions) |
+[Privacy Policy](https://www.endurancezone.com/privacy-policy) |
+[Acceptable Use Policy](https://www.endurancezone.com/acceptable-use-policy) |
+[Cookie Policy](https://www.endurancezone.com/cookie-policy)
