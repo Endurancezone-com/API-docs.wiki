@@ -1,39 +1,5 @@
-[[_TOC_]]
+# Endurance Zone API - Version 1
 
-
-# Endurance Zone API
-
-## Overview of the API
-
-The Endurance Zone API is intended for developers who want to write applications that interact with Endurance Zone. Below is a description of some of the basic concepts of the API and an overview of the different endpoints that the API supports.
-
-## Accessing the API
-
-The Endurance Zone API is available in both our staging and production environments:
-
-| Environment       | URL													   |
-| ----------        | -------------											   |  
-| Test              | https://api.test.myezrewards.com/{version}/{endpoint} |
-| Production        | https://api.myezrewards.com/{version}/{endpoint}         |
-
-### Swagger Documents
-
-| Environment       | URL													   |
-| ----------        | -------------											   |  
-| Test              | [https://api.test.myezrewards.com/swagger](https://api.test.myezrewards.com/swagger) |
-| Production        | [https://api.myezrewards.com/swagger](https://api.myezrewards.com/swagger)       |
-
-Where ```version``` is the version of the API that you wish to access (currently v1). Access to the API must be made using TLS1.2 (less secure versions of TLS are not supported). Calls made over plain HTTP will fail.
-
-**Current API Version**: v1
-
-## Authorisation
-
-In order to use the Endurance Zone API your application will need a valid API key. For security reasons different keys are required for different environments.
-
-The API key should be used in all calls to the API by providing it in the ```ApiKey``` header.
-
-Endpoints will return a ```401``` status code if the API Key provided is missing, invalid or expired.  
 
 ## Endpoints
 
