@@ -1,5 +1,4 @@
-* [Introduction](Home)
-* [Endurance Zone Admin Api](Endurance-Zone-Admin-API)
+* [Endurance Zone Admin Api](Home)
   * [V1](Version-1)
     * [Authorisation](Authorisation-v1)
     * [End Points](Version-1)
