@@ -41,11 +41,13 @@ A successful response looks like:
 ```json
 {
     "id": 15140131,
-    "url": "https://test.myezrewards.com/sport80?iframe=4a73bchuqo5k5qh",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "level": "Basic",
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com"
+    "emailAddress": "test@endurancezone.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```

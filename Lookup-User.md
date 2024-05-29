@@ -27,7 +27,9 @@ A typical response would be:
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",
-    "emailAddress": "newone@test.com"
+    "emailAddress": "newone@test.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```
 
@@ -55,12 +57,14 @@ A typical response would be:
 {
     "id": 15006401,
     "joinDate": "2023-12-06",
-    "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "memberLevel": "Basic",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "level": "Basic",
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",
-    "emailAddress": "newone@test.com"
+    "emailAddress": "newone@test.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```
 

@@ -27,20 +27,24 @@ A typical response would be:
 ```json
 [{
     "id": 15140131,
-    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "level": "Basic",
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com"
+    "emailAddress": "test@endurancezone.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 },
 {
     "id": 15140132,
-    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "level": "Basic",
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Cancelled",
-    "emailAddress": "test2@endurancezone.com"
+    "emailAddress": "test2@endurancezone.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }]
 ```
