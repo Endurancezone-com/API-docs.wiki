@@ -9,12 +9,12 @@ A new user is created by POSTing the following JSON body to the endpoint:
     HTTP - 400 - The payload sent is not correct or valid
 ````
 
-```[POST] /v2/users/```
+`[POST] /v2/users/`
 
 ````json
 {
     "emailAddress": "email@endurancezone.com",
-    "partnerMemberId" : "id",
+    "partnerMemberId" : "your-identifier",
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
@@ -33,8 +33,14 @@ A new user is created by POSTing the following JSON body to the endpoint:
 
 A successful response looks like:
 
+` HTTP/1.1 201 Created`
+
+`Location: https://api.myezrewards.com/v2/users/15140131`
+
 ```json
 {
+    "id": 15140131,
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "identifier": 15140131,
     "url": "https://test.myezrewards.com/client?iframe=4a73bchuqo5k5qh",
     "level": "Basic",

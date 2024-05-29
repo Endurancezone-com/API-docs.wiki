@@ -20,7 +20,7 @@ Managing members would typically be used to upgrade or downgrade a User level i.
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 
-```[PATCH] /v2/users/?emailAddress={{emailAddress}}```
+```[PATCH] /v2/users/{{id}}```
 
 Managing a membership by PATCHing the following JSON body to the endpoint:
 
@@ -30,8 +30,8 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
-    "memberLevel" :"Basic",
-    "partnerMemberId" : 1234
+    "level" :"Basic",
+    "partnerMemberId" : "identifier"
 }
 ````
 
@@ -42,25 +42,20 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
 | FirstName       | User first name                |
 | LastName        | User last name                                                    |
 | Country         |  Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe```, ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding    |
-| level     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
+| Level     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
 A successful response looks like:
 
 ````json
 {
-    "ResultDetails": "User details updated successfully",
-    "User": {
-        "RenewalDate": "2025-05-27",
-        "JoinDate": "2024-04-25",
-        "loginUrl": "https://test.myezrewards.com/slug?iframe=vgnppl6vhJpUq1q2EaPV",
-        "level": "Basic",
-        "LastName": "lastName",
-        "Status": "Active",
-        "FirstName": "FirstName",
-        "EmailAddress": "email@email.com",
-        "Identifier": 15006401,
-        "country": "UK",
-        "partnerMemberId": "your-identifier"
-    }
+    "id": 15140131,
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "level": "Basic",
+    "firstName": "FirstName",
+    "lastName": "LastName",
+    "status": "Active",
+    "emailAddress": "test@endurancezone.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ````
