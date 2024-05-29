@@ -1,11 +1,11 @@
 ### Create new member
 
-A new member is created by POSTing to the following JSON body to the endpoint: 
+A new member is created by POSTing the following JSON body to the endpoint: 
 
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull creation of a new member
+    HTTP - 201 - Successful creation of a new member
     HTTP - 400 - The payload sent is not correct or valid
 ````
 ```[POST] /v2/member```
