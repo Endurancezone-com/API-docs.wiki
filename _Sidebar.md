@@ -11,8 +11,6 @@
     * [Authorisation](Authorisation-v2)
     * [End Points](Version-2)
       * [Create New member](Create-New-Member)
-      * [Renew Member](Renew-Member)
-      * [Extend Member](Extend-Member)
       * [Manage Member](Manage-Member)
       * [Cancel Member](Cancel-Member)
       * [Lookup Member](Lookup-Member)
