@@ -9,7 +9,7 @@ To cancel a user use the following endpoint and json fields must be specified to
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Successful creation of a new user
+    HTTP - 200 - Successful cancellation of a new user
     HTTP - 400 - The user could not be cancelled
     HTTP - 404 - User Id supplied could not be found
 ````
@@ -30,9 +30,9 @@ A successful response looks like:
         "JoinDate": "2024-05-28",
         "loginUrl": "",
         "level": "Basic",
-        "LastName": "YtKxlpbKzjkqHy38VoO4",
+        "LastName": "lastName",
         "Status": "Cancelled",
-        "FirstName": "YtKxlpbKzjkqHy38VoO4",
+        "FirstName": "FirstName",
         "EmailAddress": "ytkxlpbkzjkqhy38voo4@endurancezone.com_cancelled",
         "Id": 15140134
     }

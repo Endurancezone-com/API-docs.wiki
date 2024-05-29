@@ -1,5 +1,5 @@
 
-# Authorisation
+# Authorization
 
 In order to use the Endurance Zone API your application will need a valid API key. For security reasons different keys are required for different environments.
 
@@ -9,8 +9,9 @@ Endpoints will return a ```401``` status code if the API Key provided is missing
 
 See below for an example of an API key being used
 
-### Curl
-````
+## Curl
+
+````text
 curl --location 'https://api.test.myezrewards.com/v1/members/' \
 --header 'apikey: {APIKEY}' \
 --header 'Content-Type: application/json' \
@@ -21,9 +22,9 @@ curl --location 'https://api.test.myezrewards.com/v1/members/' \
 ````
 
 
-### HTTP
+## HTTP
 
-````
+````text
 POST /v1/members/ HTTP/1.1
 Host: api.test.myezrewards.com
 apikey: {APIKEY}

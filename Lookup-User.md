@@ -27,7 +27,9 @@ A typical response would be:
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",
-    "emailAddress": "newone@test.com"
+    "emailAddress": "newone@test.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```
 
@@ -59,6 +61,8 @@ A typical response would be:
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",
-    "emailAddress": "newone@test.com"
+    "emailAddress": "newone@test.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```

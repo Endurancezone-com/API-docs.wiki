@@ -5,18 +5,18 @@ Use the following endpoint and form fields to retrieve information related to a 
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Succesfull lookup and find of members details
+    HTTP - 200 - Successful lookup and find of members details
     HTTP - 404 - No members found with the search criteria
     HTTP - 400 - Page size too large
 ````
 
 ```[GET] /users/{{level}}/level```
 
-| Route Paremeter        | Description               |
+| Route Parameter        | Description               |
 | ----------        | -------------               |
 | level      | Acceptable values are: ````Basic````, ````Basic Plus````, ````Premium````, ````Premium Plus````|
 
-| Query String Paremeter        | Description               |
+| Query String Parameter        | Description               |
 | ----------        | -------------               |
 | page      | Optional - defaults to 0|
 | pageSize     | Optional - defaults to 100, maximum page size 1000 |
@@ -38,7 +38,9 @@ A typical response would be:
     "Status": "Active",
     "FirstName": "FirstName",
     "EmailAddress": "newone@test.com",
-    "Id": 15006401
+    "Id": 15006401,
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 },
 {
     "RenewalDate": "2024-12-05",
@@ -51,7 +53,9 @@ A typical response would be:
     "Status": "Active",
     "FirstName": "FirstName",
     "EmailAddress": "newone@test.com",
-    "Id": 15006401
+    "Id": 15006401,
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ]
 

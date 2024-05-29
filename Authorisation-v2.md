@@ -1,5 +1,5 @@
 
-# Authorisation
+# Authorization
 
 In order to use the Endurance Zone API your application will need a valid API key to create a Bearer Token, which can then be used for all Api Calls. For security reasons different keys are required for different environments.
 

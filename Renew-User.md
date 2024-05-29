@@ -5,7 +5,7 @@ Renewing a subscription will set the renewal date to one year from the current d
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Succesfull renewal
+    HTTP - 200 - Successful renewal
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 
@@ -37,11 +37,11 @@ A successful response looks like:
         "RenewalDate": "2025-05-27",
         "API": "Members",
         "JoinDate": "2024-04-25",
-        "loginUrl": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
+        "loginUrl": "https://test.myezrewards.com/slug?iframe=vgnppl6vhJpUq1q2EaPV",
         "level": "Basic",
-        "LastName": "LASTNAME",
+        "LastName": "lastName",
         "Status": "Active",
-        "FirstName": "FIRSTNAME",
+        "FirstName": "firstName",
         "EmailAddress": "EMAIL@endurancezone.com",
         "Id": 15006401
     }

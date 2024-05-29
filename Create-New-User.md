@@ -31,18 +31,16 @@ A new user is created by POSTing the following JSON body to the endpoint:
 | Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding   |
 | level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
-All fields are required.
-
 A successful response looks like:
 
 ```json
 {
     "id": 15140131,
-    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "url": "https://test.myezrewards.com/client?iframe=4a73bchuqo5k5qh",
     "level": "Basic",
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com"
+    "emailAddress": "test@endurancezone.com"
 }
 ```

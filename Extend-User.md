@@ -5,13 +5,13 @@ Extend a membership will set the renewal date to one year from the current date 
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Succesfull renewal
+    HTTP - 200 - Successful renewal
     HTTP - 404 - User Id supplied could not be found
 ````
 
 ```[PATCH] /v2/renew/{{memberId}}}```
 
-| Route Paremeter        | Description               |
+| Route Parameter        | Description               |
 | ----------        | -------------               |
 | memberId      | The Id of the user - use lookup Apis, to get User Id|
 
@@ -38,12 +38,12 @@ A successful response looks like:
         "RenewalDate": "2025-05-27",
         "API": "Members",
         "JoinDate": "2024-04-25",
-        "loginUrl": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
+        "loginUrl": "https://test.myezrewards.com/slug??iframe=vgnppl6vhJpUq1q2EaPV",
         "level": "Basic",
-        "LastName": "LASTNAME",
+        "LastName": "lastName",
         "Status": "Active",
-        "FirstName": "FIRSTNAME",
-        "EmailAddress": "EMAIL@endurancezone.com",
+        "FirstName": "FirstName",
+        "EmailAddress": "email@endurancezone.com",
         "Id": 15006401
     }
 }

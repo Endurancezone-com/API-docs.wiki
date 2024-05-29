@@ -7,7 +7,7 @@ When a user manage request is received, if a user exists with a matching login, 
 
 - First Name
 - Last Name
-- level
+- Level
 - Email address
   
 Managing members would typically be used to upgrade or downgrade a User level i.e. Basic -> Premium, Premium -> Premium Plus, Premium -> Basic etc…
@@ -52,12 +52,12 @@ A successful response looks like:
     "User": {
         "RenewalDate": "2025-05-27",
         "JoinDate": "2024-04-25",
-        "loginUrl": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
+        "loginUrl": "https://test.myezrewards.com/slug?iframe=vgnppl6vhJpUq1q2EaPV",
         "level": "Basic",
-        "LastName": "LASTNAME",
+        "LastName": "lastName",
         "Status": "Active",
-        "FirstName": "FIRSTNAME",
-        "EmailAddress": "email@emai.com",
+        "FirstName": "FirstName",
+        "EmailAddress": "email@email.com",
         "Id": 15006401
     }
 }
