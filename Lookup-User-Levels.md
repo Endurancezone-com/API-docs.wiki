@@ -1,6 +1,6 @@
-### Lookup member
+### Lookup user
 
-Use the following endpoint and form fields to retrieve information related to a specific member. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the member that is being looked up.
+Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
 
 
 #### HTTP Response Values
@@ -11,7 +11,7 @@ Use the following endpoint and form fields to retrieve information related to a 
     HTTP - 400 - Page size too large
 ````
 
-```[GET] /lookupmember/level/{{level}}```
+```[GET] /users/{{level}}/level```
 
 | Route Paremeter        | Description															|
 | ----------        | -------------															|
@@ -30,8 +30,7 @@ A typical response would be:
     "RenewalDate": "2024-12-05",
     "API": "Members",
     "JoinDate": "2023-12-06",
-    "ResultDetails": "Lookup Results",
-    "Result": "200-OK",
+
     "Identifier": 8791480,
     "MemberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "MemberLevel": "Basic",
@@ -45,8 +44,6 @@ A typical response would be:
     "RenewalDate": "2024-12-05",
     "API": "Members",
     "JoinDate": "2023-12-06",
-    "ResultDetails": "Lookup Results",
-    "Result": "200-OK",
     "Identifier": 8791480,
     "MemberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "MemberLevel": "Basic",

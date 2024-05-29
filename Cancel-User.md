@@ -1,14 +1,14 @@
-### Cancel member
+### Cancel user
 
-To cancel a member use the following endpoint and json fields. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the member that should be cancelled.
+To cancel a user use the following endpoint and json fields. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that should be cancelled.
 
-```[POST] /v2/CancelMember```
+```[POST] /v2/users/Cancel```
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull creation of a new member
+    HTTP - 200 - Succesfull creation of a new user
     HTTP - 400 - The payload sent is not correct or valid
-    HTTP - 404 - Either the email address or the Partner Member Id used could not be found
+    HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 Canceling a membership  by POSTINGing to the following JSON body to the endpoint: 
 ````
@@ -19,22 +19,20 @@ Canceling a membership  by POSTINGing to the following JSON body to the endpoint
 ````
 | Field        | Description															|
 | ----------        | -------------															|
-| EmailAddress      | Member's email address												|
-| PartnerMemberId   | Your unique identifier for this member	                            |
+| EmailAddress      | User's email address												|
+| PartnerMemberId   | Your unique identifier for this user	                            |
 
 
 A successful response looks like: 
 
 ```
 {
-    "ResultDetails": "Member subscription cancelled successfully",
+    "ResultDetails": "User subscription cancelled successfully",
     "MemberUrl": "200-OK",
-    "Member": {
+    "User": {
         "RenewalDate": "2025-05-27",
         "API": "Members",
         "JoinDate": "2024-05-28",
-        "ResultDetails": "Lookup Results",
-        "Result": "200-OK",
         "MemberURL": "",
         "MemberLevel": "Basic",
         "LastName": "YtKxlpbKzjkqHy38VoO4",
@@ -47,20 +45,20 @@ A successful response looks like:
 ```
 
 
-### Cancel member By Member Id
+### Cancel user By User Id
 
-```[PATCH] /v2/CancelMember/member/{{memberId}}```
+```[PATCH] /v2/users/{{userId}}/cancel```
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Successful creation of a new member
-    HTTP - 400 - The member could not be cancelled
-    HTTP - 404 - Member Id supplied could not be found
+    HTTP - 200 - Successful creation of a new user
+    HTTP - 400 - The user could not be cancelled
+    HTTP - 404 - User Id supplied could not be found
 ````
 
 | Route Parameter        | Description															|
 | ----------        | -------------															|
-| memberId      | Member's Id, can be retrieved from look up Apis - Required										|
+| memberId      | User's Id, can be retrieved from look up Apis - Required										|
 
 
 
@@ -68,14 +66,12 @@ A successful response looks like:
 
 ```
 {
-    "ResultDetails": "Member subscription cancelled successfully",
+    "ResultDetails": "User subscription cancelled successfully",
     "MemberUrl": "200-OK",
-    "Member": {
+    "User": {
         "RenewalDate": "2025-05-27",
         "API": "Members",
         "JoinDate": "2024-05-28",
-        "ResultDetails": "Lookup Results",
-        "Result": "200-OK",
         "MemberURL": "",
         "MemberLevel": "Basic",
         "LastName": "YtKxlpbKzjkqHy38VoO4",
