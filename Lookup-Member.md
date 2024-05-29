@@ -6,7 +6,7 @@ Use the following endpoint and form fields to retrieve information related to a 
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull lookup and find of members details
+    HTTP - 200 - Successful lookup of members details
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
@@ -21,15 +21,13 @@ Use the following endpoint and form fields to retrieve information related to a 
 A typical response would be:
 ```
 {
-    "Id": 15006401,
-    "RenewalDate": "2024-12-05",
-    "JoinDate": "2023-12-06",
-    "ResultDetails": "Lookup Results",
-    "MemberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "MemberLevel": "Basic",
-    "LastName": "LastName",
-    "Status": "Active",
-    "FirstName": "FirstName",
-    "EmailAddress": "newone@test.com"
+    "id": 15006401,
+    "joinDate": "2023-12-06",
+    "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "memberLevel": "Basic",
+    "lastName": "LastName",
+    "status": "Active",
+    "firstName": "FirstName",
+    "emailAddress": "newone@test.com"
 }
 ```
