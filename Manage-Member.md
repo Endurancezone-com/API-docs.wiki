@@ -19,18 +19,17 @@ Managing members would typically be used to upgrade or downgrade a Member level 
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
-```[PATCH] /v2/members```
+```[PATCH] /v2/members/{{memberId}}```
 
 Managing a membership is updated by PATCHing to the following JSON body to the endpoint: 
 
 ````
 {
-    "emailAddress": "7gvcwltsco77jvevl3h9@endurancezone.com",
-    "firstName" : "FIRSTNAME",
-    "lastName" : "{{randomString}}",
+    "emailAddress": "test@endurancezone.com",
+    "firstName" : "FirstName",
+    "lastName" : "LastName",
     "country" :"UK",
     "memberLevel" :"Basic",
-    "newEmailAddress": "{{randomString}}@endurancezone.com",
     "partnerMemberId" : ID
 }
 ````
@@ -43,22 +42,16 @@ Managing a membership is updated by PATCHing to the following JSON body to the e
 | LastName        | Member last name                                                    |
 | Country         |  Acceptable values are: ```USA```,```UK```,```Canada```,```Europe```,```Mexico```,```Australia```,```New Zealand```,```Africa```,```India```,```Dubai```,```Austria```,```Belgium```,```Bulgaria```,```Switzerland```,```Germany```,```Denmark```,```Spain```,```France```,```Ireland```,```Italy```,```Luxembourg```,```Monaco```,```Netherlands```,```Norway```,```Sweden```,```Singapore```,```South Africa```,```UAE```    -      *additional countries can be enabled as part of the onboarding				|
 | MemberLevel     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
-| NewEmailAddress | New email address                                                   |
-
-If you wish to change the email address of a member, the new email address should be added as an optional parameter titled ‘NewEmailAddress’. FirstName, LastName and MemberLevel can be changed directly in the submitted parameters.
 
 A successful response looks like: 
 
 ````
 {
     "ResultDetails": "Member details updated successfully",
-    "Result": "200-OK",
     "Member": {
         "RenewalDate": "2025-05-27",
-        "API": "Members",
         "JoinDate": "2024-04-25",
         "ResultDetails": "Lookup Results",
-        "Result": "200-OK",
         "MemberURL": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
         "MemberLevel": "Basic",
         "LastName": "LASTNAME",
