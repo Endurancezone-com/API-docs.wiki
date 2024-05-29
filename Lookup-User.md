@@ -33,13 +33,13 @@ A typical response would be:
 }
 ```
 
-## Lookup user by Id
+## Lookup user by identifier
 
-Use the following endpoint and form fields to retrieve information related to a specific user. userId  must be specified to identify the user that is being looked up.
+Use the following endpoint to retrieve information related to a specific user. `identifier` must be specified to identify the user that is being looked up.
 
 ## HTTP Response Values (Lookup user by Id)
 
-````json
+````text
     200 - Successful lookup of members details
     404 - Either the email address or the Partner User Id used could not be found
 ````
