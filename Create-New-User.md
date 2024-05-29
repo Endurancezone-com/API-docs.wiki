@@ -17,7 +17,7 @@ A new user is created by POSTing the following JSON body to the endpoint:
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
-    "memberLevel" :"Basic"
+    "level" :"Basic"
 }
 ````
 
