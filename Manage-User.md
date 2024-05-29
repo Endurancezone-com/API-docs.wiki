@@ -58,7 +58,9 @@ A successful response looks like:
         "Status": "Active",
         "FirstName": "FirstName",
         "EmailAddress": "email@email.com",
-        "Id": 15006401
+        "Id": 15006401,
+        "country": "UK",
+        "partnerMemberId": "your-identifier"
     }
 }
 ````

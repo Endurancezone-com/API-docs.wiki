@@ -41,6 +41,8 @@ A successful response looks like:
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com"
+    "emailAddress": "test@endurancezone.com",
+    "country": "UK",
+    "partnerMemberId": "your-identifier"
 }
 ```
