@@ -1,6 +1,5 @@
 # Endurance Zone API - Version 2
 
-
 ## Endpoints
 
 * Create new user - [POST /v2/users](Create-New-User)

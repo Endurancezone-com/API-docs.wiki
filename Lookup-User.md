@@ -1,8 +1,8 @@
-### Lookup user
+# Lookup user
 
 Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 200 - Successful lookup of members details
@@ -31,11 +31,11 @@ A typical response would be:
 }
 ```
 
-### Lookup user by Id
+## Lookup user by Id
 
 Use the following endpoint and form fields to retrieve information related to a specific user. userId  must be specified to identify the user that is being looked up.
 
-#### HTTP Response Values
+## HTTP Response Values (Lookup user by Id)
 
 ````json
     HTTP - 200 - Successful lookup of members details

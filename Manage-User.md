@@ -1,5 +1,5 @@
 
-### Manage user
+# Manage user
 
 User details can be edited by submitting a request to the manage user endpoint including all required information. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being changed.
 
@@ -12,7 +12,7 @@ When a user manage request is received, if a user exists with a matching login, 
   
 Managing members would typically be used to upgrade or downgrade a User level i.e. Basic -> Premium, Premium -> Premium Plus, Premium -> Basic etc…
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 200 - Successfully updated the supplied user
@@ -31,7 +31,7 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
     "lastName" : "LastName",
     "country" :"UK",
     "memberLevel" :"Basic",
-    "partnerMemberId" : ID
+    "partnerMemberId" : 1234
 }
 ````
 

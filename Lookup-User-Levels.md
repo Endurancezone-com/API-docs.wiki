@@ -1,8 +1,8 @@
-### Lookup user
+# Lookup user
 
 Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 200 - Succesfull lookup and find of members details
@@ -14,7 +14,7 @@ Use the following endpoint and form fields to retrieve information related to a 
 
 | Route Paremeter        | Description               |
 | ----------        | -------------               |
-| level      | Acceptable values are: ````Basic````, ````Basic Plus````, ````Premium````, ````Premium Plus ````          |
+| level      | Acceptable values are: ````Basic````, ````Basic Plus````, ````Premium````, ````Premium Plus````|
 
 | Query String Paremeter        | Description               |
 | ----------        | -------------               |

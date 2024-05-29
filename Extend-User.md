@@ -1,8 +1,8 @@
-### Extend user
+# Extend user
 
 Extend a membership will set the renewal date to one year from the current date and will set the user status to ‘Active’.
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 200 - Succesfull renewal

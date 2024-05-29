@@ -1,8 +1,8 @@
-### Create new user
+# Create new user
 
 A new user is created by POSTing the following JSON body to the endpoint:
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 201 - Successful creation of a new user
