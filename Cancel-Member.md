@@ -53,7 +53,7 @@ A successful response looks like:
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull creation of a new member
+    HTTP - 200 - Successful creation of a new member
     HTTP - 400 - The member could not be cancelled
     HTTP - 404 - Member Id supplied could not be found
 ````
