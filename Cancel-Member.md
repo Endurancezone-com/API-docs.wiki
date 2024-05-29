@@ -54,7 +54,7 @@ A successful response looks like:
 
 ````
     HTTP - 200 - Succesfull creation of a new member
-    HTTP - 400 - The payload sent is not correct or valid
+    HTTP - 400 - The member could not be cancelled
     HTTP - 404 - Member Id supplied could not be found
 ````
 
