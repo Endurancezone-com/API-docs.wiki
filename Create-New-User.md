@@ -9,12 +9,12 @@ A new user is created by POSTing the following JSON body to the endpoint:
     HTTP - 400 - The payload sent is not correct or valid
 ````
 
-```[POST] /v2/users/```
+`[POST] /v2/users/`
 
 ````json
 {
     "emailAddress": "email@endurancezone.com",
-    "partnerMemberId" : "id",
+    "partnerMemberId" : "your-identifier",
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
@@ -31,9 +31,12 @@ A new user is created by POSTing the following JSON body to the endpoint:
 | Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding   |
 | level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
-All fields are required.
 
 A successful response looks like:
+
+` HTTP/1.1 201 Created`
+
+`Location: https://api.myezrewards.com/v2/users/15140131`
 
 ```json
 {

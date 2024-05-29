@@ -1,16 +1,16 @@
 ### Lookup user
 
-Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
+Use the following endpoint and form fields to fetch all users at the specified level.
 
 #### HTTP Response Values
 
 ````text
-    HTTP - 200 - Succesfull lookup and find of members details
-    HTTP - 404 - No members found with the search criteria
+    HTTP - 200 - Successful lookup of members details
+    HTTP - 404 - Level specified was not found
     HTTP - 400 - Page size too large
 ````
 
-```[GET] /users/{{level}}/level```
+`[GET] /v2/users/levels/{{level}}`
 
 | Route Paremeter        | Description               |
 | ----------        | -------------               |
@@ -20,39 +20,27 @@ Use the following endpoint and form fields to retrieve information related to a 
 | ----------        | -------------               |
 | page      | Optional - defaults to 0|
 | pageSize     | Optional - defaults to 100, maximum page size 1000 |
-| Status     | Optional - ````Active````, ````Inactive````, ````Cancelled````, defaults all statuses |
+| Status     | Optional - ````Active````, ````Cancelled````, defaults to all statuses |
 
 A typical response would be:
 
 ```json
-[
-{
-    "RenewalDate": "2024-12-05",
-    "API": "Members",
-    "JoinDate": "2023-12-06",
-
-    "Identifier": 8791480,
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+[{
+    "id": 15140131,
+    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
     "level": "Basic",
-    "LastName": "LastName",
-    "Status": "Active",
-    "FirstName": "FirstName",
-    "EmailAddress": "newone@test.com",
-    "Id": 15006401
+    "firstName": "FirstName",
+    "lastName": "LastName",
+    "status": "Active",
+    "emailAddress": "test@endurancezone.com"
 },
 {
-    "RenewalDate": "2024-12-05",
-    "API": "Members",
-    "JoinDate": "2023-12-06",
-    "Identifier": 8791480,
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "id": 15140132,
+    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
     "level": "Basic",
-    "LastName": "LastName",
-    "Status": "Active",
-    "FirstName": "FirstName",
-    "EmailAddress": "newone@test.com",
-    "Id": 15006401
-}
-]
-
+    "firstName": "FirstName",
+    "lastName": "LastName",
+    "status": "Cancelled",
+    "emailAddress": "test2@endurancezone.com"
+}]
 ```

@@ -7,7 +7,7 @@ When a user manage request is received, if a user exists with a matching login, 
 
 - First Name
 - Last Name
-- level
+- Level
 - Email address
   
 Managing members would typically be used to upgrade or downgrade a User level i.e. Basic -> Premium, Premium -> Premium Plus, Premium -> Basic etc…
@@ -20,7 +20,7 @@ Managing members would typically be used to upgrade or downgrade a User level i.
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 
-```[PATCH] /v2/users/?emailAddress={{emailAddress}}```
+```[PATCH] /v2/users/{{id}}```
 
 Managing a membership by PATCHing the following JSON body to the endpoint:
 
@@ -30,8 +30,8 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
-    "memberLevel" :"Basic",
-    "partnerMemberId" : ID
+    "level" :"Basic",
+    "partnerMemberId" : "identifier"
 }
 ````
 
@@ -42,23 +42,18 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
 | FirstName       | User first name                |
 | LastName        | User last name                                                    |
 | Country         |  Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe```, ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding    |
-| level     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
+| Level     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
 A successful response looks like:
 
 ````json
 {
-    "ResultDetails": "User details updated successfully",
-    "User": {
-        "RenewalDate": "2025-05-27",
-        "JoinDate": "2024-04-25",
-        "loginUrl": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
-        "level": "Basic",
-        "LastName": "LASTNAME",
-        "Status": "Active",
-        "FirstName": "FIRSTNAME",
-        "EmailAddress": "email@emai.com",
-        "Id": 15006401
-    }
+    "id": 15140131,
+    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "level": "Basic",
+    "firstName": "FirstName",
+    "lastName": "LastName",
+    "status": "Active",
+    "emailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com"
 }
 ````
