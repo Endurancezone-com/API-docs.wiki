@@ -35,16 +35,13 @@ All fields are required.
 A successful response looks like:
 ```
 {
-    "ResultDetails": "User created successfully",
-    "MemberUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-       "User": {
-        "MemberURL": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
-        "MemberLevel": "Basic",
-        "LastName": "wZYCtDggWbIIaWFpbeeU",
-        "Status": "Active",
-        "FirstName": "wZYCtDggWbIIaWFpbeeU",
-        "EmailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com",
-        "Id": 15140131
+    "id": 15140131,
+    "memberURL": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "memberLevel": "Basic",
+    "firstName": "wZYCtDggWbIIaWFpbeeU",
+    "lastName": "wZYCtDggWbIIaWFpbeeU",
+    "status": "Active",
+    "emailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com"
     }
 }
 ```
