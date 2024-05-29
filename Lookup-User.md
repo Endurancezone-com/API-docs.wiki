@@ -37,11 +37,11 @@ A typical response would be:
 
 Use the following endpoint to retrieve information related to a specific user. `identifier` must be specified to identify the user that is being looked up.
 
-## HTTP Response Values (Lookup user by Id)
+## HTTP Response Values
 
 ````text
     200 - Successful lookup of members details
-    404 - Either the email address or the Partner User Id used could not be found
+    404 - The identifier for the user could not be found
 ````
 
 ```[GET] /v2/users/{{identifier}}```
