@@ -14,14 +14,14 @@ Managing members would typically be used to upgrade or downgrade a Member level 
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesful updated the supplied member
+    HTTP - 200 - Successfully updated the supplied member
     HTTP - 400 - The payload sent is not correct or valid
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
 ```[PATCH] /v2/members/{{memberId}}```
 
-Managing a membership is updated by PATCHing to the following JSON body to the endpoint: 
+Managing a membership by PATCHing the following JSON body to the endpoint: 
 
 ````
 {
