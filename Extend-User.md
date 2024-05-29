@@ -9,11 +9,11 @@ Extend a membership will set the renewal date to one year from the current date 
     HTTP - 404 - User Id supplied could not be found
 ````
 
-```[PATCH] /v2/renew/{{memberId}}}```
+```[PATCH] /v2/renew/{{identifier}}}```
 
 | Route Parameter        | Description               |
 | ----------        | -------------               |
-| memberId      | The Id of the user - use lookup Apis, to get User Id|
+| identifier      | The identifier of the user - use lookup Apis, to get User Id|
 
 Extending a membership is done by PATCHing to the following JSON body to the endpoint:
 
@@ -44,7 +44,7 @@ A successful response looks like:
         "Status": "Active",
         "FirstName": "FirstName",
         "EmailAddress": "email@endurancezone.com",
-        "Id": 15006401
+        "identifier": 15006401
     }
 }
 ```

@@ -35,7 +35,7 @@ A successful response looks like:
 
 ```json
 {
-    "id": 15140131,
+    "identifier": 15140131,
     "url": "https://test.myezrewards.com/client?iframe=4a73bchuqo5k5qh",
     "level": "Basic",
     "firstName": "FirstName",

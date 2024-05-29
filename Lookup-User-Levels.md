@@ -30,7 +30,6 @@ A typical response would be:
     "RenewalDate": "2024-12-05",
     "API": "Members",
     "JoinDate": "2023-12-06",
-
     "Identifier": 8791480,
     "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "level": "Basic",
@@ -38,7 +37,6 @@ A typical response would be:
     "Status": "Active",
     "FirstName": "FirstName",
     "EmailAddress": "newone@test.com",
-    "Id": 15006401,
     "country": "UK",
     "partnerMemberId": "your-identifier"
 },
@@ -53,7 +51,6 @@ A typical response would be:
     "Status": "Active",
     "FirstName": "FirstName",
     "EmailAddress": "newone@test.com",
-    "Id": 15006401,
     "country": "UK",
     "partnerMemberId": "your-identifier"
 }

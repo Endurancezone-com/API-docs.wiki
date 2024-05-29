@@ -43,7 +43,7 @@ A successful response looks like:
         "Status": "Active",
         "FirstName": "firstName",
         "EmailAddress": "EMAIL@endurancezone.com",
-        "Id": 15006401
+        "Identifier": 15006401
     }
 }
 ```

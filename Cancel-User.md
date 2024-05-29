@@ -4,19 +4,19 @@ To cancel a user use the following endpoint and json fields must be specified to
 
 ## Cancel user By User Id
 
-```[PATCH] /v2/users/{{userId}}/cancel```
+```[PATCH] /v2/users/{{identifier}}/cancel```
 
 ## HTTP Response Values
 
 ````text
     HTTP - 200 - Successful cancellation of a new user
     HTTP - 400 - The user could not be cancelled
-    HTTP - 404 - User Id supplied could not be found
+    HTTP - 404 - User identifier supplied could not be found
 ````
 
 | Route Parameter        | Description               |
 | ----------        | -------------               |
-| memberId      | User's Id, can be retrieved from look up Apis - Required          |
+| memberId      | User's identifier, can be retrieved from look up Apis - Required          |
 
 A successful response looks like:
 
@@ -34,7 +34,7 @@ A successful response looks like:
         "Status": "Cancelled",
         "FirstName": "FirstName",
         "EmailAddress": "ytkxlpbkzjkqhy38voo4@endurancezone.com_cancelled",
-        "Id": 15140134
+        "identifier": 15140134
     }
 }
 ```
