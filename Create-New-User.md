@@ -39,10 +39,8 @@ A successful response looks like:
 
 ```json
 {
-    "id": 15140131,
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "identifier": 15140131,
-    "url": "https://test.myezrewards.com/client?iframe=4a73bchuqo5k5qh",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "level": "Basic",
     "firstName": "FirstName",
     "lastName": "LastName",

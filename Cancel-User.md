@@ -2,7 +2,7 @@
 
 To cancel a user use the following endpoint and json fields must be specified to identify the user that should be cancelled.
 
-```[PATCH] /v2/users/{{identifier}}/cancel```
+`[PATCH] /v2/users/{{identifier}}/cancel`
 
 ## HTTP Response Values
 

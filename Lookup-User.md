@@ -20,7 +20,7 @@ A typical response would be:
 
 ```json
 {
-    "Identifier": 15006401,
+    "identifier": 15006401,
     "joinDate": "2023-12-06",
     "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "memberLevel": "Basic",
@@ -44,17 +44,17 @@ Use the following endpoint and form fields to retrieve information related to a 
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 
-```[GET] /v2/users/identifier```
+```[GET] /v2/users/{{identifier}}```
 
 | Route Parameter        | Description               |
 | ----------        | -------------               |
-| userId      | User's Id            |
+| identifier      | User's Id            |
 
 A typical response would be:
 
 ```json
 {
-    "Identifier": 15006401,
+    "identifier": 15006401,
     "joinDate": "2023-12-06",
     "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "memberLevel": "Basic",
