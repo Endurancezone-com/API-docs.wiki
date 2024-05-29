@@ -14,5 +14,6 @@
       * [Manage User](Manage-User)
       * [Cancel User](Cancel-User)
       * [Renew User](Renew-User)
+        * [Extend User](Extend-User)
       * [Lookup User](Lookup-User)
         * [Lookup User By Levels](Lookup-User-Levels)
