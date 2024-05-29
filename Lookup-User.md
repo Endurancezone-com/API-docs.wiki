@@ -1,12 +1,12 @@
 # Lookup user
 
-Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
+Use the following endpoint to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
 
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Successful lookup of members details
-    HTTP - 404 - Either the email address or the Partner User Id used could not be found
+    200 - Successful lookup of members details
+    404 - Either the email address or the PartnerMemberId specified could not be found
 ````
 
 ```[GET] /v2/users?EmailAddress={{emailAddress}}&PartnerMemberId={{ID}}```
@@ -22,8 +22,8 @@ A typical response would be:
 {
     "identifier": 15006401,
     "joinDate": "2023-12-06",
-    "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "memberLevel": "Basic",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "level": "Basic",
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",
@@ -40,8 +40,8 @@ Use the following endpoint and form fields to retrieve information related to a 
 ## HTTP Response Values (Lookup user by Id)
 
 ````json
-    HTTP - 200 - Successful lookup of members details
-    HTTP - 404 - Either the email address or the Partner User Id used could not be found
+    200 - Successful lookup of members details
+    404 - Either the email address or the Partner User Id used could not be found
 ````
 
 ```[GET] /v2/users/{{identifier}}```
@@ -56,8 +56,8 @@ A typical response would be:
 {
     "identifier": 15006401,
     "joinDate": "2023-12-06",
-    "memberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "memberLevel": "Basic",
+    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "level": "Basic",
     "lastName": "LastName",
     "status": "Active",
     "firstName": "FirstName",

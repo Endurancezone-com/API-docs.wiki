@@ -9,18 +9,19 @@ When a user manage request is received, if a user exists with a matching login, 
 - Last Name
 - Level
 - Email address
+- Country
   
 Managing members would typically be used to upgrade or downgrade a User level i.e. Basic -> Premium, Premium -> Premium Plus, Premium -> Basic etc…
 
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Successfully updated the supplied user
-    HTTP - 400 - The payload sent is not correct or valid
-    HTTP - 404 - Either the email address or the Partner User Id used could not be found
+    200 - Successfully updated the supplied user
+    400 - The payload sent is not correct or valid
+    404 - Either the email address or the Partner User Id used could not be found
 ````
 
-```[PATCH] /v2/users/{{id}}```
+```[PATCH] /v2/users/{{identifier}}```
 
 Managing a membership by PATCHing the following JSON body to the endpoint:
 
@@ -31,7 +32,7 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
     "lastName" : "LastName",
     "country" :"UK",
     "level" :"Basic",
-    "partnerMemberId" : "identifier"
+    "partnerMemberId" : "your-identifier"
 }
 ````
 

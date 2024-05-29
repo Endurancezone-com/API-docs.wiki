@@ -5,9 +5,9 @@ Use the following endpoint and form fields to fetch all users at the specified l
 ## HTTP Response Values
 
 ````text
-    HTTP - 200 - Successful lookup of members details
-    HTTP - 404 - Level specified was not found
-    HTTP - 400 - Page size too large
+    200 - Successful lookup of members details
+    404 - Level specified was not found
+    400 - Page size too large
 ````
 
 `[GET] /v2/users/levels/{{level}}`
