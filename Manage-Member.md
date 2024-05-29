@@ -19,19 +19,19 @@ Managing members would typically be used to upgrade or downgrade a Member level 
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
-```[PATCH] /v2/member```
+```[PATCH] /v2/members```
 
 Managing a membership is updated by PATCHing to the following JSON body to the endpoint: 
 
 ````
 {
-    "EmailAddress": "7gvcwltsco77jvevl3h9@endurancezone.com",
+    "emailAddress": "7gvcwltsco77jvevl3h9@endurancezone.com",
     "firstName" : "FIRSTNAME",
     "lastName" : "{{randomString}}",
     "country" :"UK",
     "memberLevel" :"Basic",
-    "NewEmailAddress": "{{randomString}}@endurancezone.com",
-    "PartnerMemberId" : ID
+    "newEmailAddress": "{{randomString}}@endurancezone.com",
+    "partnerMemberId" : ID
 }
 ````
 
