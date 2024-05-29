@@ -5,8 +5,8 @@ A new user is created by POSTing the following JSON body to the endpoint:
 ## HTTP Response Values
 
 ````text
-    HTTP - 201 - Successful creation of a new user
-    HTTP - 400 - The payload sent is not correct or valid
+    201 - Successful creation of a new user
+    400 - The payload sent is not correct or valid
 ````
 
 `[POST] /v2/users/`
@@ -29,11 +29,11 @@ A new user is created by POSTing the following JSON body to the endpoint:
 | EmailAddress      | User's email address                              |
 | PartnerMemberId   | (Optional) Your unique identifier for this user                                       |
 | Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding   |
-| level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
+| Level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
 A successful response looks like:
 
-` HTTP/1.1 201 Created`
+`HTTP/1.1 201 Created`
 
 `Location: https://api.myezrewards.com/v2/users/15140131`
 
