@@ -3,10 +3,9 @@
 
 ## Endpoints
 
-* Create new member - [POST /v2/newmember](Create-New-Member)
-* Renew member - [PATCH /v2/renewmember](Renew-Member)
-* Manage member - [PATCH /v2/managemember](Manage-Member)
+* Create new member - [POST /v2/members](Create-New-Member)
+* Manage member - [PATCH /v2/members](Manage-Member)
 * Cancel member - [POST /v2/CancelMember](Cancel-Member)
-* Lookup member - [GET /v2/lookupmember](Lookup-Member)
-  * Lookup member by level - [GET /v2/lookupmember](Lookup-Member-Levels)
+* Lookup member - [GET /v2/members](Lookup-Member)
+  * Lookup member by level - [GET /v2/members/{level}](Lookup-Member-Levels)
 
