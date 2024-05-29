@@ -10,9 +10,9 @@ Use the following endpoint and form fields to retrieve information related to a 
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
-```[GET] /lookupmember/EmailAddress={{emailAddress}}&PartnerMemberId={{ID}}```
+```[GET] /v2/members?EmailAddress={{emailAddress}}&PartnerMemberId={{ID}}```
 
-| Query String Paremeter        | Description															|
+| Query String Parameter        | Description															|
 | ----------        | -------------															|
 | EmailAddress      | Member's email address												|
 | PartnerMemberId   | Your unique identifier for this member	                            |
@@ -21,18 +21,15 @@ Use the following endpoint and form fields to retrieve information related to a 
 A typical response would be:
 ```
 {
+    "Id": 15006401,
     "RenewalDate": "2024-12-05",
-    "API": "Members",
     "JoinDate": "2023-12-06",
     "ResultDetails": "Lookup Results",
-    "Result": "200-OK",
-    "Identifier": 8791480,
     "MemberURL": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
     "MemberLevel": "Basic",
     "LastName": "LastName",
     "Status": "Active",
     "FirstName": "FirstName",
-    "EmailAddress": "newone@test.com",
-    "Id": 15006401
+    "EmailAddress": "newone@test.com"
 }
 ```
