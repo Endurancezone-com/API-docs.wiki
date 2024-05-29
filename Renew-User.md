@@ -4,7 +4,7 @@ Renewing a subscription will set the renewal date to one year from the current d
 
 #### HTTP Response Values
 
-````json
+````text
     HTTP - 200 - Succesfull renewal
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
