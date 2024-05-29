@@ -8,4 +8,3 @@
 * Cancel user - [POST /v2/users/cancel](Cancel-User)
 * Lookup user - [GET /v2/users](Lookup-User)
   * Lookup user by level - [GET /v2/users/{level}/level](Lookup-User-Levels)
-

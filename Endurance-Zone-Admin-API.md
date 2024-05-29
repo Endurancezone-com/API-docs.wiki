@@ -8,15 +8,15 @@ The Endurance Zone API is intended for developers who want to write applications
 
 The Endurance Zone API is available in both our staging and production environments:
 
-| Environment       | URL													   |
-| ----------        | -------------											   |  
-| Test              | https://api.test.myezrewards.com/{version}/{endpoint} |
-| Production        | https://api.myezrewards.com/{version}/{endpoint}         |
+| Environment       | URL                |
+| ----------        | -------------              |  
+| Test              | <https://api.test.myezrewards.com/{version}/{endpoint}> |
+| Production        | <https://api.myezrewards.com/{version}/{endpoint}>         |
 
 ### Swagger Documents
 
-| Environment       | URL													   |
-| ----------        | -------------											   |  
+| Environment       | URL                |
+| ----------        | -------------              |  
 | Test              | [https://api.test.myezrewards.com/swagger](https://api.test.myezrewards.com/swagger/index.html?urls.primaryName=v2) |
 | Production        | [https://api.myezrewards.com/swagger](https://api.myezrewards.com/swagger/index.html?urls.primaryName=v2)       |
 

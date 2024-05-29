@@ -4,33 +4,33 @@ Extend a membership will set the renewal date to one year from the current date 
 
 #### HTTP Response Values
 
-````
+````text
     HTTP - 200 - Succesfull renewal
     HTTP - 404 - User Id supplied could not be found
 ````
 
 ```[PATCH] /v2/renew/{{memberId}}}```
 
-| Route Paremeter        | Description															|
-| ----------        | -------------															|
+| Route Paremeter        | Description               |
+| ----------        | -------------               |
 | memberId      | The Id of the user - use lookup Apis, to get User Id|
 
-Extending a membership is done by PATCHing to the following JSON body to the endpoint: 
-````
+Extending a membership is done by PATCHing to the following JSON body to the endpoint:
+
+````json
 
 {
     "RenewDate" : {{UTC Date Time}}}
 }
 ````
 
+| Field        | Description               |
+| ----------        | -------------               |
+| RenewDate         | ```UTC Date Time``` (optional - defaults to a year from now)          |
 
-| Field        | Description															|
-| ----------        | -------------															|
-| RenewDate         | ```UTC Date Time```	(optional - defaults to a year from now)										|
+A successful response looks like:
 
-A successful response looks like: 
-
-```
+```json
 {
     "ResultDetails": "User subscription renewed successfully",
     "MemberUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",

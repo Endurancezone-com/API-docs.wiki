@@ -1,16 +1,17 @@
 ### Create new user
 
-A new user is created by POSTing the following JSON body to the endpoint: 
+A new user is created by POSTing the following JSON body to the endpoint:
 
 #### HTTP Response Values
 
-````
+````text
     HTTP - 201 - Successful creation of a new user
     HTTP - 400 - The payload sent is not correct or valid
 ````
+
 ```[POST] /v2/users/```
 
-````
+````json
 {
     "emailAddress": "email@endurancezone.com",
     "partnerMemberId" : "id",
@@ -21,19 +22,20 @@ A new user is created by POSTing the following JSON body to the endpoint:
 }
 ````
 
-| Name        | Description															                  |
-| ----------        | -------------															                  |
-| FirstName         | User first name														                  |
+| Name        | Description                                 |
+| ----------        | -------------                                 |
+| FirstName         | User first name                                |
 | LastName          | User last name                                                                        |
-| EmailAddress      | User's email address												                  |
-| PartnerMemberId   | (Optional) Your unique identifier for this user	                                      |
-| Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding	  |
+| EmailAddress      | User's email address                              |
+| PartnerMemberId   | (Optional) Your unique identifier for this user                                       |
+| Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding   |
 | level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 
 All fields are required.
 
 A successful response looks like:
-```
+
+```json
 {
     "id": 15140131,
     "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",

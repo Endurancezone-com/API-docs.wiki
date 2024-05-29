@@ -5,23 +5,22 @@ To cancel a user use the following endpoint and json fields must be specified to
 ### Cancel user By User Id
 
 ```[PATCH] /v2/users/{{userId}}/cancel```
+
 #### HTTP Response Values
 
-````
+````text
     HTTP - 200 - Successful creation of a new user
     HTTP - 400 - The user could not be cancelled
     HTTP - 404 - User Id supplied could not be found
 ````
 
-| Route Parameter        | Description															|
-| ----------        | -------------															|
-| memberId      | User's Id, can be retrieved from look up Apis - Required										|
+| Route Parameter        | Description               |
+| ----------        | -------------               |
+| memberId      | User's Id, can be retrieved from look up Apis - Required          |
 
+A successful response looks like:
 
-
-A successful response looks like: 
-
-```
+```json
 {
     "ResultDetails": "User subscription cancelled successfully",
     "MemberUrl": "200-OK",

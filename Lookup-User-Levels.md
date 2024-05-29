@@ -2,10 +2,9 @@
 
 Use the following endpoint and form fields to retrieve information related to a specific user. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that is being looked up.
 
-
 #### HTTP Response Values
 
-````
+````text
     HTTP - 200 - Succesfull lookup and find of members details
     HTTP - 404 - No members found with the search criteria
     HTTP - 400 - Page size too large
@@ -13,18 +12,19 @@ Use the following endpoint and form fields to retrieve information related to a 
 
 ```[GET] /users/{{level}}/level```
 
-| Route Paremeter        | Description															|
-| ----------        | -------------															|
-| level      | Acceptable values are: ````Basic````, ````Basic Plus````, ````Premium````, ````Premium Plus	````										|
+| Route Paremeter        | Description               |
+| ----------        | -------------               |
+| level      | Acceptable values are: ````Basic````, ````Basic Plus````, ````Premium````, ````Premium Plus ````          |
 
-| Query String Paremeter        | Description															|
-| ----------        | -------------															|
+| Query String Paremeter        | Description               |
+| ----------        | -------------               |
 | page      | Optional - defaults to 0|
-| pageSize     | Optional - defaults to 100, maximum page size 1000	|
-| Status     | Optional - ````Active````, ````Inactive````, ````Cancelled````, defaults all statuses	|
+| pageSize     | Optional - defaults to 100, maximum page size 1000 |
+| Status     | Optional - ````Active````, ````Inactive````, ````Cancelled````, defaults all statuses |
 
 A typical response would be:
-```
+
+```json
 [
 {
     "RenewalDate": "2024-12-05",

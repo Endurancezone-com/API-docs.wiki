@@ -4,15 +4,16 @@ Renewing a subscription will set the renewal date to one year from the current d
 
 #### HTTP Response Values
 
-````
+````json
     HTTP - 200 - Succesfull renewal
     HTTP - 404 - Either the email address or the Partner User Id used could not be found
 ````
 
 ```[PATCH] /v2/renew```
 
-A renewal of a membership is created by PATCHing to the following JSON body to the endpoint: 
-````
+A renewal of a membership is created by PATCHing to the following JSON body to the endpoint:
+
+````json
 
 {
     "EmailAddress": "email@emai.com",
@@ -20,16 +21,15 @@ A renewal of a membership is created by PATCHing to the following JSON body to t
 }
 ````
 
+| Field        | Description               |
+| ----------        | -------------               |
+| EmailAddress      | User's email address            |
+| PartnerMemberId   | Your unique identifier for this user                             |
+| RenewDate         | ```UTC Date Time``` (optional - defaults to a year from now)          |
 
-| Field        | Description															|
-| ----------        | -------------															|
-| EmailAddress      | User's email address												|
-| PartnerMemberId   | Your unique identifier for this user	                            |
-| RenewDate         | ```UTC Date Time```	(optional - defaults to a year from now)										|
+A successful response looks like:
 
-A successful response looks like: 
-
-```
+```json
 {
     "ResultDetails": "User subscription renewed successfully",
     "MemberUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
