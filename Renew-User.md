@@ -1,8 +1,8 @@
-### Renew user
+# Renew user
 
 Renewing a subscription will set the renewal date to one year from the current date and will set the user status to ‘Active’. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the user that should be renewed.
 
-#### HTTP Response Values
+## HTTP Response Values
 
 ````text
     HTTP - 200 - Succesfull renewal
@@ -17,7 +17,7 @@ A renewal of a membership is created by PATCHing to the following JSON body to t
 
 {
     "EmailAddress": "email@emai.com",
-    "PartnerMemberId" : ID
+    "PartnerMemberId" : 1234
 }
 ````
 
