@@ -14,8 +14,8 @@ A new member is created by POSTing the following JSON body to the endpoint:
 {
     "emailAddress": "email@endurancezone.com",
     "partnerMemberId" : "id",
-    "firstName" : "FIRSTNAME",
-    "lastName" : "LASTNAME",
+    "firstName" : "FirstName",
+    "lastName" : "LastName",
     "country" :"UK",
     "memberLevel" :"Basic"
 }
