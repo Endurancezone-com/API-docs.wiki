@@ -55,7 +55,7 @@ A successful response looks like:
 ````
     HTTP - 200 - Succesfull creation of a new member
     HTTP - 400 - The payload sent is not correct or valid
-    HTTP - 404 - Either the email address or the Partner Member Id used could not be found
+    HTTP - 404 - Member Id supplied could not be found
 ````
 
 | Route Parameter        | Description															|
