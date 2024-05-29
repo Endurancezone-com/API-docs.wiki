@@ -36,12 +36,11 @@ A successful response looks like:
 ```
 {
     "id": 15140131,
-    "memberURL": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
-    "memberLevel": "Basic",
+    "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
+    "level": "Basic",
     "firstName": "wZYCtDggWbIIaWFpbeeU",
     "lastName": "wZYCtDggWbIIaWFpbeeU",
     "status": "Active",
     "emailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com"
-    }
 }
 ```
