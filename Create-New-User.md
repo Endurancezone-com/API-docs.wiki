@@ -38,8 +38,8 @@ A successful response looks like:
     "id": 15140131,
     "url": "https:///preload/sport80?iframe=4a73bchuqo5k5qh",
     "level": "Basic",
-    "firstName": "wZYCtDggWbIIaWFpbeeU",
-    "lastName": "wZYCtDggWbIIaWFpbeeU",
+    "firstName": "FirstName",
+    "lastName": "LastName",
     "status": "Active",
     "emailAddress": "wzyctdggwbiiawfpbeeu@endurancezone.com"
 }
