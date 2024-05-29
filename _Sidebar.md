@@ -14,4 +14,5 @@
       * [Renew Member](Renew-Member)
       * [Manage Member](Manage-Member)
       * [Cancel Member](Cancel-Member)
-      * [Lookup Member](Version-2#lookup-member)
+      * [Lookup Member](Lookup-Member)
+        * [Lookup Member By Levels](Lookup-Member-Levels)
