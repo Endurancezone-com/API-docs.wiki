@@ -14,12 +14,12 @@ Managing members would typically be used to upgrade or downgrade a Member level 
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull updated the supplied member
+    HTTP - 200 - Succesful updated the supplied member
     HTTP - 400 - The payload sent is not correct or valid
     HTTP - 404 - Either the email address or the Partner Member Id used could not be found
 ````
 
-```[PATCH] /v2/managemember```
+```[PATCH] /v2/member```
 
 Managing a membership is updated by PATCHing to the following JSON body to the endpoint: 
 
@@ -39,7 +39,6 @@ Managing a membership is updated by PATCHing to the following JSON body to the e
 | ----------      | -------------														|
 | EmailAddress    | Member's email address												|
 | PartnerMemberId | Your unique identifier for this member	                            |
-| Type            | ```Manage``` (Case insensitive)										|
 | FirstName       | Member first name							    					|
 | LastName        | Member last name                                                    |
 | Country         |  Acceptable values are: ```USA```,```UK```,```Canada```,```Europe```,```Mexico```,```Australia```,```New Zealand```,```Africa```,```India```,```Dubai```,```Austria```,```Belgium```,```Bulgaria```,```Switzerland```,```Germany```,```Denmark```,```Spain```,```France```,```Ireland```,```Italy```,```Luxembourg```,```Monaco```,```Netherlands```,```Norway```,```Sweden```,```Singapore```,```South Africa```,```UAE```    -      *additional countries can be enabled as part of the onboarding				|
