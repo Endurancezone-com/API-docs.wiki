@@ -1,0 +1,72 @@
+
+### Manage member
+
+Member details can be edited by submitting a request to the manage member endpoint including all required information. Either an ```EmailAddress``` or ```PartnerMemberId``` must be specified to identify the member that is being changed.
+
+When a member manage request is received, if a member exists with a matching login, that record will be updated to reflect the submitted information. The fields that are updated are: 
+- First Name 
+- Last Name 
+- MemberLevel
+- Email address
+  
+Managing members would typically be used to upgrade or downgrade a Member level i.e. Basic -> Premium, Premium -> Premium Plus, Premium -> Basic etc… 
+
+#### HTTP Response Values
+
+````
+    HTTP - 200 - Succesfull updated the supplied member
+    HTTP - 400 - The payload sent is not correct or valid
+    HTTP - 404 - Either the email address or the Partner Member Id used could not be found
+````
+
+```[PATCH] /v2/managemember```
+
+Managing a membership is updated by PATCHing to the following JSON body to the endpoint: 
+
+````
+{
+    "EmailAddress": "7gvcwltsco77jvevl3h9@endurancezone.com",
+    "firstName" : "FIRSTNAME",
+    "lastName" : "{{randomString}}",
+    "country" :"UK",
+    "memberLevel" :"Basic",
+    "NewEmailAddress": "{{randomString}}@endurancezone.com",
+    "PartnerMemberId" : ID
+}
+````
+
+| Field      | Description															|
+| ----------      | -------------														|
+| EmailAddress    | Member's email address												|
+| PartnerMemberId | Your unique identifier for this member	                            |
+| Type            | ```Manage``` (Case insensitive)										|
+| FirstName       | Member first name							    					|
+| LastName        | Member last name                                                    |
+| Country         |  Acceptable values are: ```USA```,```UK```,```Canada```,```Europe```,```Mexico```,```Australia```,```New Zealand```,```Africa```,```India```,```Dubai```,```Austria```,```Belgium```,```Bulgaria```,```Switzerland```,```Germany```,```Denmark```,```Spain```,```France```,```Ireland```,```Italy```,```Luxembourg```,```Monaco```,```Netherlands```,```Norway```,```Sweden```,```Singapore```,```South Africa```,```UAE```    -      *additional countries can be enabled as part of the onboarding				|
+| MemberLevel     | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
+| NewEmailAddress | New email address                                                   |
+
+If you wish to change the email address of a member, the new email address should be added as an optional parameter titled ‘NewEmailAddress’. FirstName, LastName and MemberLevel can be changed directly in the submitted parameters.
+
+A successful response looks like: 
+
+````
+{
+    "ResultDetails": "Member details updated successfully",
+    "Result": "200-OK",
+    "Member": {
+        "RenewalDate": "2025-05-27",
+        "API": "Members",
+        "JoinDate": "2024-04-25",
+        "ResultDetails": "Lookup Results",
+        "Result": "200-OK",
+        "MemberURL": "https:///preload/sport80?iframe=vgnppl6vhJpUq1q2EaPV",
+        "MemberLevel": "Basic",
+        "LastName": "LASTNAME",
+        "Status": "Active",
+        "FirstName": "FIRSTNAME",
+        "EmailAddress": "email@emai.com",
+        "Id": 15006401
+    }
+}
+````
