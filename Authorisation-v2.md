@@ -41,7 +41,7 @@ Use this token in proceeding Api calls such as
 
 ### Curl
 ````
-curl --location 'https://api.test.myezrewards.com/v2/members?EmailAddress=EMAILADDRESS' \
+curl --location 'https://api.test.myezrewards.com/v2/members?emailAddress={{emailAddress}}' \
 --header 'Authorization: Bearer {{token}}' \
 --data ''
 ````
@@ -50,7 +50,7 @@ curl --location 'https://api.test.myezrewards.com/v2/members?EmailAddress=EMAILA
 ### HTTP
 
 ````
-GET /v2/members?EmailAddress=EMAILADDRESS HTTP/1.1
+GET /v2/members?EmailAddress={{emailAddress}} HTTP/1.1
 Host: api.test.myezrewards.com
 Authorization: Bearer {{token}}
 
