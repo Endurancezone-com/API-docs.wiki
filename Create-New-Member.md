@@ -8,7 +8,7 @@ A new member is created by POSTing the following JSON body to the endpoint:
     HTTP - 201 - Successful creation of a new member
     HTTP - 400 - The payload sent is not correct or valid
 ````
-```[POST] /v2/member```
+```[POST] /v2/members```
 
 ````
 {
