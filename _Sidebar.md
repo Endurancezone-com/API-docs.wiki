@@ -2,7 +2,7 @@
   * [V1](Version-1)
     * [Authorisation](Authorisation-v1)
     * [End Points](Version-1)
-      * [Create New member](Version-1#create-new-member)
+      * [Create New member](Create-New-Member)
       * [Renew Member](Version-1#renew-member)
       * [Manage Member](Version-1#manage-member)
       * [Cancel Member](Version-1#cancel-member)
