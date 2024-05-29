@@ -5,11 +5,11 @@ Extend a membership will set the renewal date to one year from the current date 
 #### HTTP Response Values
 
 ````
-    HTTP - 200 - Succesfull renewal
+    HTTP - 200 - Succesful renewal
     HTTP - 404 - Member Id supplied could not be found
 ````
 
-```[PATCH] /v2/renewmember/{{memberId}}}```
+```[PATCH] /v2/members/{{memberId}}}```
 
 | Route Paremeter        | Description															|
 | ----------        | -------------															|
