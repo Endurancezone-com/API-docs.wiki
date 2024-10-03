@@ -34,6 +34,14 @@ A successful response looks like:
       "uniqueUsers": 0,
       "brand": "string"
     }
+  ],
+  "impressions": [
+    {
+      "title": "string",
+      "total": 0,
+      "type": "string",
+      "brand": "string"
+    }
   ]
 }
 ```
