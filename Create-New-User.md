@@ -13,12 +13,16 @@ A new user is created by POSTing the following JSON body to the endpoint:
 
 ````json
 {
-    "emailAddress": "email@endurancezone.com",
-    "partnerMemberId" : "your-identifier",
-    "firstName" : "FirstName",
-    "lastName" : "LastName",
-    "country" :"UK",
-    "level" :"Basic"
+    "EmailAddress": "email@endurancezone.com",
+    "PartnerMemberId" : "your-identifier",
+    "FirstName" : "FirstName",
+    "LastName" : "LastName",
+    "Country" :"UK",
+    "Level" :"Basic",
+    "OrgUnitLevels" : [
+       "London Gymn",
+       "Bristol Gymn"
+    ]
 }
 ````
 
@@ -30,7 +34,7 @@ A new user is created by POSTing the following JSON body to the endpoint:
 | PartnerMemberId   | (Optional) Your unique identifier for this user                                       |
 | Country           | Acceptable values are: ```USA```, ```UK```, ```Canada```, ```Europe``` , ```Mexico```, ```Australia```, ```New Zealand```, ```Africa```, ```India```, ```Dubai```, ```Austria```, ```Belgium```, ```Bulgaria```, ```Switzerland```, ```Germany```, ```Denmark```, ```Spain```, ```France```, ```Ireland```, ```Italy```, ```Luxembourg```, ```Monaco```, ```Netherlands```, ```Norway```, ```Sweden```, ```Singapore```, ```South Africa```, ```UAE```    -      *additional countries can be enabled as part of the onboarding   |
 | Level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
-
+|OrgUnitLevels | list of strings, that break the members down into sub groups of your company
 A successful response looks like:
 
 `HTTP/1.1 201 Created`
