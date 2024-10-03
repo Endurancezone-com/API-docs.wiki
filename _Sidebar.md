@@ -12,7 +12,7 @@
     * [End Points](Version-2)
       * [Create New user](Create-New-User)
       * [Reporting](Reporting)
-      * [Org units] (Org-Units)
+      * [Org units](Org-Units)
       * [Manage User](Manage-User)
       * [Cancel User](Cancel-User)
      * [Renew User](Renew-User)
