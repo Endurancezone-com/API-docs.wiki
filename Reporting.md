@@ -1,1 +1,39 @@
-sdswdsdsa
+# Reporting
+
+Statisics on page and reward usuage.
+
+## HTTP Response Values
+
+````text
+    200 - Successful call of the api
+    400 - Invalid query string parameters
+````
+
+`[GET] /v2/meta?fromDate=2020-01-01&toDate=2020-01-01`
+
+
+| Name        | Description                                 |
+| ----------        | -------------                                 |
+| fromDate| (required) The start date to base the statstics on                                |
+| toDate| (required) The enddate to base the statstics on                                                                         |
+
+A successful response looks like:
+
+`HTTP/1.1 200 Ok`
+
+`Location: https://api.myezrewards.com/v2/meta/`
+
+```json
+{
+  "totalLogins": 0,
+  "activities": [
+    {
+      "title": "string",
+      "total": 0,
+      "type": "string",
+      "uniqueUsers": 0,
+      "brand": "string"
+    }
+  ]
+}
+```
