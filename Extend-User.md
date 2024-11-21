@@ -9,7 +9,7 @@ Extend a membership will set the renewal date to one year from the current date 
     HTTP - 404 - User Id supplied could not be found
 ````
 
-```[PATCH] /v2/renew/{{identifier}}}```
+```[PATCH] /v2/users/{{identifier}}}/renew/```
 
 | Route Parameter        | Description               |
 | ----------        | -------------               |
