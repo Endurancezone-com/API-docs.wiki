@@ -3,6 +3,7 @@
     * End Points
       * [Branding End Points](BrandingController-API-Documentation)
       * [Competition End Points](CompetitionsController-API-Documentation)
+      * [User Points End Points](UsersPointsController-API-Documentation)
 * [Endurance Zone Admin Api](Home)
   * [V1](Version-1)
     * [Authorization](Authorisation-v1)
