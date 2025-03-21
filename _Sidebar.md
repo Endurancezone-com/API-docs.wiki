@@ -1,4 +1,4 @@
-* [Endurance Zone Points Api](Home)
+* [Endurance Zone Points Api](points-api-home)
     * [Authorization](Authentication-API-Documentation)
     * [Summary](API-Controllers-Summary)
     * End Points
