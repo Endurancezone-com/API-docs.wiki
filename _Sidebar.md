@@ -2,6 +2,7 @@
     * [Authorization](Authorisation-v2)
     * End Points
       * [Branding End Points](BrandingController-API-Documentation)
+      * [Competition End Points](CompetitionsController-API-Documentation)
 * [Endurance Zone Admin Api](Home)
   * [V1](Version-1)
     * [Authorization](Authorisation-v1)
