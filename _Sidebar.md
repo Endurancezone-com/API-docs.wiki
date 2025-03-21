@@ -1,8 +1,9 @@
 * [Endurance Zone Points Api](Home)
-    * [Authorization](Authorisation-v2)
+    * [Authorization](Authentication-API-Documentation)
     * End Points
       * [Branding End Points](BrandingController-API-Documentation)
       * [Competition End Points](CompetitionsController-API-Documentation)
+      * [Users End Points](UsersController-API-Documentation)
       * [User Points End Points](UsersPointsController-API-Documentation)
 * [Endurance Zone Admin Api](Home)
   * [V1](Version-1)
