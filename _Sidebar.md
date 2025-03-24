@@ -31,6 +31,7 @@
       * [Create New user](Create-New-User)
       * [Reporting](Reporting)
       * [Org units](Org-Units)
+      * [Rewards](RewardsDocumentation)
       * [Manage User](Manage-User)
       * [Cancel User](Cancel-User)
      * [Renew User](Renew-User)
