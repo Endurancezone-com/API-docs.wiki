@@ -2,6 +2,23 @@
 
 The Subscriptions API allows partners to manage webhook subscriptions for receiving notifications from the EZ Rewards platform. Partners can register webhook endpoints that will receive notifications about point value updates and other important events. All endpoints require JWT Bearer authentication.
 
+## Table of Contents
+
+- [Authorization](#authorization)
+- [Endpoints](#endpoints)
+  - [Create Subscription](#create-subscription)
+  - [Delete Subscription](#delete-subscription)
+  - [Get Subscriptions](#get-subscriptions)
+- [Models](#models)
+  - [SubscriptionRequest](#subscriptionrequest)
+  - [SubscriptionResponse](#subscriptionresponse)
+  - [SubscriptionDetailsResponse](#subscriptiondetailsresponse)
+- [Notes](#notes)
+- [Webhook Notifications](#webhook-notifications)
+  - [Payload Structure](#payload-structure)
+  - [Payload Fields](#payload-fields)
+  - [Delivery Behavior](#delivery-behavior)
+
 ## Authorization
 
 All endpoints in this API require JWT Bearer authentication. The token must include a "PartnerId" claim that identifies the partner making the request.
