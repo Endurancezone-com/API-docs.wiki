@@ -29,6 +29,7 @@
     * [Authorization](Authorisation-v2)
     * [End Points](Version-2)
       * [Create New user](Create-New-User)
+      * [Upsert User](Upsert-(Create-or-Update)-User)
       * [Reporting](Reporting)
       * [Org units](Org-Units)
       * [Rewards](RewardsDocumentation)
