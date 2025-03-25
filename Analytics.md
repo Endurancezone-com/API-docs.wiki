@@ -1,4 +1,4 @@
-# `/v2/meta/` Endpoint Documentation
+# Analytics `/v2/meta/` Endpoint Documentation
 
 ## Overview
 The Meta API endpoint provides access to analytical data about rewards usage for a partner within a specified date range. This endpoint requires authentication and returns structured metadata and analytics specific to the authenticated partner's rewards program usage, including login counts, reward activities, and impression data.
