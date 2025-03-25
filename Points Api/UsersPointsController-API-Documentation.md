@@ -904,14 +904,14 @@ The PointsUpdateRequest model is used to update point values for a user.
 | Property | Type | Description |
 |----------|------|-------------|
 | actionValue | decimal? | Value of the action that earned points |
-| activityType | ActivityTypeRequest | Activity type associated with the points |
+| activityType | ActivityTypeRequest | Activity type associated with the points (can be null) |
 | dateCreated | DateTime | Date and time when the points were created |
 | description | string | Description of the points |
 | expiryDate | DateTime? | Date and time when the points expire |
 | points | List<AccountsPointsRequest> | List of point values |
-| pointSource | PointsSource | Source of the points |
-| reward | RewardRequest | Reward associated with the points |
-| serviceProvider | ServiceProvider? | Service provider associated with the points |
+| pointSource | PointsSource | Source of the points (can be null) |
+| reward | RewardRequest | Reward associated with the points (can be null) |
+| serviceProvider | ServiceProvider? | Service provider associated with the points (can be null) |
 
 ### AccountsPointSetsResponse
 
