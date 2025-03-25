@@ -35,6 +35,7 @@
       * [Rewards](RewardsDocumentation)
       * [Manage User](Manage-User)
       * [Cancel User](Cancel-User)
+      * [Analytics](Analytics)
      * [Renew User](Renew-User)
 		* [Extend User](Extend-User)
       * [Lookup User](Lookup-User)
