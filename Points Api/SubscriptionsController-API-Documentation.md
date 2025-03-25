@@ -40,7 +40,7 @@ Creates a new webhook subscription for the authenticated partner.
 **Request Body:**
 ```json
 {
-  "callbarkUrl": "https://example.com/webhook",
+  "callbackUrl": "https://example.com/webhook",
   "id": 0  // Optional, typically not needed for creation
 }
 ```
@@ -48,7 +48,7 @@ Creates a new webhook subscription for the authenticated partner.
 **Request Parameters:**
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| callbarkUrl | Uri | Yes | The URL that will receive webhook notifications |
+| callbackUrl | Uri | Yes | The URL that will receive webhook notifications |
 | id | long | No | Identifier (not typically used for creation) |
 
 **Response:**
@@ -57,7 +57,7 @@ Creates a new webhook subscription for the authenticated partner.
   "statusCode": 202,
   "subscriptions": [
     {
-      "callbarkUrl": "https://example.com/webhook",
+      "callbackUrl": "https://example.com/webhook",
       "id": 123
     }
   ]
@@ -118,11 +118,11 @@ Retrieves all webhook subscriptions for the authenticated partner.
   "statusCode": 200,
   "subscriptions": [
     {
-      "callbarkUrl": "https://example.com/webhook1",
+      "callbackUrl": "https://example.com/webhook1",
       "id": 123
     },
     {
-      "callbarkUrl": "https://example.com/webhook2",
+      "callbackUrl": "https://example.com/webhook2",
       "id": 124
     }
   ]
@@ -148,7 +148,7 @@ Retrieves all webhook subscriptions for the authenticated partner.
 public class SubscriptionRequest
 {
     [Required]
-    public required Uri CallbarkUrl { get; set; }
+    public required Uri CallbackUrl { get; set; }
 
     public long Id { get; set; }
 }
@@ -171,7 +171,7 @@ public class SubscriptionResponse
 public class SubscriptionDetailsResponse
 {
     [Required]
-    public required Uri CallbarkUrl { get; set; }
+    public required Uri CallbackUrl { get; set; }
 
     public long Id { get; set; }
 }
@@ -180,7 +180,7 @@ public class SubscriptionDetailsResponse
 ## Notes
 
 - The API extracts the partner ID from the JWT token's claims
-- There appears to be a typo in the property name "CallbarkUrl" (instead of "CallbackUrl") that is consistently used throughout the API
+- There appears to be a typo in the property name "CallbackUrl" (instead of "CallbarkUrl") that is consistently used throughout the API
 - All responses include an HTTP status code in the response body in addition to the standard HTTP status code in the response header
 
 ## Webhook Notifications
