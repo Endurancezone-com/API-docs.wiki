@@ -1,176 +1,167 @@
 # Subscriptions API Documentation
 
-This document provides documentation for the Subscriptions API endpoints available in the Points.Api system.
+The Subscriptions API allows partners to manage webhook subscriptions for receiving notifications from the EZ Rewards platform. All endpoints require JWT Bearer authentication.
 
-## Table of Contents
+## Authorization
 
-- [Authentication](#authentication)
-- [Endpoints](#endpoints)
-  - [Create Subscription](#create-subscription)
-  - [Delete Subscription](#delete-subscription)
-  - [Get Subscriptions](#get-subscriptions)
-
-## Authentication
-
-All endpoints in the Subscriptions API require JWT Bearer authentication. Include the JWT token in the Authorization header of your requests:
+All endpoints in this API require JWT Bearer authentication. The token must include a "PartnerId" claim that identifies the partner making the request.
 
 ```
-Authorization: Bearer {your_jwt_token}
+Authorization: Bearer {jwt_token}
 ```
 
 ## Endpoints
 
 ### Create Subscription
 
-Creates a new subscription for the authenticated partner.
+Creates a new webhook subscription for the authenticated partner.
 
-**URL**: `/api/Subscriptions`
+**Endpoint:** `POST /api/Subscriptions`
 
-**Method**: `POST`
+**Authentication:** JWT Bearer token required
 
-**Auth required**: Yes (JWT Bearer token)
-
-**Request Body**:
+**Request Body:**
 ```json
 {
-  "name": "Premium Subscription",
-  "description": "Premium subscription with additional features",
-  "price": 19.99,
-  "currency": "USD",
-  "billingFrequency": "monthly",
-  "features": ["Feature 1", "Feature 2", "Feature 3"]
+  "callbarkUrl": "https://example.com/webhook",
+  "id": 0  // Optional, typically not needed for creation
 }
 ```
 
-**Success Response**:
-- **Code**: 200 OK
-- **Content**: Created subscription details
+**Request Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| callbarkUrl | Uri | Yes | The URL that will receive webhook notifications |
+| id | long | No | Identifier (not typically used for creation) |
 
-**Error Response**:
-- **Code**: 404 Not Found
-- **Content**: `"Partner does not exist"`
-
-**Example Request**:
-```http
-POST /api/Subscriptions HTTP/1.1
-Host: your-api-domain.com
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-Content-Type: application/json
-
-{
-  "name": "Premium Subscription",
-  "description": "Premium subscription with additional features",
-  "price": 19.99,
-  "currency": "USD",
-  "billingFrequency": "monthly",
-  "features": ["Feature 1", "Feature 2", "Feature 3"]
-}
-```
-
-**Example Response**:
+**Response:**
 ```json
 {
-  "id": 123,
-  "name": "Premium Subscription",
-  "description": "Premium subscription with additional features",
-  "price": 19.99,
-  "currency": "USD",
-  "billingFrequency": "monthly",
-  "features": ["Feature 1", "Feature 2", "Feature 3"],
-  "partnerId": 456,
-  "createdDate": "2025-03-21T10:51:34Z"
+  "statusCode": 202,
+  "subscriptions": [
+    {
+      "callbarkUrl": "https://example.com/webhook",
+      "id": 123
+    }
+  ]
 }
 ```
 
-**Notes**:
-- The partner ID is extracted from the JWT token claims.
-- If the partner ID is not found in the claims, a 404 error is returned.
+**Response Details:**
+| Field | Type | Description |
+|-------|------|-------------|
+| statusCode | HttpStatusCode | Status of the operation (202 Accepted for success) |
+| subscriptions | Array | List containing the newly created subscription |
+
+**Status Codes:**
+- 202 Accepted: Subscription created successfully
+- 400 Bad Request: Invalid request or error during creation
+- 404 Not Found: Partner not found
+
+---
 
 ### Delete Subscription
 
-Deletes a subscription.
+Deletes an existing webhook subscription.
 
-**URL**: `/api/Subscriptions/{subscriptionId}`
+**Endpoint:** `DELETE /api/Subscriptions/{subscriptionId}`
 
-**Method**: `DELETE`
+**Authentication:** JWT Bearer token required
 
-**Auth required**: Yes (JWT Bearer token)
+**URL Parameters:**
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| subscriptionId | long | Yes | ID of the subscription to delete |
 
-**URL Parameters**:
-- `subscriptionId` (long) - ID of the subscription to delete
-
-**Success Response**:
-- **Code**: 200 OK
-- **Content**: Result of the delete operation
-
-**Example Request**:
-```http
-DELETE /api/Subscriptions/123 HTTP/1.1
-Host: your-api-domain.com
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-**Example Response**:
+**Response:**
 ```json
 {
-  "success": true,
-  "message": "Subscription deleted successfully"
+  // Number of affected rows (typically 1 for success, -1 for not found)
 }
 ```
 
+**Status Codes:**
+- 200 OK: Request processed (check return value to determine success)
+  - Return value > 0: Subscription deleted successfully
+  - Return value -1: Subscription not found
+
+---
+
 ### Get Subscriptions
 
-Retrieves all subscriptions for the authenticated partner.
+Retrieves all webhook subscriptions for the authenticated partner.
 
-**URL**: `/api/Subscriptions`
+**Endpoint:** `GET /api/Subscriptions`
 
-**Method**: `GET`
+**Authentication:** JWT Bearer token required
 
-**Auth required**: Yes (JWT Bearer token)
-
-**Success Response**:
-- **Code**: 200 OK
-- **Content**: List of subscriptions for the partner
-
-**Error Response**:
-- **Code**: 404 Not Found
-- **Content**: `"Partner does not exist"`
-
-**Example Request**:
-```http
-GET /api/Subscriptions HTTP/1.1
-Host: your-api-domain.com
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-```
-
-**Example Response**:
+**Response:**
 ```json
-[
-  {
-    "id": 123,
-    "name": "Premium Subscription",
-    "description": "Premium subscription with additional features",
-    "price": 19.99,
-    "currency": "USD",
-    "billingFrequency": "monthly",
-    "features": ["Feature 1", "Feature 2", "Feature 3"],
-    "partnerId": 456,
-    "createdDate": "2025-03-21T10:51:34Z"
-  },
-  {
-    "id": 124,
-    "name": "Basic Subscription",
-    "description": "Basic subscription with core features",
-    "price": 9.99,
-    "currency": "USD",
-    "billingFrequency": "monthly",
-    "features": ["Feature 1"],
-    "partnerId": 456,
-    "createdDate": "2025-03-20T15:30:00Z"
-  }
-]
+{
+  "statusCode": 200,
+  "subscriptions": [
+    {
+      "callbarkUrl": "https://example.com/webhook1",
+      "id": 123
+    },
+    {
+      "callbarkUrl": "https://example.com/webhook2",
+      "id": 124
+    }
+  ]
+}
 ```
 
-**Notes**:
-- The partner ID is extracted from the JWT token claims.
-- If the partner ID is not found in the claims, a 404 error is returned.
+**Response Details:**
+| Field | Type | Description |
+|-------|------|-------------|
+| statusCode | HttpStatusCode | Status of the operation |
+| subscriptions | Array | List of subscription details |
+
+**Status Codes:**
+- 200 OK: Subscriptions retrieved successfully (may be an empty array)
+- 404 Not Found: Partner not found
+- 406 Not Acceptable: Error occurred during retrieval
+
+## Models
+
+### SubscriptionRequest
+
+```csharp
+public class SubscriptionRequest
+{
+    [Required]
+    public required Uri CallbarkUrl { get; set; }
+
+    public long Id { get; set; }
+}
+```
+
+### SubscriptionResponse
+
+```csharp
+public class SubscriptionResponse
+{
+    public HttpStatusCode StatusCode { get; set; }
+
+    public virtual List<SubscriptionDetailsResponse>? Subscriptions { get; set; }
+}
+```
+
+### SubscriptionDetailsResponse
+
+```csharp
+public class SubscriptionDetailsResponse
+{
+    [Required]
+    public required Uri CallbarkUrl { get; set; }
+
+    public long Id { get; set; }
+}
+```
+
+## Notes
+
+- The API extracts the partner ID from the JWT token's claims
+- There appears to be a typo in the property name "CallbarkUrl" (instead of "CallbackUrl") that is consistently used throughout the API
+- All responses include an HTTP status code in the response body in addition to the standard HTTP status code in the response header
