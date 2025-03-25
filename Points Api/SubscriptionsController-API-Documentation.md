@@ -1,6 +1,6 @@
 # Subscriptions API Documentation
 
-The Subscriptions API allows partners to manage webhook subscriptions for receiving notifications from the EZ Rewards platform. All endpoints require JWT Bearer authentication.
+The Subscriptions API allows partners to manage webhook subscriptions for receiving notifications from the EZ Rewards platform. Partners can register webhook endpoints that will receive notifications about point value updates and other important events. All endpoints require JWT Bearer authentication.
 
 ## Authorization
 
@@ -165,3 +165,38 @@ public class SubscriptionDetailsResponse
 - The API extracts the partner ID from the JWT token's claims
 - There appears to be a typo in the property name "CallbarkUrl" (instead of "CallbackUrl") that is consistently used throughout the API
 - All responses include an HTTP status code in the response body in addition to the standard HTTP status code in the response header
+
+## Webhook Notifications
+
+Once subscribed, your webhook endpoint will receive POST requests with JSON payloads whenever point values are updated for users associated with your partner account. The system attempts to deliver webhooks immediately when point changes occur.
+
+### Payload Structure
+
+```json
+{
+  "user_id": 123,
+  "pointValue": 100,
+  "pointsLeft": 80,
+  "pointsUsed": 20,
+  "type": "new",
+  "activityType": "Running"
+}
+```
+
+### Payload Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| user_id | long | ID of the user whose points were updated |
+| pointValue | int | Total value of points in this transaction |
+| pointsLeft | int | Remaining unused points |
+| pointsUsed | int | Number of points already used |
+| type | string | Either "new" (if all points are unused) or "spent" (if some points have been used) |
+| activityType | string | Name of the activity type associated with the points |
+
+### Delivery Behavior
+
+- The system makes up to 4 retry attempts for failed webhook deliveries
+- Webhook requests timeout after a reasonable period
+- All webhook delivery attempts are logged in the system for audit purposes
+- Successful delivery is determined by a 2xx HTTP response from your endpoint
