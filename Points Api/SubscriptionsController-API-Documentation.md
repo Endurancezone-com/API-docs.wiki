@@ -196,7 +196,9 @@ Once subscribed, your webhook endpoint will receive POST requests with JSON payl
   "pointsLeft": 80,
   "pointsUsed": 20,
   "type": "new",
-  "activityType": "Running"
+  "activityType": "Running",
+   "reward" : "Brand - Reward"
+   "rewardImage": "https://image.url.com
 }
 ```
 
@@ -210,7 +212,8 @@ Once subscribed, your webhook endpoint will receive POST requests with JSON payl
 | pointsUsed | int | Number of points already used |
 | type | string | Either "new" (if all points are unused) or "spent" (if some points have been used) |
 | activityType | string | Name of the activity type associated with the points |
-
+| reward| string | reward that the points where spent on if any |
+| rewardImage| string | The main reward image |
 ### Delivery Behavior
 
 - The system makes up to 4 retry attempts for failed webhook deliveries
