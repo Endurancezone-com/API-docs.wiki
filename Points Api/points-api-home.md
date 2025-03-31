@@ -77,7 +77,7 @@ Interactive API documentation is available through Swagger:
 
 | Environment | URL |
 |-------------|-----|
-| Test        | https://api.test.points.myezrewards.com/swagger |
+| Test        | https://api.points.test.myezrewards.com/swagger |
 | Production  | https://api.myezrewards.com/points/swagger |
 
 ## Security Requirements
