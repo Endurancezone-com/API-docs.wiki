@@ -197,8 +197,8 @@ Once subscribed, your webhook endpoint will receive POST requests with JSON payl
   "pointsUsed": 20,
   "type": "new",
   "activityType": "Running",
-   "reward" : "Brand - Reward"
-   "rewardImage": "https://image.url.com
+  "reward" : "Brand - Reward",
+  "rewardImage": "https://image.url.com"
 }
 ```
 
