@@ -17,7 +17,7 @@ The Endurance Zone Points API is available in both our test and production envir
 
 | Environment | URL |
 |-------------|-----|
-| Test        | https://api.test.points.myezrewards.com |
+| Test        | https://api.points.test.myezrewards.com |
 | Production  | https://api.myezrewards.com/points/ |
 
 ## Authentication
