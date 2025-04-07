@@ -195,6 +195,7 @@ Once subscribed, your webhook endpoint will receive POST requests with JSON payl
   "pointValue": 100,
   "pointsLeft": 80,
   "pointsUsed": 20,
+  "pointsUsedOnTransaction": 2000,
   "type": "new",
   "activityType": "Running",
   "reward" : "Brand - Reward",
@@ -210,6 +211,7 @@ Once subscribed, your webhook endpoint will receive POST requests with JSON payl
 | pointValue | int | Total value of points in this transaction |
 | pointsLeft | int | Remaining unused points |
 | pointsUsed | int | Number of points already used |
+|pointsUsedOnTransaction| int | Number of points used on the latest transaction eg 2000 spent unlocking x reward |
 | type | string | Either "new" (if all points are unused) or "spent" (if some points have been used) |
 | activityType | string | Name of the activity type associated with the points |
 | reward| string | reward that the points where spent on if any |
