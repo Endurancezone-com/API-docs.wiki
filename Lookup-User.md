@@ -14,7 +14,7 @@ Use the following endpoint to retrieve information related to a specific user. E
 | Query String Parameter        | Description               |
 | ----------        | -------------               |
 | EmailAddress      | User's email address            |
-| PartnerMemberId   | Your unique identifier for this user                             |
+| memberId | Your unique identifier for this user                             |
 
 A typical response would be:
 
