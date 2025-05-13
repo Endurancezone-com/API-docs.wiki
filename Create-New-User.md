@@ -14,7 +14,7 @@ A new user is created by POSTing the following JSON body to the endpoint:
 ````json
 {
     "EmailAddress": "email@endurancezone.com",
-    "PartnerMemberId" : "your-identifier",
+    "ExternalMemberId" : "your-identifier",
     "FirstName" : "FirstName",
     "LastName" : "LastName",
     "Country" :"UK",
