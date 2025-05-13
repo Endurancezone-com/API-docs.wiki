@@ -51,6 +51,6 @@ A successful response looks like:
     "status": "Active",
     "emailAddress": "test@endurancezone.com",
     "country": "UK",
-    "partnerMemberId": "your-identifier"
+    "externalMemberId": "your-identifier"
 }
 ```
