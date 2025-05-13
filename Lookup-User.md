@@ -29,7 +29,7 @@ A typical response would be:
     "firstName": "FirstName",
     "emailAddress": "newone@test.com",
     "country": "UK",
-    "partnerMemberId": "your-identifier"
+    "externalMemberId": "your-identifier"
 }
 ```
 
