@@ -48,7 +48,7 @@ A successful response looks like:
 
 ### Update Organizational Unit Levels
 
-`[PATCH] /v2/meta/OrgUnitLevels`
+`[PATCH] /v2/meta/OrgUnitLevels?useIds=false`
 
 #### Request Body:
 ```json
