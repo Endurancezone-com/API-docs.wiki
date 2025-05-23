@@ -120,7 +120,7 @@ Common status codes include:
 Each endpoint documentation specifies which status codes to expect for that particular operation.
 
 ### What countries are supported?
-The API supports many countries including: USA, UK, Canada, Europe, Mexico, Australia, New Zealand, Africa, India, Dubai, Austria, Belgium, Bulgaria, Switzerland, Germany, Denmark, Spain, France, Ireland, Italy, Luxembourg, Monaco, Netherlands, Norway, Sweden, Singapore, South Africa, UAE, and more. Additional countries can be enabled during onboarding.
+The API supports most countries worldwide. You can specify countries using their three-digit ISO country codes. Examples include: USA (840), GBR (826), CAN (124), DEU (276), FRA (250), JPN (392), AUS (036), and IND (356). For a complete list of supported countries and their codes, please refer to our [Country List](Country-List.md) documentation.
 
 ### Can I test the API before using it in production?
 Yes, use the test environment (https://api.test.myezrewards.com) to test your integration before moving to production.
