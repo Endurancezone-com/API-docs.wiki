@@ -1,3 +1,4 @@
+* [Frequently Asked Questions](FAQ)
 * [Endurance Zone Points Api](points-api-home)
     * [Authorization](Authentication-API-Documentation)
     * [Summary](API-Controllers-Summary)
