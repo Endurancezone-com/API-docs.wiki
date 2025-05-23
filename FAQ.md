@@ -56,7 +56,7 @@ The available user levels are:
 In v2, you can update a user's information by sending a PATCH request to `/v2/users/{identifier}` with the updated user details in JSON format.
 
 ### How do I cancel a user's subscription?
-There appears to be a discrepancy in the documentation. According to Version-2.md, you cancel a user's subscription by sending a POST request to `/v2/users/cancel`. However, the detailed Cancel-User.md documentation specifies using a PATCH request to `/v2/users/{identifier}/cancel` where `identifier` is the user's unique ID. We recommend following the detailed documentation and using PATCH to `/v2/users/{identifier}/cancel`.
+To cancel a user's subscription, send a PATCH request to `/v2/users/{identifier}/cancel` where `identifier` is the user's unique ID. The endpoint will return a 200 status code on successful cancellation.
 
 ### What's the difference between renewing and extending a user subscription?
 - **Renewing**: Send a PATCH request to `/v2/renew` with either the user's email address or partner member ID to renew a subscription for one year from the current date.
