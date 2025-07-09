@@ -52,6 +52,7 @@ The [LeaderBoards Controller](LeaderBoardsController-API-Documentation) manages 
 - **Key Endpoints**:
   - `GET /api/LeaderBoards/{partnerId}` - Get all leaderboards for a partner
   - `POST /api/LeaderBoards/{partnerId}` - Create or update a leaderboard
+  - `POST /api/LeaderBoards/{partnerId}/board/{boardId}/users` - Add multiple users to a leaderboard
   - `GET /api/LeaderBoards/{partnerId}/current/{leaderboardId}` - Get current leaderboard data
 
 ### Machine Learning Controller

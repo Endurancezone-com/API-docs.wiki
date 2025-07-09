@@ -9,6 +9,7 @@ This document provides documentation for the LeaderBoards API endpoints availabl
   - [Add Emails to LeaderBoard](#add-emails-to-leaderboard)
   - [Add or Edit LeaderBoards](#add-or-edit-leaderboards)
   - [Add User to LeaderBoard](#add-user-to-the-leaderboard)
+  - [Add Users to LeaderBoard](#add-users-to-the-leaderboard)
   - [Add User to Streak](#add-user-to-the-streak)
   - [Check Email Address](#check-email-address)
   - [Create New User LeaderBoard](#create-new-user-leaderboard)
@@ -112,6 +113,40 @@ Adds a user to an existing leaderboard.
 **Success Response**:
 - **Code**: 200 OK
 - **Content**: Result of the operation
+
+### Add Users to the LeaderBoard
+
+Adds multiple users to an existing leaderboard in a single request.
+
+**URL**: `/api/LeaderBoards/{partnerId}/board/{boardId}/users`
+
+**Method**: `POST`
+
+**Auth required**: Yes (JWT Bearer token)
+
+**URL Parameters**:
+- `partnerId` (long) - ID of the partner
+- `boardId` (long) - ID of the leaderboard
+
+**Request Body**:
+```json
+[
+  123,
+  456,
+  789
+]
+```
+Array of user IDs to add to the leaderboard.
+
+**Success Response**:
+- **Code**: 200 OK
+- **Content**: 
+```json
+{
+  "usersAdded": 3,
+  "leaderBoardId": 456
+}
+```
 
 ### Add User to the Streak
 
