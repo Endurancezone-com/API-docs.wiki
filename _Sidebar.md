@@ -4,6 +4,7 @@
     * [Summary](API-Controllers-Summary)
     * End Points
       * [Branding End Points](BrandingController-API-Documentation)
+      * [Buckets End Points](BucketsController-API-Documentation)
       * [Competition End Points](CompetitionsController-API-Documentation)
       * [Country End Points](CountryController-API-Documentation)
       * [Leader Boards End Points](LeaderBoardsController-API-Documentation)

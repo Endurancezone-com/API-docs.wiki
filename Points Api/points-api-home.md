@@ -39,6 +39,7 @@ The Points API is organized into several controllers, each handling a specific a
 - **[Partners](PartnerController-API-Documentation)** - Partner management and configuration
 - **[Leaderboards](LeaderBoardsController-API-Documentation)** - Competitive leaderboards
 - **[Competitions](CompetitionsController-API-Documentation)** - User competitions and prizes
+- **[Buckets](BucketsController-API-Documentation)** - Managing point buckets for categorizing and tracking different types of points
 
 For a complete list of available endpoints, see the [API Controllers Summary](API-Controllers-Summary).
 
