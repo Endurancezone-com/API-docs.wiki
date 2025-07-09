@@ -52,16 +52,16 @@ Authorization: Bearer {your_jwt_token}
 ```json
 [
   {
-    "Id": 1,
-    "Name": "Fitness",
-    "Description": "Points earned from fitness activities",
-    "Points": 0
+    "id": 1,
+    "name": "Fitness",
+    "description": "Points earned from fitness activities",
+    "points": 0
   },
   {
-    "Id": 2,
-    "Name": "Wellness",
-    "Description": "Points earned from wellness activities",
-    "Points": 0
+    "id": 2,
+    "name": "Wellness",
+    "description": "Points earned from wellness activities",
+    "points": 0
   }
 ]
 ```
@@ -93,23 +93,23 @@ Authorization: Bearer {your_jwt_token}
 Content-Type: application/json
 
 {
-  "Id": 1,
-  "BucketName": "Fitness Plus",
-  "Description": "Enhanced points earned from fitness activities",
-  "ExpiryDate": "2026-01-01T00:00:00Z",
-  "ShowInUi": true,
-  "PointBucketsActivityTypes": [
+  "id": 1,
+  "bucketName": "Fitness Plus",
+  "description": "Enhanced points earned from fitness activities",
+  "expiryDate": "2026-01-01T00:00:00Z",
+  "showInUi": true,
+  "pointBucketsActivityTypes": [
     {
-      "Active": true,
-      "Id": 1,
-      "Name": "Running",
-      "ActivityTypeId": null
+      "active": true,
+      "id": 1,
+      "name": "Running",
+      "activityTypeId": null
     },
     {
-      "Active": true,
-      "Id": 2,
-      "Name": "Cycling",
-      "ActivityTypeId": null
+      "active": true,
+      "id": 2,
+      "name": "Cycling",
+      "activityTypeId": null
     }
   ]
 }
@@ -151,22 +151,22 @@ Authorization: Bearer {your_jwt_token}
 Content-Type: application/json
 
 {
-  "BucketName": "Nutrition",
-  "Description": "Points earned from nutrition tracking",
-  "ExpiryDate": "2026-01-01T00:00:00Z",
-  "ShowInUi": true,
-  "PointBucketsActivityTypes": [
+  "bucketName": "Nutrition",
+  "description": "Points earned from nutrition tracking",
+  "expiryDate": "2026-01-01T00:00:00Z",
+  "showInUi": true,
+  "pointBucketsActivityTypes": [
     {
-      "Active": true,
-      "Id": 5,
-      "Name": "Meal Logging",
-      "ActivityTypeId": null
+      "active": true,
+      "id": 5,
+      "name": "Meal Logging",
+      "activityTypeId": null
     },
     {
-      "Active": true,
-      "Id": 6,
-      "Name": "Water Intake",
-      "ActivityTypeId": null
+      "active": true,
+      "id": 6,
+      "name": "Water Intake",
+      "activityTypeId": null
     }
   ]
 }
