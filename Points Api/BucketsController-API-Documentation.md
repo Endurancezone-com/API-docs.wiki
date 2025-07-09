@@ -52,16 +52,16 @@ Authorization: Bearer {your_jwt_token}
 ```json
 [
   {
-    "id": 1,
-    "name": "Fitness",
-    "description": "Points earned from fitness activities",
-    "points": 0
+    "Id": 1,
+    "Name": "Fitness",
+    "Description": "Points earned from fitness activities",
+    "Points": 0
   },
   {
-    "id": 2,
-    "name": "Wellness",
-    "description": "Points earned from wellness activities",
-    "points": 0
+    "Id": 2,
+    "Name": "Wellness",
+    "Description": "Points earned from wellness activities",
+    "Points": 0
   }
 ]
 ```
@@ -93,19 +93,23 @@ Authorization: Bearer {your_jwt_token}
 Content-Type: application/json
 
 {
-  "id": 1,
-  "bucketName": "Fitness Plus",
-  "description": "Enhanced points earned from fitness activities",
-  "expiryDate": "2026-01-01T00:00:00Z",
-  "showInUi": true,
-  "pointBucketsActivityTypes": [
+  "Id": 1,
+  "BucketName": "Fitness Plus",
+  "Description": "Enhanced points earned from fitness activities",
+  "ExpiryDate": "2026-01-01T00:00:00Z",
+  "ShowInUi": true,
+  "PointBucketsActivityTypes": [
     {
-      "id": 1,
-      "name": "Running"
+      "Active": true,
+      "Id": 1,
+      "Name": "Running",
+      "ActivityTypeId": null
     },
     {
-      "id": 2,
-      "name": "Cycling"
+      "Active": true,
+      "Id": 2,
+      "Name": "Cycling",
+      "ActivityTypeId": null
     }
   ]
 }
@@ -147,18 +151,22 @@ Authorization: Bearer {your_jwt_token}
 Content-Type: application/json
 
 {
-  "bucketName": "Nutrition",
-  "description": "Points earned from nutrition tracking",
-  "expiryDate": "2026-01-01T00:00:00Z",
-  "showInUi": true,
-  "pointBucketsActivityTypes": [
+  "BucketName": "Nutrition",
+  "Description": "Points earned from nutrition tracking",
+  "ExpiryDate": "2026-01-01T00:00:00Z",
+  "ShowInUi": true,
+  "PointBucketsActivityTypes": [
     {
-      "id": 5,
-      "name": "Meal Logging"
+      "Active": true,
+      "Id": 5,
+      "Name": "Meal Logging",
+      "ActivityTypeId": null
     },
     {
-      "id": 6,
-      "name": "Water Intake"
+      "Active": true,
+      "Id": 6,
+      "Name": "Water Intake",
+      "ActivityTypeId": null
     }
   ]
 }
@@ -181,23 +189,23 @@ The PointBucket model represents a bucket that can hold specific types of points
 
 | Field | Type | Description |
 |-------|------|-------------|
-| bucketName | string | Required. The name of the bucket |
-| description | string | Optional. A description of the bucket |
-| expiryDate | DateTime? | Optional. The date and time when the bucket expires |
-| id | long | The unique identifier for the bucket |
-| pointBucketsActivityTypes | List<ActivityTypeSmallResponse> | The list of activity types associated with this bucket |
-| showInUi | bool | Whether to display this bucket in the UI (default: true) |
+| BucketName | string | Required. The name of the bucket |
+| Description | string | Optional. A description of the bucket |
+| ExpiryDate | DateTime? | Optional. The date and time when the bucket expires |
+| Id | long | The unique identifier for the bucket |
+| PointBucketsActivityTypes | List<ActivityTypeSmallResponse> | The list of activity types associated with this bucket |
+| ShowInUi | bool | Whether to display this bucket in the UI (default: true) |
 
 ### PointBucketResponse
 
 The PointBucketResponse model represents a simplified view of a point bucket, typically used in responses.
 
 | Field | Type | Description |
-|-------|------|-------------|
-| description | string | A description of the bucket |
-| id | long | The unique identifier for the bucket |
-| name | string | The name of the bucket |
-| points | int | The number of points in the bucket |
+|-------|------|-----------|
+| Description | string | A description of the bucket |
+| Id | long | The unique identifier for the bucket |
+| Name | string | The name of the bucket |
+| Points | int | The number of points in the bucket |
 
 ### ActivityTypeSmallResponse
 
