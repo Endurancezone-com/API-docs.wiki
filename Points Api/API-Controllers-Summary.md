@@ -11,6 +11,15 @@ The [Authentication](Authentication-API-Documentation) controller handles user a
 
 ## Controllers Overview
 
+### Buckets Controller
+
+The [Buckets Controller](BucketsController-API-Documentation) manages point buckets for categorizing and tracking different types of points for partners.
+
+- **Key Endpoints**:
+  - `GET /api/Buckets/{partnerId}` - Get all point buckets for a partner
+  - `PATCH /api/Buckets/{partnerId}` - Update an existing point bucket
+  - `POST /api/Buckets/{partnerId}` - Create a new point bucket
+
 ### Branding Controller
 
 The [Branding Controller](BrandingController-API-Documentation) manages partner branding information, including logos, colors, and sidebar branding.

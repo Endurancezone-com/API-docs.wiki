@@ -205,5 +205,7 @@ The ActivityTypeSmallResponse model represents a simplified view of an activity 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| id | long | The unique identifier for the activity type |
-| name | string | The name of the activity type |
+| Active | bool | Whether the activity type is active (default: true) |
+| Id | long | The unique identifier for the activity type |
+| Name | string | The name of the activity type (maximum length: 500) |
+| ActivityTypeId | long? | Optional reference to the parent activity type ID
