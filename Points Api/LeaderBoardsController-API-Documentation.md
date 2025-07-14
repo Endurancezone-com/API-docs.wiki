@@ -5,6 +5,8 @@ This document provides documentation for the LeaderBoards API endpoints availabl
 ## Table of Contents
 
 - [Authentication](#authentication)
+- [Model Definitions](#model-definitions)
+  - [CreateUserLeaderboardRequest](#createuserleaderboardrequest)
 - [Endpoints](#endpoints)
   - [Add Emails to LeaderBoard](#add-emails-to-leaderboard)
   - [Add or Edit LeaderBoards](#add-or-edit-leaderboards)
@@ -36,6 +38,19 @@ All endpoints in the LeaderBoards API require JWT Bearer authentication. Include
 ```
 Authorization: Bearer {your_jwt_token}
 ```
+
+## Model Definitions
+
+### CreateUserLeaderboardRequest
+
+The CreateUserLeaderboardRequest model represents a request to create a new user leaderboard with the following fields:
+
+| Field | Type | Description |
+|-------|------|-------------|
+| name | string | Name of the user leaderboard |
+| activityIds | List<string> | List of activity IDs associated with the leaderboard |
+| daysToRun | long | Number of days the leaderboard will run (default: 0) |
+| startTime | DateTime | Start time of the leaderboard (default: current UTC time) |
 
 ## Endpoints
 
@@ -203,7 +218,25 @@ Creates a new user-specific leaderboard.
 ```json
 {
   "name": "My User Leaderboard",
-  "description": "User leaderboard description"
+  "activityIds": ["1", "2", "3"],
+  "daysToRun": 30,
+  "startTime": "2025-07-14T00:00:00Z"
+}
+```
+
+**Success Response**:
+- **Code**: 200 OK
+- **Content**: Created user leaderboard
+
+**Example Response**:
+```json
+{
+  "id": 123,
+  "name": "My User Leaderboard",
+  "activityIds": ["1", "2", "3"],
+  "daysToRun": 30,
+  "startTime": "2025-07-14T00:00:00Z",
+  "endTime": "2025-08-13T00:00:00Z"
 }
 ```
 

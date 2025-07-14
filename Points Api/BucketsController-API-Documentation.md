@@ -55,13 +55,13 @@ Authorization: Bearer {your_jwt_token}
     "id": 1,
     "name": "Fitness",
     "description": "Points earned from fitness activities",
-    "points": 0
+    "points": 100
   },
   {
     "id": 2,
     "name": "Wellness",
     "description": "Points earned from wellness activities",
-    "points": 0
+    "points": 50
   }
 ]
 ```
@@ -100,16 +100,34 @@ Content-Type: application/json
   "showInUi": true,
   "pointBucketsActivityTypes": [
     {
-      "active": true,
-      "id": 1,
+      "id": 101,
       "name": "Running",
-      "activityTypeId": null
+      "active": true,
+      "activityTypeId": 1,
+      "showOnEarnPointsPage": true,
+      "earnPointsRedirectUrl": "https://example.com/earn/running",
+      "earnPointsExtraInfo": "Earn points for every kilometer you run",
+      "earnPointsImageUrl": "https://example.com/images/running.jpg",
+      "allowToBeUsedForTimeStreak": true,
+      "earnPointsCmsContent": "<div>Run to earn points!</div>",
+      "expireInDaysOfCollecting": 30,
+      "displayPointValue": 10.0,
+      "pointValue": 10.0
     },
     {
-      "active": true,
-      "id": 2,
+      "id": 102,
       "name": "Cycling",
-      "activityTypeId": null
+      "active": true,
+      "activityTypeId": 2,
+      "showOnEarnPointsPage": true,
+      "earnPointsRedirectUrl": "https://example.com/earn/cycling",
+      "earnPointsExtraInfo": "Earn points for every kilometer you cycle",
+      "earnPointsImageUrl": "https://example.com/images/cycling.jpg",
+      "allowToBeUsedForTimeStreak": true,
+      "earnPointsCmsContent": "<div>Cycle to earn points!</div>",
+      "expireInDaysOfCollecting": 30,
+      "displayPointValue": 5.0,
+      "pointValue": 5.0
     }
   ]
 }
@@ -189,23 +207,23 @@ The PointBucket model represents a bucket that can hold specific types of points
 
 | Field | Type | Description |
 |-------|------|-------------|
-| BucketName | string | Required. The name of the bucket |
-| Description | string | Optional. A description of the bucket |
-| ExpiryDate | DateTime? | Optional. The date and time when the bucket expires |
-| Id | long | The unique identifier for the bucket |
-| PointBucketsActivityTypes | List<ActivityTypeSmallResponse> | The list of activity types associated with this bucket |
-| ShowInUi | bool | Whether to display this bucket in the UI (default: true) |
+| id | long | The unique identifier for the bucket |
+| bucketName | string | The name of the bucket (required) |
+| description | string | A description of the bucket (optional) |
+| expiryDate | string (date-time) | The expiration date of the bucket (optional) |
+| showInUi | boolean | Whether to show the bucket in the UI (default: true) |
+| pointBucketsActivityTypes | List<ActivityTypeSmallResponse> | The list of activity types associated with this bucket |
 
 ### PointBucketResponse
 
 The PointBucketResponse model represents a simplified view of a point bucket, typically used in responses.
 
 | Field | Type | Description |
-|-------|------|-----------|
-| Description | string | A description of the bucket |
-| Id | long | The unique identifier for the bucket |
-| Name | string | The name of the bucket |
-| Points | int | The number of points in the bucket |
+|-------|------|-------------|
+| id | long | The unique identifier for the bucket |
+| name | string | The name of the bucket (default: empty string) |
+| description | string | A description of the bucket (default: empty string) |
+| points | integer | The number of points in the bucket (default: 0) |
 
 ### ActivityTypeSmallResponse
 
@@ -213,7 +231,16 @@ The ActivityTypeSmallResponse model represents a simplified view of an activity 
 
 | Field | Type | Description |
 |-------|------|-------------|
-| Active | bool | Whether the activity type is active (default: true) |
-| Id | long | The unique identifier for the activity type |
-| Name | string | The name of the activity type (maximum length: 500) |
-| ActivityTypeId | long? | Optional reference to the parent activity type ID
+| id | long | Unique identifier for the activity |
+| name | string | Name of the activity (max length: 500 characters) |
+| active | boolean | Whether the activity is active (default: true) |
+| activityTypeId | long? | Optional reference to a parent activity type |
+| showOnEarnPointsPage | boolean | Whether to display this activity on the earn points page |
+| earnPointsRedirectUrl | string | URL to redirect to for earning points (optional) |
+| earnPointsExtraInfo | string | Additional information about earning points (optional) |
+| earnPointsImageUrl | string | URL to an image representing the activity (optional) |
+| allowToBeUsedForTimeStreak | boolean | Whether this activity can be used for time streak calculations |
+| earnPointsCmsContent | string | CMS content for the earn points display (optional) |
+| expireInDaysOfCollecting | long? | Number of days after which collected points expire (optional) |
+| displayPointValue | decimal | The point value to display to users (default: 0) |
+| pointValue | decimal | The actual point value awarded (default: 0) |
