@@ -279,10 +279,36 @@ Content-Type: application/json
 
 {
   "name": "Fast Walking",
-  "description": "Fast walking activity",
-  "pointsPerUnit": 7,
-  "unit": "km",
-  "isActive": true
+  "active": true,
+  "activityTypeId": 104,
+  "showOnEarnPointsPage": true,
+  "earnPointsRedirectUrl": "https://example.com/earn/fast-walking",
+  "earnPointsExtraInfo": "Earn more points for fast walking",
+  "earnPointsImageUrl": "https://example.com/images/fast-walking.jpg",
+  "allowToBeUsedForTimeStreak": true,
+  "earnPointsCmsContent": "<div>Fast walk to earn more points!</div>",
+  "expireInDaysOfCollecting": 30,
+  "displayPointValue": 7.0,
+  "pointValue": 7.0
+}
+```
+
+**Example Response**:
+```json
+{
+  "id": 789,
+  "name": "Fast Walking",
+  "active": true,
+  "activityTypeId": 104,
+  "showOnEarnPointsPage": true,
+  "earnPointsRedirectUrl": "https://example.com/earn/fast-walking",
+  "earnPointsExtraInfo": "Earn more points for fast walking",
+  "earnPointsImageUrl": "https://example.com/images/fast-walking.jpg",
+  "allowToBeUsedForTimeStreak": true,
+  "earnPointsCmsContent": "<div>Fast walk to earn more points!</div>",
+  "expireInDaysOfCollecting": 30,
+  "displayPointValue": 7.0,
+  "pointValue": 7.0
 }
 ```
 
