@@ -11,15 +11,6 @@ The [Authentication](Authentication-API-Documentation) controller handles user a
 
 ## Controllers Overview
 
-### Buckets Controller
-
-The [Buckets Controller](BucketsController-API-Documentation) manages point buckets for categorizing and tracking different types of points for partners.
-
-- **Key Endpoints**:
-  - `GET /api/Buckets/{partnerId}` - Get all point buckets for a partner
-  - `PATCH /api/Buckets/{partnerId}` - Update an existing point bucket
-  - `POST /api/Buckets/{partnerId}` - Create a new point bucket
-
 ### Branding Controller
 
 The [Branding Controller](BrandingController-API-Documentation) manages partner branding information, including logos, colors, and sidebar branding.
@@ -52,7 +43,6 @@ The [LeaderBoards Controller](LeaderBoardsController-API-Documentation) manages 
 - **Key Endpoints**:
   - `GET /api/LeaderBoards/{partnerId}` - Get all leaderboards for a partner
   - `POST /api/LeaderBoards/{partnerId}` - Create or update a leaderboard
-  - `POST /api/LeaderBoards/{partnerId}/board/{boardId}/users` - Add multiple users to a leaderboard
   - `GET /api/LeaderBoards/{partnerId}/current/{leaderboardId}` - Get current leaderboard data
 
 ### Machine Learning Controller
@@ -69,6 +59,8 @@ The [Partner Activities Controller](PartnerActivitiesController-API-Documentatio
 - **Key Endpoints**:
   - `GET /api/PartnerActivities/{partnerId}` - Get all activities for a partner
   - `GET /api/PartnerActivities/{partnerId}/activity/{activityId}` - Get details of a specific activity
+  - `POST /api/PartnerActivities/{partnerId}/activity/` - Create a new activity for a partner
+  - `PATCH /api/PartnerActivities/{partnerId}/activity/{activityId}` - Update an existing activity for a partner
 
 ### Partner Controller
 

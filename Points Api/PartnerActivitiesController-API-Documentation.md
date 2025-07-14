@@ -8,6 +8,8 @@ This document provides documentation for the Partner Activities API endpoints av
 - [Endpoints](#endpoints)
   - [Get Activity](#get-activity)
   - [Get Activities](#get-activities)
+  - [Create Activity](#create-activity)
+  - [Update Activity](#update-activity)
 
 ## Authentication
 
@@ -109,3 +111,115 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
   }
 ]
 ```
+
+### Create Activity
+
+Creates a new activity type for a partner.
+
+**URL**: `/api/PartnerActivities/{partnerId}/activity/`
+
+**Method**: `POST`
+
+**Auth required**: Yes (JWT Bearer token)
+
+**URL Parameters**:
+- `partnerId` (long) - ID of the partner
+
+**Request Body**:
+```json
+{
+  "name": "Walking",
+  "description": "Walking activity",
+  "pointsPerUnit": 5,
+  "unit": "km",
+  "isActive": true
+}
+```
+
+**Success Response**:
+- **Code**: 200 OK
+- **Content**: Newly created activity
+
+**Example Request**:
+```http
+POST /api/PartnerActivities/123/activity/ HTTP/1.1
+Host: your-api-domain.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "Walking",
+  "description": "Walking activity",
+  "pointsPerUnit": 5,
+  "unit": "km",
+  "isActive": true
+}
+```
+
+**Example Response**:
+```json
+{
+  "id": 789,
+  "name": "Walking",
+  "description": "Walking activity",
+  "pointsPerUnit": 5,
+  "unit": "km",
+  "isActive": true
+}
+```
+
+### Update Activity
+
+Updates an existing activity type for a partner.
+
+**URL**: `/api/PartnerActivities/{partnerId}/activity/{activityId}`
+
+**Method**: `PATCH`
+
+**Auth required**: Yes (JWT Bearer token)
+
+**URL Parameters**:
+- `partnerId` (long) - ID of the partner
+- `activityId` (long) - ID of the activity to update
+
+**Request Body**:
+```json
+{
+  "name": "Fast Walking",
+  "description": "Fast walking activity",
+  "pointsPerUnit": 7,
+  "unit": "km",
+  "isActive": true
+}
+```
+
+**Success Response**:
+- **Code**: 200 OK
+- **Content**: Updated activity
+
+**Example Request**:
+```http
+PATCH /api/PartnerActivities/123/activity/789 HTTP/1.1
+Host: your-api-domain.com
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "Fast Walking",
+  "description": "Fast walking activity",
+  "pointsPerUnit": 7,
+  "unit": "km",
+  "isActive": true
+}
+```
+
+**Example Response**:
+```json
+{
+  "id": 789,
+  "name": "Fast Walking",
+  "description": "Fast walking activity",
+  "pointsPerUnit": 7,
+  "unit": "km",
+  "isActive": true
+}
