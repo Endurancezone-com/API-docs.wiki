@@ -13,7 +13,7 @@
       * [Partner End Points](PartnerController-API-Documentation)
       * [Partner FAQs End Points](PartnerFaqsController-API-Documentation)
       * [Partner Level Points End Points](PartnerLevelPointsController-API-Documentation)
-      * [Reward Points End Points](RewardPointsController-API-Documentation)
+      
       * [Subscriptions End Points](SubscriptionsController-API-Documentation)
       * [User Audit End Points](UserAuditController-API-Documentation)
       * [Users End Points](UsersController-API-Documentation)
