@@ -34,7 +34,6 @@
       * [Upsert User](Upsert-(Create-or-Update)-User)
       * [Reporting](Reporting)
       * [Org units](Org-Units)
-      * [Rewards](RewardsDocumentation)
       * [Manage User](Manage-User)
       * [Cancel User](Cancel-User)
       * [Analytics](Analytics)
