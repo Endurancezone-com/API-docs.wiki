@@ -9,7 +9,7 @@ Use the following endpoint to retrieve information related to a specific user. E
     404 - Either the email address or the PartnerMemberId specified could not be found
 ````
 
-```[GET] /v2/users?EmailAddress={{emailAddress}}&PartnerMemberId={{ID}}```
+```[GET] /v2/users?EmailAddress={{emailAddress}}&memberId={{ID}}```
 
 | Query String Parameter        | Description               |
 | ----------        | -------------               |
