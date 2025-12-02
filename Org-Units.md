@@ -1,4 +1,4 @@
-# Orginisation Units
+# Organisation Units
 
 Gets the Org Units and their levels that are configured
 

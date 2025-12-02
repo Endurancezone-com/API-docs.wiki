@@ -1,6 +1,6 @@
 # Reporting
 
-Statisics on page and reward usuage.
+Statistics on page and reward usage.
 
 ## HTTP Response Values
 
@@ -14,8 +14,8 @@ Statisics on page and reward usuage.
 
 | Name        | Description                                 |
 | ----------        | -------------                                 |
-| fromDate| (required) The start date to base the statstics on                                |
-| toDate| (required) The enddate to base the statstics on                                                                         |
+| fromDate| (required) The start date to base the statistics on                                |
+| toDate| (required) The end date to base the statistics on                                                                         |
 
 A successful response looks like:
 

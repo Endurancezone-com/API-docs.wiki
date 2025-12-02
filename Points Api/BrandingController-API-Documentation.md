@@ -60,7 +60,7 @@ Authorization: Bearer {your_jwt_token}
   "brandingFooterBack": "#000000",
   "brandingFooterTextColor": "#FFFFFF",
   "brandingHotOffersLabel": "Hot Offers",
-  "brandingLifestyleReawrdsLabel": "Lifestyle Rewards",
+  "brandingLifestyleRewardsLabel": "Lifestyle Rewards",
   "brandingLifestyleRewardsUrl": "https://example.com/rewards",
   "brandingLockRewardIcon": "#FF0000",
   "brandingLoginBkgrdImageUrl": "https://example.com/images/login-bg.jpg",
@@ -152,7 +152,7 @@ Authorization: Bearer {your_jwt_token}
   "brandingFooterBack": "#000000",
   "brandingFooterTextColor": "#FFFFFF",
   "brandingHotOffersLabel": "Hot Offers",
-  "brandingLifestyleReawrdsLabel": "Lifestyle Rewards",
+  "brandingLifestyleRewardsLabel": "Lifestyle Rewards",
   "brandingLifestyleRewardsUrl": "https://example.com/rewards",
   "brandingLockRewardIcon": "#FF0000",
   "brandingLoginBkgrdImageUrl": "https://example.com/images/login-bg.jpg",
@@ -362,7 +362,7 @@ The Branding model contains all branding-related information for a partner.
 | brandingFooterBack | string | Background color for footer |
 | brandingFooterTextColor | string | Text color for footer |
 | brandingHotOffersLabel | string | Label for hot offers section |
-| brandingLifestyleReawrdsLabel | string | Label for lifestyle rewards section |
+| brandingLifestyleRewardsLabel | string | Label for lifestyle rewards section |
 | brandingLifestyleRewardsUrl | string | URL for lifestyle rewards |
 | brandingLockRewardIcon | string | Color code for lock reward icon |
 | brandingLoginBkgrdImageUrl | string | Background image URL for login page |
