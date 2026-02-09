@@ -1,8 +1,8 @@
-# Endurance Zone Points API
+# EZ Loyalty Points API
 
 ## Overview of the API
 
-The Endurance Zone Points API is designed for developers who want to build applications that interact with the Endurance Zone rewards platform. This API provides comprehensive functionality for managing user points, rewards, partner activities, and more within the EZ Rewards ecosystem.
+The EZ Loyalty Points API is designed for developers who want to build applications that interact with the EZ Loyalty rewards platform. This API provides comprehensive functionality for managing user points, rewards, partner activities, and more within the EZ Rewards ecosystem.
 
 The Points API enables developers to:
 - Manage user points and rewards
@@ -13,7 +13,7 @@ The Points API enables developers to:
 
 ## Accessing the API
 
-The Endurance Zone Points API is available in both our test and production environments:
+The EZ Loyalty Points API is available in both our test and production environments:
 
 | Environment | URL |
 |-------------|-----|
@@ -89,7 +89,7 @@ Access to the API must be made using TLS 1.2 or higher (less secure versions of 
 
 To get started with the Points API:
 
-1. Obtain an API key from the Endurance Zone team
+1. Obtain an API key from the EZ Loyalty team
 2. Use the Authentication endpoint to get a JWT token
 3. Use the token in your API requests
 4. Explore the various endpoints available in the API

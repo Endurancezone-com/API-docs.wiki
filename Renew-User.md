@@ -42,7 +42,7 @@ A successful response looks like:
         "LastName": "lastName",
         "Status": "Active",
         "FirstName": "firstName",
-        "EmailAddress": "EMAIL@endurancezone.com",
+        "EmailAddress": "EMAIL@ez-loyalty.com",
         "Identifier": 15006401
     }
 }

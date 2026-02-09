@@ -1,5 +1,5 @@
 * [Frequently Asked Questions](FAQ)
-* [Endurance Zone Points Api](points-api-home)
+* [EZ Loyalty Points Api](points-api-home)
     * [Authorization](Authentication-API-Documentation)
     * [Summary](API-Controllers-Summary)
     * End Points
@@ -18,7 +18,7 @@
       * [User Audit End Points](UserAuditController-API-Documentation)
       * [Users End Points](UsersController-API-Documentation)
       * [User Points End Points](UsersPointsController-API-Documentation)
-* [Endurance Zone Admin Api](Home)
+* [EZ Loyalty Admin Api](Home)
   * [V1](Version-1)
     * [Authorization](Authorisation-v1)
     * [End Points](Version-1)

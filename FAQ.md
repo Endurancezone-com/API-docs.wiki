@@ -1,9 +1,9 @@
-# Endurance Zone API - Frequently Asked Questions
+# EZ Loyalty API - Frequently Asked Questions
 
 ## General Questions
 
-### What is the Endurance Zone API?
-The Endurance Zone API allows developers to interact with the Endurance Zone platform. It provides endpoints for managing users, handling rewards, and accessing various features of the platform.
+### What is the EZ Loyalty API?
+The EZ Loyalty API allows developers to interact with the EZ Loyalty platform. It provides endpoints for managing users, handling rewards, and accessing various features of the platform.
 
 ### Which environments are available for the API?
 The API is available in both test and production environments:
@@ -27,7 +27,7 @@ Version 1 uses form-based requests with a single endpoint (`/members`) and diffe
 
 ### How do I authenticate with the API?
 Authentication is a two-step process:
-1. Obtain an API key from Endurance Zone
+1. Obtain an API key from EZ Loyalty
 2. Exchange this API key for a Bearer token by calling the `/v2/GetAuthToken` endpoint
 3. Include the Bearer token in the `Authorization` header for all subsequent requests
 
@@ -69,7 +69,7 @@ In v2, there are multiple ways to look up a user:
 3. By level: GET `/v2/users/{level}/level`
 
 ### What is a user identifier and how do I get it?
-A user identifier is a unique numeric ID assigned to each user by the Endurance Zone system. You can obtain it by:
+A user identifier is a unique numeric ID assigned to each user by the EZ Loyalty system. You can obtain it by:
 1. Looking up a user by email or partner member ID
 2. Checking the response when creating a new user
 3. It's included in most API responses that return user information
@@ -101,7 +101,7 @@ User lookup responses include:
 - partnerMemberId: Your identifier for this user
 
 ### What is the loginUrl in the API responses?
-The loginUrl is a personalized URL that allows the user to log into the Endurance Zone rewards platform directly. This URL contains an authentication token (iframe parameter) and should be provided to the user to access their rewards.
+The loginUrl is a personalized URL that allows the user to log into the EZ Loyalty rewards platform directly. This URL contains an authentication token (iframe parameter) and should be provided to the user to access their rewards.
 
 ## Technical Questions
 
@@ -140,4 +140,4 @@ This typically means the user doesn't exist in the system. Double-check:
 3. You're using the correct environment (test vs. production)
 
 ### How do I report issues with the API?
-Contact Endurance Zone support with details about the issue you're experiencing, including request details and any error responses received.
+Contact EZ Loyalty support with details about the issue you're experiencing, including request details and any error responses received.

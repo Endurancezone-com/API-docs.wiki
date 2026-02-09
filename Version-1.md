@@ -1,4 +1,4 @@
-# Endurance Zone API - Version 1
+# EZ Loyalty API - Version 1
 
 
 ## Endpoints

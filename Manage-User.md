@@ -27,7 +27,7 @@ Managing a membership by PATCHing the following JSON body to the endpoint:
 
 ````json
 {
-    "emailAddress": "test@endurancezone.com",
+    "emailAddress": "test@ez-loyalty.com",
     "firstName" : "FirstName",
     "lastName" : "LastName",
     "country" :"UK",
@@ -60,7 +60,7 @@ A successful response looks like:
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com",
+    "emailAddress": "test@ez-loyalty.com",
     "country": "UK",
     "partnerMemberId": "your-identifier"
 }

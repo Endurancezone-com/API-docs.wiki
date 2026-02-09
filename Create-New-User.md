@@ -13,7 +13,7 @@ A new user is created by POSTing the following JSON body to the endpoint:
 
 ````json
 {
-    "EmailAddress": "email@endurancezone.com",
+    "EmailAddress": "email@ez-loyalty.com",
     "PartnerMemberId" : "your-identifier",
     "FirstName" : "FirstName",
     "LastName" : "LastName",
@@ -49,7 +49,7 @@ A successful response looks like:
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com",
+    "emailAddress": "test@ez-loyalty.com",
     "country": "UK",
     "externalMemberId": "your-identifier"
 }

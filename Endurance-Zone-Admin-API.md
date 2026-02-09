@@ -1,12 +1,12 @@
-# Endurance Zone API
+# EZ Loyalty API
 
 ## Overview of the API
 
-The Endurance Zone API is intended for developers who want to write applications that interact with Endurance Zone. Below is a description of some of the basic concepts of the API and an overview of the different endpoints that the API supports.
+The EZ Loyalty API is intended for developers who want to write applications that interact with EZ Loyalty. Below is a description of some of the basic concepts of the API and an overview of the different endpoints that the API supports.
 
 ## Accessing the API
 
-The Endurance Zone API is available in both our staging and production environments:
+The EZ Loyalty API is available in both our staging and production environments:
 
 | Environment       | URL                |
 | ----------        | -------------              |  

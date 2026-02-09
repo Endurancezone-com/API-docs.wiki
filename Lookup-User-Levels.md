@@ -32,7 +32,7 @@ A typical response would be:
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com",
+    "emailAddress": "test@ez-loyalty.com",
     "country": "UK",
     "partnerMemberId": "your-identifier"
 },
@@ -43,7 +43,7 @@ A typical response would be:
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Cancelled",
-    "emailAddress": "test2@endurancezone.com",
+    "emailAddress": "test2@ez-loyalty.com",
     "country": "UK",
     "partnerMemberId": "your-identifier"
 }]

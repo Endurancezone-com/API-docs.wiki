@@ -10,7 +10,7 @@ A user can be created or updated (upsert operation) by POSTing the following JSO
 
 ```json
 {
-    "EmailAddress": "email@endurancezone.com",
+    "EmailAddress": "email@ez-loyalty.com",
     "PartnerMemberId" : "your-identifier",
     "FirstName" : "FirstName",
     "LastName" : "LastName",
@@ -44,7 +44,7 @@ HTTP/1.1 200 OK
     "firstName": "FirstName",
     "lastName": "LastName",
     "status": "Active",
-    "emailAddress": "test@endurancezone.com",
+    "emailAddress": "test@ez-loyalty.com",
     "country": "UK",
     "partnerMemberId": "your-identifier",
     "action": "Update"
