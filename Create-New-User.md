@@ -32,7 +32,7 @@ A new user is created by POSTing the following JSON body to the endpoint:
 | LastName          | User last name                                                                        |
 | EmailAddress      | User's email address                              |
 | PartnerMemberId   | (Optional) Your unique identifier for this user                                       |
-| Country           | (Optional) See [Country List](https://github.com/Endurancezone-com/API-docs/wiki/Country-List)  |
+| Country           | See [Country List](https://github.com/Endurancezone-com/API-docs/wiki/Country-List)  |
 | Level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
 |OrgUnitLevels | list of strings, that break the members down into sub groups of your company, only needed if you are sub categorising your members |
 A successful response looks like:
