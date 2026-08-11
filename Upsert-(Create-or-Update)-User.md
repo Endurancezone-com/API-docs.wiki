@@ -29,7 +29,7 @@ A user can be created or updated (upsert operation) by POSTing the following JSO
 | LastName | User last name |
 | EmailAddress | User's email address |
 | PartnerMemberId | (Optional) Your unique identifier for this user |
-| Country | (Optional) Acceptable values are: USA, UK, Canada, Europe, Mexico, Australia, New Zealand, Africa, India, Dubai, Austria, Belgium, Bulgaria, Switzerland, Germany, Denmark, Spain, France, Ireland, Italy, Luxembourg, Monaco, Netherlands, Norway, Sweden, Singapore, South Africa, UAE - *additional countries can be enabled as part of the onboarding |
+| Country | Acceptable values are: USA, UK, Canada, Europe, Mexico, Australia, New Zealand, Africa, India, Dubai, Austria, Belgium, Bulgaria, Switzerland, Germany, Denmark, Spain, France, Ireland, Italy, Luxembourg, Monaco, Netherlands, Norway, Sweden, Singapore, South Africa, UAE - *additional countries can be enabled as part of the onboarding |
 | Level | Acceptable values are: Basic, Basic Plus, Premium, Premium Plus |
 | OrgUnitLevels | list of strings, that break the members down into sub groups of your company, only needed if you are sub categorizing your members |
 
