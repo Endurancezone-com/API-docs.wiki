@@ -11,24 +11,19 @@ The API is available in both test and production environments:
 - Production: https://api.myezrewards.com/{version}/{endpoint}
 
 ### What versions of the API are currently available?
-There are two versions of the API:
-- Version 1 (v1): The original API with form-based requests
-- Version 2 (v2): The newer API with JSON-based requests and RESTful endpoints
+The current version of the API is Version 2 (v2), which uses JSON-based requests and RESTful endpoints. Version 1 (v1) is legacy and is not part of the public API.
 
 ### Is there API documentation available?
 Yes, Swagger documentation is available at:
 - Test: https://api.test.myezrewards.com/swagger/index.html?urls.primaryName=v2
 - Production: https://api.myezrewards.com/swagger/index.html?urls.primaryName=v2
 
-### What's the main difference between v1 and v2 of the API?
-Version 1 uses form-based requests with a single endpoint (`/members`) and differentiates operations using a `Type` parameter. Version 2 follows RESTful principles with distinct endpoints for different operations and uses JSON for request/response payloads.
-
 ## Authentication Questions
 
 ### How do I authenticate with the API?
-Authentication is a two-step process:
+Authentication is a three-step process:
 1. Obtain an API key from EZ Loyalty
-2. Exchange this API key for a Bearer token by calling the `/v2/GetAuthToken` endpoint
+2. Exchange this API key for a Bearer token by calling `GET /v2/GetAuthToken` with the API key in the `ApiKey` header
 3. Include the Bearer token in the `Authorization` header for all subsequent requests
 
 ### How long are Bearer tokens valid?
@@ -53,18 +48,18 @@ The available user levels are:
 - Premium Plus
 
 ### How do I update a user's information?
-In v2, you can update a user's information by sending a PATCH request to `/v2/users/{identifier}` with the updated user details in JSON format.
+In v2, you can update a user's information by sending a PATCH request to `/v2/users/{identifier}` (or to `/v2/users`, identifying the user by email address or partner member ID) with the updated user details in JSON format.
 
 ### How do I cancel a user's subscription?
 To cancel a user's subscription, send a PATCH request to `/v2/users/{identifier}/cancel` where `identifier` is the user's unique ID. The endpoint will return a 200 status code on successful cancellation.
 
 ### What's the difference between renewing and extending a user subscription?
-- **Renewing**: Send a PATCH request to `/v2/renew` with either the user's email address or partner member ID to renew a subscription for one year from the current date.
-- **Extending**: Send a PATCH request to `/v2/users/{identifier}/renew` to extend a subscription to a specific date. You can optionally include a `RenewDate` in UTC format, or it will default to one year from now.
+- **Renewing**: Send a PATCH request to `/v2/users/renew` with either the user's email address or partner member ID to renew a subscription for one year from the current date.
+- **Extending**: Send a PATCH request to `/v2/users/{identifier}/renew` to extend a subscription to a specific date. You can optionally include a `RenewDate`, or it will default to one year from now.
 
 ### How do I look up a user?
 In v2, there are multiple ways to look up a user:
-1. By email or partner member ID: GET `/v2/users?EmailAddress={email}&PartnerMemberId={id}`
+1. By email or partner member ID: GET `/v2/users?EmailAddress={email}&memberId={id}`
 2. By user identifier: GET `/v2/users/{identifier}`
 3. By level: GET `/v2/users/{level}/level`
 
@@ -80,8 +75,8 @@ Org Unit Levels allow you to categorize users into subgroups of your organizatio
 ### What user statuses might I encounter?
 User statuses typically include:
 - Active: User has a valid subscription
+- Inactive: User is not currently active
 - Cancelled: User's subscription has been cancelled
-- Expired: User's subscription has expired
 
 ## Response Handling
 
@@ -92,13 +87,16 @@ API responses in v2 are in JSON format. Successful responses include data about 
 User lookup responses include:
 - identifier: The user's unique ID
 - joinDate: When the user joined
+- renewalDate: When the user's subscription renews
 - loginUrl: URL for the user to access their account
+- hubLoginUrl: URL for the user to access their account via the hub
 - level: The user's subscription level
 - status: Current status of the account
 - firstName/lastName: User's name
 - emailAddress: User's email address
-- country: User's country
-- partnerMemberId: Your identifier for this user
+- orgUnits: The user's org units (if any)
+
+Responses to creating a user also include `externalMemberId`, your identifier for this user.
 
 ### What is the loginUrl in the API responses?
 The loginUrl is a personalized URL that allows the user to log into the EZ Loyalty rewards platform directly. This URL contains an authentication token (iframe parameter) and should be provided to the user to access their rewards.
@@ -111,7 +109,6 @@ The API requires TLS 1.2 or higher. Less secure versions of TLS are not supporte
 ### What HTTP status codes might I encounter?
 Common status codes include:
 - 200: Successful operation
-- 201: Resource successfully created
 - 400: Invalid request or payload
 - 401: Unauthorized (invalid or missing authentication)
 - 404: Resource not found
@@ -120,7 +117,7 @@ Common status codes include:
 Each endpoint documentation specifies which status codes to expect for that particular operation.
 
 ### What countries are supported?
-The API supports most countries worldwide. You can specify countries using their three-digit ISO country codes. Examples include: USA (840), GBR (826), CAN (124), DEU (276), FRA (250), JPN (392), AUS (036), and IND (356). For a complete list of supported countries and their codes, please refer to our [Country List](Country-List.md) documentation.
+The API supports most countries worldwide. You can specify a country using its name, two-letter code or three-letter ISO code (case insensitive). Examples include: USA, GBR, CAN, DEU, FRA, JPN, AUS and IND. For a complete list of supported countries and their codes, please refer to our [Country List](Country-List) documentation.
 
 ### Can I test the API before using it in production?
 Yes, use the test environment (https://api.test.myezrewards.com) to test your integration before moving to production.

@@ -1,6 +1,8 @@
 
 # Authorization
 
+> **Note:** Version 1 is legacy and is not part of the public API. Use [Version 2](Version-2).
+
 In order to use the EZ Loyalty API your application will need a valid API key. For security reasons different keys are required for different environments.
 
 The API key should be used in all calls to the API by providing it in the ```ApiKey``` header.

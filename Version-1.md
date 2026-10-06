@@ -1,5 +1,7 @@
 # EZ Loyalty API - Version 1
 
+> **Note:** Version 1 is legacy and is not part of the public API. Use [Version 2](Version-2).
+
 
 ## Endpoints
 

@@ -1,15 +1,15 @@
 # Extend user
 
-Extend a membership will set the renewal date to one year from the current date and will set the user status to ‘Active’.
+Extend a membership will set the renewal date to the supplied date (by default one year from the current date, less one day) and will set the user status to ‘Active’.
 
 ## HTTP Response Values
 
 ````text
     HTTP - 200 - Successful renewal
-    HTTP - 404 - User Id supplied could not be found
+    HTTP - 404 - User Id supplied could not be found (the response body text is ```400- NOT OK```)
 ````
 
-```[PATCH] /v2/users/{{identifier}}}/renew/```
+```[PATCH] /v2/users/{{identifier}}/renew```
 
 | Route Parameter        | Description               |
 | ----------        | -------------               |
@@ -20,31 +20,31 @@ Extending a membership is done by PATCHing to the following JSON body to the end
 ````json
 
 {
-    "RenewDate" : {{UTC Date Time}}}
+    "RenewDate" : "2027-05-26T00:00:00Z"
 }
 ````
 
 | Field        | Description               |
 | ----------        | -------------               |
-| RenewDate         | ```UTC Date Time``` (optional - defaults to a year from now)          |
+| RenewDate         | ```UTC Date Time``` - the property must be present in the body, set it to ```null``` to default to a year from now (less one day)          |
 
 A successful response looks like:
 
 ```json
 {
-    "ResultDetails": "User subscription renewed successfully",
-    "MemberUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-     "User": {
-        "RenewalDate": "2025-05-27",
-        "API": "Members",
-        "JoinDate": "2024-04-25",
-        "loginUrl": "https://test.myezrewards.com/slug??iframe=vgnppl6vhJpUq1q2EaPV",
-        "level": "Basic",
-        "LastName": "lastName",
-        "Status": "Active",
-        "FirstName": "FirstName",
-        "EmailAddress": "email@ez-loyalty.com",
-        "identifier": 15006401
-    }
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=ffe2SLrm4qrvyulsci",
+    "Level": "Basic",
+    "LastName": "LastName",
+    "Status": "Active",
+    "FirstName": "FirstName",
+    "EmailAddress": "email@ez-loyalty.com",
+    "Identifier": 15006401,
+    "ExternalMemberId": null,
+    "OrgUnits": null,
+    "Action": null
 }
 ```

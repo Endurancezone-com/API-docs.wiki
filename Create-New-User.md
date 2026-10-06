@@ -5,8 +5,9 @@ A new user is created by POSTing the following JSON body to the endpoint:
 ## HTTP Response Values
 
 ````text
-    201 - Successful creation of a new user
-    400 - The payload sent is not correct or valid
+    200 - Successful creation of a new user
+    400 - The payload sent is not correct or valid (missing required field, invalid Level or Country)
+    409 - A user already exists with that email address or PartnerMemberId
 ````
 
 `[POST] /v2/users/`
@@ -28,29 +29,43 @@ A new user is created by POSTing the following JSON body to the endpoint:
 
 | Name        | Description                                 |
 | ----------        | -------------                                 |
-| FirstName         | User first name                                |
-| LastName          | User last name                                                                        |
-| EmailAddress      | User's email address                              |
+| FirstName         | User first name - Required                                |
+| LastName          | User last name - Required                                                                        |
+| EmailAddress      | User's email address - Required                              |
 | PartnerMemberId   | (Optional) Your unique identifier for this user                                       |
-| Country           | See [Country List](https://github.com/Endurancezone-com/API-docs/wiki/Country-List)  |
-| Level       | Acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
-|OrgUnitLevels | list of strings, that break the members down into sub groups of your company, only needed if you are sub categorising your members |
+| Country           | Required - see [Country List](https://github.com/Endurancezone-com/API-docs/wiki/Country-List)  |
+| Level       | Required - acceptable values are: ```Basic```, ```Basic Plus```, ```Premium```, ```Premium Plus``` |
+|OrgUnitLevels | (Optional) list of strings, that break the members down into sub groups of your company (org unit names or Ids, see [Org units](Org-Units)), only needed if you are sub categorising your members |
+
+If your account is set up to allow anonymous users, ```PartnerMemberId``` is required instead of ```FirstName```, ```LastName``` and ```EmailAddress```.
+
 A successful response looks like:
 
-`HTTP/1.1 201 Created`
-
-`Location: https://api.myezrewards.com/v2/users/15140131`
+`HTTP/1.1 200 OK`
 
 ```json
 {
-    "identifier": 15140131,
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "level": "Basic",
-    "firstName": "FirstName",
-    "lastName": "LastName",
-    "status": "Active",
-    "emailAddress": "test@ez-loyalty.com",
-    "country": "UK",
-    "externalMemberId": "your-identifier"
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=ffe2SLrm4qrvyulsci",
+    "Level": "Basic",
+    "LastName": "LastName",
+    "Status": "Active",
+    "FirstName": "FirstName",
+    "EmailAddress": "email@ez-loyalty.com",
+    "Identifier": 15140131,
+    "ExternalMemberId": "your-identifier",
+    "OrgUnits": [
+        { "Children": null, "Id": 101, "Name": "London Gymn" },
+        { "Children": null, "Id": 102, "Name": "Bristol Gymn" }
+    ],
+    "Action": null
 }
 ```
+
+- `Level` is returned without spaces (e.g. `BasicPlus`).
+- `EmailAddress` is stored in lower case.
+- `RenewalDate` is set to one year from the join date (less one day).
+- `OrgUnits` only contains the top level org units, with their children nested under `Children`.

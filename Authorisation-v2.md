@@ -3,12 +3,12 @@
 
 In order to use the EZ Loyalty API your application will need a valid API key to create a Bearer Token, which can then be used for all Api Calls. For security reasons different keys are required for different environments.
 
-The API key should be used in calls to GetAuthToken to the API by providing it in the ```ApiKey``` header.
+The API key should be used in calls to GetAuthToken (`[GET] /v2/GetAuthToken`) by providing it in the ```ApiKey``` header. All other endpoints require the Bearer token in the ```Authorization``` header.
 
-Endpoints will return a ```401``` status code if the API Key provided is missing, invalid or expired.  
+Endpoints will return a ```401``` status code if the API Key (for GetAuthToken) or Bearer token (for all other calls) provided is missing, invalid or expired.  
 
 ```text
-NOTE: Bearer tokens have a life span of 5 minutes before they expire and a new one needs generating.</mark>
+NOTE: Bearer tokens have a life span of 5 minutes before they expire and a new one needs generating.
 ```
 
 See below for an example of an API key being used

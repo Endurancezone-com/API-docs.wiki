@@ -1,4 +1,5 @@
 
+The `Country` field accepts the Name, Code (two-letter) or Iso Code (three-letter) of any country in the list below (case insensitive).
 
 Name | Code | Iso Code
 -- | -- | --

@@ -6,30 +6,34 @@ Use the following endpoint to retrieve information related to a specific user. E
 
 ````text
     200 - Successful lookup of members details
-    404 - Either the email address or the PartnerMemberId specified could not be found
+    404 - Either the email address or the PartnerMemberId specified could not be found (the response body text is ```400- NOT OK```)
 ````
 
-```[GET] /v2/users?EmailAddress={{emailAddress}}&memberId={{ID}}```
+```[GET] /v2/users?emailAddress={{emailAddress}}&memberId={{ID}}```
 
 | Query String Parameter        | Description               |
 | ----------        | -------------               |
-| EmailAddress      | User's email address            |
-| memberId | Your unique identifier for this user                             |
+| emailAddress      | User's email address            |
+| memberId | Your unique identifier for this user (the PartnerMemberId) - takes precedence over emailAddress if both are supplied |
 
 A typical response would be:
 
 ```json
 {
-    "identifier": 15006401,
-    "joinDate": "2023-12-06",
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "level": "Basic",
-    "lastName": "LastName",
-    "status": "Active",
-    "firstName": "FirstName",
-    "emailAddress": "newone@test.com",
-    "country": "UK",
-    "externalMemberId": "your-identifier"
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2023-12-06",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=ffe2SLrm4qrvyulsci",
+    "Level": "Basic",
+    "LastName": "LastName",
+    "Status": "Active",
+    "FirstName": "FirstName",
+    "EmailAddress": "newone@test.com",
+    "Identifier": 15006401,
+    "ExternalMemberId": "your-identifier",
+    "OrgUnits": null,
+    "Action": null
 }
 ```
 
@@ -41,7 +45,8 @@ Use the following endpoint to retrieve information related to a specific user. `
 
 ````text
     200 - Successful lookup of members details
-    404 - The identifier for the user could not be found
+    400 - The identifier is not greater than zero
+    404 - The identifier for the user could not be found (the response body text is ```400- NOT OK```)
 ````
 
 ```[GET] /v2/users/{{identifier}}```
@@ -50,19 +55,23 @@ Use the following endpoint to retrieve information related to a specific user. `
 | ----------        | -------------               |
 | identifier      | User's Id            |
 
-A typical response would be:
+A typical response would be (this endpoint does not return `ExternalMemberId`):
 
 ```json
 {
-    "identifier": 15006401,
-    "joinDate": "2023-12-06",
-    "loginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
-    "level": "Basic",
-    "lastName": "LastName",
-    "status": "Active",
-    "firstName": "FirstName",
-    "emailAddress": "newone@test.com",
-    "country": "UK",
-    "externalMemberId": "your-identifier"
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2023-12-06",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=ffe2SLrm4qrvyulsci",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=ffe2SLrm4qrvyulsci",
+    "Level": "Basic",
+    "LastName": "LastName",
+    "Status": "Active",
+    "FirstName": "FirstName",
+    "EmailAddress": "newone@test.com",
+    "Identifier": 15006401,
+    "ExternalMemberId": null,
+    "OrgUnits": null,
+    "Action": null
 }
 ```
