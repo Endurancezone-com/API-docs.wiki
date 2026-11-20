@@ -107,14 +107,14 @@ The API also provides pre-computed churn metrics so partners do not need to buil
 | `GET /api/users/counts` | Total, active, churned, renewed, cancelled, and expired counts. Supports `joinedBefore` and `joinedAfter` date filters. |
 | `GET /api/users/cohorts` | Cohort retention table by join month, showing how many members from each cohort are still active (last 24 months). |
 | `GET /api/users/segments` | Churn rates broken down by country and member level (top 5 of each), including a count of high-risk users (renewal expiring within 30 days). |
-| `GET /api/users/elastic` | Bulk export of users with login data from Elasticsearch. Useful for feeding external BI tools or churn models. |
+| `GET /api/users/elastic` | Bulk export of users with login data. Useful for feeding external BI tools or churn models. |
 | `GET /odata/UsersElastic` | OData-paged version of the above, suitable for large-scale extraction with `$filter` support on `DateJoined`. |
 
 ---
 
 ## How Each Number Is Calculated
 
-All three built-in endpoints are scoped to the authenticated partner automatically. You never pass a partner ID. They read the member records in the database on every call. The controller does not wrap these three endpoints in the 30-minute cache, so the figures reflect the database at the moment of the request.
+All three built-in endpoints are scoped to the authenticated partner automatically. You never pass a partner ID. They are not held in the 30-minute cache, so the figures reflect your data at the moment of the request.
 
 ### The building-block definitions
 

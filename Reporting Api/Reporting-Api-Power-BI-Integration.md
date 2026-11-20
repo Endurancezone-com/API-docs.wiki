@@ -534,7 +534,7 @@ Use Power BI streaming datasets for real-time updates:
 
 **Why it matters:** the simple queries in this guide call `Web.Contents` once and read `source[value]`. That returns only the first page. If your partner has more rows than the page size (1000 by default; the maximum `$top` is 1000, except `UsersElastic`), your report will silently show only part of the data.
 
-**How the API pages:** when more rows exist, the JSON response includes an `@odata.nextLink` field containing the full URL of the next page. When the field is missing, you have the last page. (For Elasticsearch-backed endpoints such as `TrackingActivities`, `TrackingLogins` and `UsersElastic`, the link switches to a `searchAfter` value for deep paging. Following the link as given handles this for you.)
+**How the API pages:** when more rows exist, the JSON response includes an `@odata.nextLink` field containing the full URL of the next page. When the field is missing, you have the last page. (For high-volume endpoints such as `TrackingActivities`, `TrackingLogins` and `UsersElastic`, the link switches to a `searchAfter` value for deep paging. Following the link as given handles this for you.)
 
 **A pattern that follows the links.** The query below calls the API repeatedly, using each response's `@odata.nextLink` as the next URL, and combines the pages. It uses standard Power Query functions (`List.Generate`, `Web.Contents`, `Json.Document`), but test it against a small entity first and adjust it for your environment:
 
@@ -824,7 +824,7 @@ $token = $response.token
 
 **Cause:** the API returns HTTP 400 with a JSON body like `{"error":{"code":"BadRequest","message":"..."}}` for invalid OData, such as a mistyped field in `$filter` or `$select`, or `$top` above 1000. Power BI may only show a generic "web request failed" message.
 
-**Solution:** paste the same URL into Postman or curl with your token to read the exact `error.message`, then fix the query. Remember that Elasticsearch-backed endpoints (`TrackingActivities`, `TrackingLogins`, `UsersElastic`) accept only a limited `$filter`.
+**Solution:** paste the same URL into Postman or curl with your token to read the exact `error.message`, then fix the query. Remember that high-volume endpoints (`TrackingActivities`, `TrackingLogins`, `UsersElastic`) accept only a limited `$filter`.
 
 ### Issue: "Credentials" or "privacy level" prompts
 

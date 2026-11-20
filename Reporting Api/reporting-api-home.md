@@ -1,12 +1,12 @@
 # EZ Loyalty Reporting API
 
-An OData-enabled C# .NET 10 API for querying tracking, rewards, and partner data from the EZ Loyalty database. Tracking data (logins and activities) is backed by Elasticsearch for high-volume query performance.
+An OData-enabled API for querying tracking, rewards, and partner data from EZ Loyalty. Logins and activities are built for high-volume querying.
 
 ## What this API is and who it is for
 
 The Reporting API lets a partner read its own EZ Loyalty data: members (users), rewards, logins, activity and impressions. The data endpoints are read-only. The only thing you can change is your own cached copies (see [Cache Management](Reporting-Api-Cache-Management)).
 
-It is aimed at a partner's developer or data analyst who wants to pull data into their own system, a spreadsheet or a BI tool such as Power BI. You do not need to know OData, JWTs or Elasticsearch to start. Short definitions are given below.
+It is aimed at a partner's developer or data analyst who wants to pull data into their own system, a spreadsheet or a BI tool such as Power BI. You do not need to know OData or JWTs to start. Short definitions are given below.
 
 You only ever see data that belongs to your partner. See [Partner Filtering](Reporting-Api-Partner-Filtering).
 
@@ -32,10 +32,10 @@ There is also a small `/api/cache/...` family for clearing cached data, covered 
 | `/api/authentication/...` | Get a token from your API key, or check that your key works |
 | `/odata/Partners`, `/odata/PartnerCategories` | Read your partner record and its categories |
 | `/odata/Rewards`, `/odata/RewardBrands`, `/odata/RewardCountries` | Read the rewards catalogue, the brands behind it and the reward countries |
-| `/odata/Users` | List your members from the database, with filtering, sorting and paging |
-| `/odata/TrackingLogins`, `/odata/TrackingActivities` | Read login events and member activity. These are served from Elasticsearch, a search engine built for very large volumes of events, so they accept fewer filters than the other lists (see the table below) |
-| `/odata/TrackingImpressions` | Read impressions from the database |
-| `/odata/UsersElastic` and `/api/users/elastic` | Read members together with their login data, from Elasticsearch. Use the OData one for paged reads and the REST one for a bulk list |
+| `/odata/Users` | List your members, with filtering, sorting and paging |
+| `/odata/TrackingLogins`, `/odata/TrackingActivities` | Read login events and member activity. These hold very large volumes of events, so they accept fewer filters than the other lists (see the table below) |
+| `/odata/TrackingImpressions` | Read impressions |
+| `/odata/UsersElastic` and `/api/users/elastic` | Read members together with their login data. Use the OData one for paged reads and the REST one for a bulk list |
 | `/api/users/counts`, `/cohorts`, `/segments` | Get churn totals, retention by join month, and churn by country and member level. See the [Churn Metrics Guide](Reporting-Api-Churn-Metrics-Guide) |
 | `/api/cache/...` | Force fresh data instead of waiting for the 30-minute cache to expire |
 
@@ -46,7 +46,6 @@ There is also a small `/api/cache/...` family for clearing cached data, covered 
 - **OData**: a standard way of asking a web API for data by adding options to the URL, such as `$filter`, `$select` and `$top`. Each option starts with a `$`.
 - **Paging**: results come back in pages rather than all at once. When there is more data, the response includes an `@odata.nextLink` URL. Request that URL to get the next page, and repeat until a response has no `@odata.nextLink`.
 - **Caching**: the API keeps a copy of some query results for 30 minutes so repeat requests are fast. Data can therefore be up to 30 minutes old.
-- **Elasticsearch**: the search engine that holds logins and activities. You never talk to it directly. It matters only because it limits which `$filter` expressions are allowed on those endpoints.
 
 ### What a response looks like
 
@@ -110,11 +109,11 @@ Every endpoint has its own page. Start with the **[Summary of End Points](Report
 
 - **OData Support**: Full OData query capabilities including `$filter`, `$select`, `$expand`, `$orderby`, `$top`, `$skip`, and `$count`
 - **Dual Authentication**: API Key + Bearer Token authentication
-- **Elasticsearch-backed tracking**: TrackingLogins and TrackingActivities are served from Elasticsearch with deep pagination via `search_after`
+- **high-volume tracking**: TrackingLogins and TrackingActivities support deep pagination through a `searchAfter` token
 - **Entity Categories**:
   - **Partners**: Partner data and partner categories
   - **Rewards**: Rewards, brands, and countries
-  - **Tracking**: Activities, logins (Elasticsearch), and impressions (database)
+  - **Tracking**: Activities, logins and impressions
   - **Users**: User accounts, churn metrics, cohort analysis, and segments
 
 ## Authentication
@@ -164,20 +163,20 @@ All OData endpoints are prefixed with `/odata/`
 - `GET /odata/RewardBrands` - Get all reward brands → [See available fields](Reporting-Api-Field-Query-Guide#reward-brands-api---odatarewardbrands)
 - `GET /odata/RewardBrands({id})` - Get reward brand by ID
 
-### Tracking Endpoints (Elasticsearch-backed)
+### Tracking Endpoints (high-volume)
 - `GET /odata/TrackingActivities` - Get tracking activities → [See available fields](Reporting-Api-Field-Query-Guide#tracking-activities-api---odatatrackingactivities)
 - `GET /odata/TrackingActivities({id})` - Get tracking activity by ID
 - `GET /odata/TrackingLogins` - Get tracking logins → [See available fields](Reporting-Api-Field-Query-Guide#tracking-logins-api---odatatrackinglogins)
 - `GET /odata/TrackingLogins({id})` - Get tracking login by ID
 
-### Tracking Endpoints (Database-backed)
+### Tracking Endpoints (Standard)
 - `GET /odata/TrackingImpressions` - Get all tracking impressions → [See available fields](Reporting-Api-Field-Query-Guide#tracking-impressions-api---odatatrackingimpressions)
 - `GET /odata/TrackingImpressions({id})` - Get tracking impression by ID
 
 ### User Endpoints
 - `GET /odata/Users` - Get all users → [See available fields](Reporting-Api-Field-Query-Guide#users-api---odatausers)
 - `GET /odata/Users({id})` - Get user by ID
-- `GET /odata/UsersElastic` - Get users with login data from Elasticsearch (OData, paged)
+- `GET /odata/UsersElastic` - Get users with login data (OData, paged)
 
 ## REST Endpoints
 
@@ -185,7 +184,7 @@ All OData endpoints are prefixed with `/odata/`
 - `GET /api/users/counts` - Aggregated user counts for churn metrics (total, active, churned, renewed, cancelled, expired). Supports `joinedBefore` and `joinedAfter` query params.
 - `GET /api/users/cohorts` - User cohort retention data grouped by join month (last 24 months)
 - `GET /api/users/segments` - User churn rates segmented by country and member level (top 5 each)
-- `GET /api/users/elastic` - Bulk user list with login data from Elasticsearch. Supports `maxUsers` (default 50000) and `joinedBefore` query params.
+- `GET /api/users/elastic` - Bulk user list with login data. Supports `maxUsers` (default 50000) and `joinedBefore` query params.
 
 ### Cache Management
 - `DELETE /api/cache/clear` - Clear all cached data for the authenticated partner
@@ -194,7 +193,7 @@ All OData endpoints are prefixed with `/odata/`
 
 ## Deep Pagination for Tracking Endpoints
 
-TrackingLogins and TrackingActivities use Elasticsearch's `search_after` mechanism for pages beyond 10,000 records. The `@odata.nextLink` in the response automatically switches from `$skip` to a `searchAfter` token when needed. Follow the `@odata.nextLink` URL to retrieve subsequent pages without any manual handling.
+TrackingLogins and TrackingActivities use a `searchAfter` token for pages beyond 10,000 records. The `@odata.nextLink` in the response automatically switches from `$skip` to a `searchAfter` token when needed. Follow the `@odata.nextLink` URL to retrieve subsequent pages without any manual handling.
 
 For the `UsersElastic` endpoint, when `$skip >= 10000`, a `searchAfter` query parameter (a numeric user ID) is required. This value is included in the `@odata.nextLink` automatically.
 
@@ -209,7 +208,7 @@ You tell the API what you want by adding options to the end of the URL, starting
 - `$count=true` adds the total number of matching records as `@odata.count`.
 - `$expand` includes related records (for example the user on each activity).
 
-| Option | Database-backed (Users, Rewards, RewardBrands, RewardCountries, PartnerCategories, TrackingImpressions) | Elasticsearch-backed (TrackingActivities, TrackingLogins) | UsersElastic |
+| Option | Standard (Users, Rewards, RewardBrands, RewardCountries, PartnerCategories, TrackingImpressions) | high-volume (TrackingActivities, TrackingLogins) | UsersElastic |
 |---|---|---|---|
 | `$filter` | Any property of the entity, all standard operators and string/date functions | `and`-joined predicates only: date field (`gt`/`ge`/`lt`/`le`), `UserId eq`, plus `RewardId eq` and `Type eq` (activities). `or` only between `Type eq` predicates | `DateJoined le <date>` only |
 | `$orderby` | Any property, multiple properties allowed | One property: activities `CreatedAt`/`UserId`/`RewardId`/`Type`, logins `LoginTime`/`UserId` | `Id` ascending only |
@@ -228,10 +227,10 @@ Notes:
 
 ### In plain English
 
-- The database-backed column is the most flexible: filter on almost any field and sort by several.
-- The Elasticsearch-backed endpoints (TrackingActivities, TrackingLogins) are built for huge volumes, so they accept only a short list of filters, joined with `and`, and sort by one field. A filter outside that list is rejected with a `400` whose `message` says so. Filter by date range and user, then do any further slicing on your side.
+- The standard column is the most flexible: filter on almost any field and sort by several.
+- The high-volume endpoints (TrackingActivities, TrackingLogins) are built for huge volumes, so they accept only a short list of filters, joined with `and`, and sort by one field. A filter outside that list is rejected with a `400` whose `message` says so. Filter by date range and user, then do any further slicing on your side.
 - `UsersElastic` accepts only `DateJoined le <date>` as a filter and always sorts by `Id` ascending.
-- Elasticsearch can only skip up to 10,000 records the normal way. Beyond that, the API puts a `searchAfter` marker in `@odata.nextLink` instead of a bigger `$skip`. You do not need to build it yourself: keep following `@odata.nextLink`.
+- You can only skip up to 10,000 records the normal way. Beyond that, the API puts a `searchAfter` marker in `@odata.nextLink` instead of a bigger `$skip`. You do not need to build it yourself: keep following `@odata.nextLink`.
 - The page-size limit on the standard endpoints is 1000 records (`$top` max).
 - To count records without downloading them, use `?$count=true&$top=0`. The `/$count` URL form is not supported.
 
@@ -327,8 +326,8 @@ This provides interactive API documentation and testing capabilities.
 
 - All endpoints require Bearer token authentication (obtain via `/api/authentication/getauthtoken`)
 - Maximum `$top` value is 1000 items on the standard endpoints (UsersElastic defaults to 10000 and does not enforce the cap)
-- TrackingLogins and TrackingActivities are served from Elasticsearch; deep pagination uses `search_after` tokens automatically
-- TrackingImpressions are served from the database; check the `CachedAt` field on each record for cache age
+- TrackingLogins and TrackingActivities hold very large volumes; deep pagination uses `searchAfter` tokens automatically
+- TrackingImpressions: check the `CachedAt` field on each record for cache age
 - Cached data can be invalidated via `DELETE /api/cache/clear` (or `DELETE /api/cache/clear-all`)
 - JSON responses use reference handling to prevent circular references
 - CORS is enabled for all origins (configure as needed for production)

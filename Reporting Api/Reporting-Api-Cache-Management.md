@@ -4,10 +4,10 @@
 
 To keep responses fast, the API remembers (caches) the results of some queries for 30 minutes. That means a record changed a minute ago may not show up in the API straight away. This page explains what is cached, how to check how old your data is, and how to force a refresh. Most integrations never need to clear the cache: waiting up to 30 minutes is normal.
 
-**Caching** means keeping a ready-made copy of an answer so the next identical request does not have to go back to the database. The trade-off is that the copy can be slightly out of date.
+**Caching** means keeping a ready-made copy of an answer so the next identical request does not have to be worked out again. The trade-off is that the copy can be slightly out of date.
 
 ## Overview
-The Reporting API uses LazyCache with a 30-minute expiration for all database queries. This improves performance but means data can be up to 30 minutes old.
+The Reporting API keeps some answers for 30 minutes. This improves performance but means data can be up to 30 minutes old.
 
 ## How it works
 

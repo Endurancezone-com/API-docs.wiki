@@ -49,9 +49,9 @@ Most fields can be empty (null). In a filter you test for that with `eq null` or
 - `@odata.count` appears only when you ask for `$count=true`.
 - `@odata.nextLink` appears only when there are more records. Call it as-is to get the next page. See [OData Query Examples](Reporting-Api-OData-Examples) for a full paging walkthrough and what a `400` error means.
 
-**Two kinds of endpoint.** Database-backed endpoints (Partners, Rewards, TrackingImpressions, Users, RewardCountries, RewardBrands, PartnerCategories) support the whole `$filter` and `$orderby` language: any field, any combination, `and`/`or`, brackets and string functions. Elasticsearch-backed endpoints (TrackingActivities, TrackingLogins, UsersElastic) are built for large volumes and accept only the specific filters and sorts documented in their sections. Anything else returns `400 Bad Request` rather than being silently ignored.
+**Two kinds of endpoint.** Standard endpoints (Partners, Rewards, TrackingImpressions, Users, RewardCountries, RewardBrands, PartnerCategories) support the whole `$filter` and `$orderby` language: any field, any combination, `and`/`or`, brackets and string functions. high-volume endpoints (TrackingActivities, TrackingLogins, UsersElastic) are built for large volumes and accept only the specific filters and sorts documented in their sections. Anything else returns `400 Bad Request` rather than being silently ignored.
 
-**Dates.** Always write dates in ISO 8601 with a time and a `Z` (UTC), for example `2024-01-01T00:00:00Z`. On the Elasticsearch endpoints a date-only value such as `2024-01-01` is also accepted and treated as midnight UTC, but the full form works everywhere.
+**Dates.** Always write dates in ISO 8601 with a time and a `Z` (UTC), for example `2024-01-01T00:00:00Z`. On the high-volume endpoints a date-only value such as `2024-01-01` is also accepted and treated as midnight UTC, but the full form works everywhere.
 
 **Every request is scoped to you.** The API reads your partner from your token and only returns your own data. You never pass a partner ID.
 
@@ -65,7 +65,7 @@ Most fields can be empty (null). In a filter you test for that with `eq null` or
 
 **Fields most people use:** `Id`, `Name`, `LogoUrl`, `WebsiteUrl`, `IsActive`.
 
-**Filtering and sorting.** The database supports everything, but with a single record there is little to filter.
+**Filtering and sorting.** Everything is supported, but with a single record there is little to filter.
 
 ### Available Fields
 
@@ -129,7 +129,7 @@ GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive
 
 **Fields most people use:** `Id`, `Title`, `BrandName`, `DiscountString`, `IsActive`, `IsFeatured`, `ValidFrom`, `ValidUntil`, `ViewCount`.
 
-**Filtering and sorting.** Database-backed, so every field listed below can be used in `$filter` and `$orderby`, including `contains()`, `startswith()` and `and`/`or` combinations.
+**Filtering and sorting.** Standard, so every field listed below can be used in `$filter` and `$orderby`, including `contains()`, `startswith()` and `and`/`or` combinations.
 
 ### Available Fields
 
@@ -301,9 +301,9 @@ GET /odata/Rewards?$filter=ValidFrom le 2024-12-31T00:00:00Z and ValidUntil ge 2
 
 ## Tracking Activities API - `/odata/TrackingActivities`
 
-> **Backed by Elasticsearch.** All data is automatically scoped to the authenticated partner. Deep pagination (beyond 10,000 records) uses `search_after` tokens automatically via `@odata.nextLink`.
+> **Built for high volume.** All data is automatically scoped to the authenticated partner. Deep pagination (beyond 10,000 records) uses `searchAfter` tokens automatically via `@odata.nextLink`.
 
-**What it is.** An activity is one thing a member did with a reward, such as a click or a view, with the time it happened. Use it to measure engagement: which rewards get clicked, which members are most active, and how activity changes over time. It is the largest dataset in the API, which is why it is served from Elasticsearch.
+**What it is.** An activity is one thing a member did with a reward, such as a click or a view, with the time it happened. Use it to measure engagement: which rewards get clicked, which members are most active, and how activity changes over time. It is the largest dataset in the API, which is why it accepts fewer filters.
 
 **Fields most people use:** `CreatedAt`, `Type`, `UserId`, `RewardId`.
 
@@ -318,11 +318,11 @@ GET /odata/Rewards?$filter=ValidFrom le 2024-12-31T00:00:00Z and ValidUntil ge 2
 - `RewardId` (long) - Reward ID
 
 ### Navigation Properties (use `$expand`)
-- `User` - User who performed the activity (from Elasticsearch)
+- `User` - User who performed the activity 
 - `Reward` - Reward associated with the activity
 
 ### Supported `$filter` Fields
-The Elasticsearch backend supports filtering on: `CreatedAt` (gt/ge/lt/le), `UserId` (eq), `RewardId` (eq), `Type` (eq)
+This endpoint supports filtering on: `CreatedAt` (gt/ge/lt/le), `UserId` (eq), `RewardId` (eq), `Type` (eq)
 
 ### Supported `$orderby` Fields
 `CreatedAt` (default, descending), `UserId`, `RewardId`, `Type`
@@ -418,7 +418,7 @@ GET /odata/TrackingActivities?$filter=Type eq 'click' or Type eq 'view'
 
 ## Tracking Logins API - `/odata/TrackingLogins`
 
-> **Backed by Elasticsearch.** All data is automatically scoped to the authenticated partner. Deep pagination (beyond 10,000 records) uses `search_after` tokens automatically via `@odata.nextLink`.
+> **Built for high volume.** All data is automatically scoped to the authenticated partner. Deep pagination (beyond 10,000 records) uses `searchAfter` tokens automatically via `@odata.nextLink`.
 
 **What it is.** One record per member login, with the time it happened. Use it to see how often and how recently members sign in, to build active-user or retention reports, or to find a member's last login.
 
@@ -434,10 +434,10 @@ GET /odata/TrackingActivities?$filter=Type eq 'click' or Type eq 'view'
 - `CachedAt` (DateTime) - Timestamp when this record was fetched
 
 ### Navigation Properties (use `$expand`)
-- `User` - User who logged in (from Elasticsearch)
+- `User` - User who logged in 
 
 ### Supported `$filter` Fields
-The Elasticsearch backend supports filtering on: `LoginTime` (gt/ge/lt/le), `UserId` (eq)
+This endpoint supports filtering on: `LoginTime` (gt/ge/lt/le), `UserId` (eq)
 
 ### Supported `$orderby` Fields
 `LoginTime` (default, descending), `UserId`
@@ -503,13 +503,13 @@ GET /odata/TrackingLogins?$filter=UserId eq 456&$orderby=LoginTime desc&$top=1
 
 ## Tracking Impressions API - `/odata/TrackingImpressions`
 
-> **Backed by the database.** Data is cached for 30 minutes — check the `CachedAt` field for cache age. All records are automatically scoped to the authenticated partner. Standard `$skip`/`$top` pagination applies.
+> Check the `CachedAt` field for cache age. All records are automatically scoped to the authenticated partner. Standard `$skip`/`$top` pagination applies.
 
 **What it is.** An impression is a record that a member was shown a reward, even if they did not click. Compare impressions with activities (clicks) to work out how well a reward converts. Use it for reach and visibility reporting.
 
 **Fields most people use:** `RewardId`, `UserId`, `CreatedAt`.
 
-**Filtering and sorting.** Database-backed, so any field can be filtered and sorted with the full `$filter` language.
+**Filtering and sorting.** Standard, so any field can be filtered and sorted with the full `$filter` language.
 
 ### Available Fields
 
@@ -584,13 +584,13 @@ GET /odata/TrackingImpressions?$filter=CreatedAt ge 2024-01-01T00:00:00Z&$orderb
 
 ## Users API - `/odata/Users`
 
-> **Backed by the database.** All records are automatically scoped to the authenticated partner. OData `$filter`, `$orderby`, `$select`, `$top`, and `$skip` are all supported.
+> All records are automatically scoped to the authenticated partner. OData `$filter`, `$orderby`, `$select`, `$top`, and `$skip` are all supported.
 
 **What it is.** Your members: who they are, which tier they are on, when they joined, renewed or cancelled, and where they are. Use it as the master member list, for membership and churn reporting, and to look up a user from an ID you saw in the tracking data.
 
 **Fields most people use:** `Id`, `Email`, `FirstName`, `LastName`, `IsActive`, `Status`, `MemberLevel`, `DateJoined`, `RenewalDate`, `DateCancelled`.
 
-**Filtering and sorting.** Database-backed. Every field below can be filtered and sorted, including `contains()`, `startswith()`, `endswith()`, brackets and `or`.
+**Filtering and sorting.** Standard. Every field below can be filtered and sorted, including `contains()`, `startswith()`, `endswith()`, brackets and `or`.
 
 **Personal data.** This endpoint returns names and email addresses. Handle and store the data in line with your own privacy obligations.
 
@@ -715,7 +715,7 @@ GET /odata/Users?$expand=AccountsUsersOrgUnits($expand=OrgUnit)
 
 ## Users Elastic API - `/odata/UsersElastic`
 
-> **Backed by Elasticsearch.** Returns users who have logged in at least once. Deep pagination uses a `searchAfter` query parameter (a numeric user ID) when `$skip >= 10000`.
+> **Built for high volume.** Returns users who have logged in at least once. Deep pagination uses a `searchAfter` query parameter (a numeric user ID) when `$skip >= 10000`.
 
 **What it is.** A fast, bulk view of members who have logged in at least once. Use it when you need to pull very large member lists for churn or engagement analysis and the [Users](#users-api---odatausers) endpoint is too slow. Members who never logged in do not appear here.
 
@@ -941,7 +941,7 @@ GET /api/users/segments
 
 **Fields most people use:** `Id`, `Name`, `Code`.
 
-**Filtering and sorting.** Database-backed, so any field can be filtered and sorted. Results are cached for 30 minutes per distinct query.
+**Filtering and sorting.** Standard, so any field can be filtered and sorted. Results are cached for 30 minutes per distinct query.
 
 **Example response** (`GET /odata/RewardCountries?$top=2&$orderby=Name asc`):
 
@@ -994,7 +994,7 @@ GET /odata/RewardCountries?$orderby=Name asc
 
 **Fields most people use:** `Id`, `Name`, `LogoUrl`, `Status`.
 
-**Filtering and sorting.** Database-backed, so any field can be filtered and sorted.
+**Filtering and sorting.** Standard, so any field can be filtered and sorted.
 
 **Example response** (`GET /odata/RewardBrands?$top=1`):
 
@@ -1060,7 +1060,7 @@ GET /odata/RewardBrands?$orderby=Name asc
 
 **Fields most people use:** `Id`, `Name`, `CategoryAlias`, `ShowCategory`, `SortOrder`.
 
-**Filtering and sorting.** Database-backed, so any field can be filtered and sorted.
+**Filtering and sorting.** Standard, so any field can be filtered and sorted.
 
 **Example response** (`GET /odata/PartnerCategories?$orderby=SortOrder asc&$top=1`):
 
@@ -1145,7 +1145,7 @@ GET /odata/TrackingActivities?$orderby=CreatedAt desc
 GET /odata/Users?$orderby=LastName asc,FirstName asc
 ```
 
-**What this does.** `$orderby` sorts the results by a field. `asc` is smallest or A first, `desc` is largest or newest first. List several fields separated by commas to break ties (here, people with the same last name are sorted by first name). **Why use it.** Pages stay in a predictable order and the newest or alphabetical records come first. **Watch out.** The multi-field example only works on database-backed endpoints. The Elasticsearch endpoints (TrackingActivities, TrackingLogins, UsersElastic) accept a single field only, and only the ones listed in their sections.
+**What this does.** `$orderby` sorts the results by a field. `asc` is smallest or A first, `desc` is largest or newest first. List several fields separated by commas to break ties (here, people with the same last name are sorted by first name). **Why use it.** Pages stay in a predictable order and the newest or alphabetical records come first. **Watch out.** The multi-field example only works on standard endpoints. The high-volume endpoints (TrackingActivities, TrackingLogins, UsersElastic) accept a single field only, and only the ones listed in their sections.
 
 ### Field Selection
 ```
@@ -1187,7 +1187,7 @@ GET /odata/Rewards?$filter=startswith(Title,'Gold')
 GET /odata/Users?$filter=endswith(Email,'@example.com')
 ```
 
-**What this does.** These match part of a text field instead of the whole value. `contains` finds text anywhere, `startswith` and `endswith` check the beginning or end. Wrapping the field in `tolower()` lowercases it first, so search in lowercase to ignore capital letters. **Why use it.** Searching by partial name or email domain. **Watch out.** Plain `contains` is case-sensitive, so `'gym'` will not match `'Gym'`. These functions are for database-backed endpoints and are not accepted on the Elasticsearch endpoints.
+**What this does.** These match part of a text field instead of the whole value. `contains` finds text anywhere, `startswith` and `endswith` check the beginning or end. Wrapping the field in `tolower()` lowercases it first, so search in lowercase to ignore capital letters. **Why use it.** Searching by partial name or email domain. **Watch out.** Plain `contains` is case-sensitive, so `'gym'` will not match `'Gym'`. These functions are for standard endpoints and are not accepted on the high-volume endpoints.
 
 ### Date Queries
 ```
@@ -1201,7 +1201,7 @@ GET /odata/TrackingLogins?$filter=LoginTime ge 2024-01-01T00:00:00Z and LoginTim
 GET /odata/TrackingActivities?$filter=CreatedAt ge 2024-11-05T00:00:00Z
 ```
 
-**What this does.** Compares a date field with a date you supply: `gt` after, `ge` on or after, `lt` before, `le` on or before. Joining a `ge` and an `le` with `and` makes a date range. **Why use it.** To look at one day, week or month rather than all history. **Watch out.** Dates are ISO 8601, never in quotes, and end with `Z` for UTC. The API does not know what "today" is, so put the actual date in. On the Elasticsearch endpoints `gt` behaves like `ge` and `lt` like `le`, so both ends of a range include the boundary.
+**What this does.** Compares a date field with a date you supply: `gt` after, `ge` on or after, `lt` before, `le` on or before. Joining a `ge` and an `le` with `and` makes a date range. **Why use it.** To look at one day, week or month rather than all history. **Watch out.** Dates are ISO 8601, never in quotes, and end with `Z` for UTC. The API does not know what "today" is, so put the actual date in. On the high-volume endpoints `gt` behaves like `ge` and `lt` like `le`, so both ends of a range include the boundary.
 
 ### Null Checks
 ```
@@ -1212,7 +1212,7 @@ GET /odata/Rewards?$filter=DiscountCode eq null
 GET /odata/Rewards?$filter=DiscountCode ne null
 ```
 
-**What this does.** `eq null` finds records where a field is empty, `ne null` finds records where it has a value. **Why use it.** To find rewards with or without a code, or members who have not cancelled (`DateCancelled eq null`). **Watch out.** Write `null` in lowercase with no quotes. An empty string (`''`) is not the same as `null`. Only database-backed endpoints support this.
+**What this does.** `eq null` finds records where a field is empty, `ne null` finds records where it has a value. **Why use it.** To find rewards with or without a code, or members who have not cancelled (`DateCancelled eq null`). **Watch out.** Write `null` in lowercase with no quotes. An empty string (`''`) is not the same as `null`. Only standard endpoints support this.
 
 ### Combining Filters
 ```
@@ -1222,13 +1222,13 @@ GET /odata/Rewards?$filter=IsActive eq true and IsFeatured eq true
 # OR
 GET /odata/TrackingActivities?$filter=Type eq 'click' or Type eq 'view'
 
-# Complex (database-backed endpoints only)
+# Complex (standard endpoints only)
 GET /odata/Users?$filter=(IsActive eq true and MemberLevel eq 'Gold') or Status eq 'active'
 ```
 
-**What this does.** `and` keeps only records that meet both conditions, `or` keeps records that meet either, and brackets control which part is worked out first, as in maths. **Why use it.** To narrow results to exactly what you want. **Watch out.** The `or` example uses TrackingActivities because that is the one place an `or` is allowed on an Elasticsearch endpoint, and only between `Type eq` tests. Bracketed mixes of `and` and `or`, like the Users example, only work on database-backed endpoints. Anything not supported returns `400` with a message listing what is.
+**What this does.** `and` keeps only records that meet both conditions, `or` keeps records that meet either, and brackets control which part is worked out first, as in maths. **Why use it.** To narrow results to exactly what you want. **Watch out.** The `or` example uses TrackingActivities because that is the one place an `or` is allowed on a high-volume endpoint, and only between `Type eq` tests. Bracketed mixes of `and` and `or`, like the Users example, only work on standard endpoints. Anything not supported returns `400` with a message listing what is.
 
-> **Elasticsearch-backed endpoints** (TrackingActivities, TrackingLogins, UsersElastic) accept only a limited `$filter` grammar: predicates joined with `and`; `or` is allowed only between `Type eq` predicates on TrackingActivities (`Type eq 'click' or Type eq 'view'`, or `Type in ('click','view')`). Anything else returns `400 Bad Request` listing the supported predicates.
+> **high-volume endpoints** (TrackingActivities, TrackingLogins, UsersElastic) accept only a limited `$filter` grammar: predicates joined with `and`; `or` is allowed only between `Type eq` predicates on TrackingActivities (`Type eq 'click' or Type eq 'view'`, or `Type in ('click','view')`). Anything else returns `400 Bad Request` listing the supported predicates.
 
 ---
 

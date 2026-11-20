@@ -48,7 +48,7 @@ Invoke-RestMethod -Uri $uri -Headers $headers -Method Get
 ```
 
 ### Get Tracking Activities with Date Filter
-Returns activity events from the last 7 days, newest first, up to 100 rows. The date is formatted as ISO 8601 (UTC) because OData needs that format. Tracking activities are Elasticsearch-backed, which accepts only a limited `$filter` (date range, `UserId`, `RewardId` and `Type`), so keep filters to those fields (see the [Field Query Guide](Reporting-Api-Field-Query-Guide)).
+Returns activity events from the last 7 days, newest first, up to 100 rows. The date is formatted as ISO 8601 (UTC) because OData needs that format. Tracking activities are high-volume, which accepts only a limited `$filter` (date range, `UserId`, `RewardId` and `Type`), so keep filters to those fields (see the [Field Query Guide](Reporting-Api-Field-Query-Guide)).
 
 ```powershell
 $headers = @{
@@ -343,7 +343,7 @@ Good to know:
 
 - **Use the link as given.** The `nextLink` already contains the right `$skip`/`$top` (or `searchAfter`) plus your `$filter`, `$orderby` and `$select`, so do not rebuild it yourself.
 - **Send your headers again.** The link is just a URL; it does not carry your token.
-- **Deep paging on Elasticsearch-backed endpoints.** For `TrackingActivities`, `TrackingLogins` and `UsersElastic`, very deep pages switch from `$skip` to a `searchAfter` value in the `nextLink`. Following the link is safer than adding to `$skip` yourself.
+- **Deep paging on high-volume endpoints.** For `TrackingActivities`, `TrackingLogins` and `UsersElastic`, very deep pages switch from `$skip` to a `searchAfter` value in the `nextLink`. Following the link is safer than adding to `$skip` yourself.
 - **Be kind to the API.** Add a short delay between pages when pulling a very large dataset.
 - **Only need a sample?** Use a small `$top` and simply do not follow the link.
 
@@ -371,7 +371,7 @@ Start with this table, then see the detailed notes below it.
 |---|---|---|
 | `401 Unauthorized` on every call | Missing, malformed or expired Bearer token (they last 24 hours) | Get a fresh token from `/api/authentication/getauthtoken` and send it as `Authorization: Bearer <token>`. |
 | `401` when getting a token | API key missing or wrong | Send the key in the `apikey` header and check for stray spaces. |
-| `400 Bad Request` with a JSON `error` | Invalid OData syntax, unknown field name, or an unsupported `$filter` on an Elasticsearch-backed endpoint | Read `error.message`; check spelling and the [Field Query Guide](Reporting-Api-Field-Query-Guide). |
+| `400 Bad Request` with a JSON `error` | Invalid OData syntax, unknown field name, or an unsupported `$filter` on an high-volume endpoint | Read `error.message`; check spelling and the [Field Query Guide](Reporting-Api-Field-Query-Guide). |
 | Error on `/odata/Entity/$count` | The `/$count` path form is not supported | Use `?$count=true&$top=0`. |
 | Only some of my data came back | Results are paged | Follow `@odata.nextLink` until it is absent. |
 | `$top` above 1000 rejected | 1000 is the maximum page size | Use 1000 or less and page through. |
@@ -384,7 +384,7 @@ Start with this table, then see the detailed notes below it.
 ### Detailed notes
 
 ### 401 Unauthorized
-- Check API key is valid and exists in database
+- Check your API key is valid for this environment
 - Verify Bearer token is properly formatted
 - Ensure both headers are present
 
@@ -394,9 +394,8 @@ Start with this table, then see the detailed notes below it.
 - Check date format (ISO 8601)
 
 ### 500 Internal Server Error
-- Check database connection
-- Verify entity relationships
-- Review application logs
+- Retry after a short wait
+- If it persists, contact EZ Loyalty support with the time of the request and the URL
 
 ## Additional Resources
 

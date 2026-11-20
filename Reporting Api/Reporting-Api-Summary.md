@@ -8,18 +8,18 @@ All endpoints except the token call need a Bearer token (see [Authentication](Re
 
 These return lists of records in the form `{ "value": [ ... ] }`. You can filter, sort, page and select fields. See [OData Examples](Reporting-Api-OData-Examples) for how queries work.
 
-| Endpoint | What it gives you | Source | Documentation |
-|---|---|---|---|
-| `GET /odata/Partners` | Your partner (organisation) record | Database | [Partners](Reporting-Api-Partners-Endpoints) |
-| `GET /odata/PartnerCategories` | The reward categories your partner uses | Database | [Partner Categories](Reporting-Api-PartnerCategories-Endpoints) |
-| `GET /odata/Rewards` | The rewards you offer (title, discount, validity, brand, locations) | Database | [Rewards](Reporting-Api-Rewards-Endpoints) |
-| `GET /odata/RewardBrands` | The brands that supply rewards | Database | [Reward Brands](Reporting-Api-RewardBrands-Endpoints) |
-| `GET /odata/RewardCountries` | Countries a reward can apply to | Database | [Reward Countries](Reporting-Api-RewardCountries-Endpoints) |
-| `GET /odata/TrackingActivities` | What members did (for example clicked a reward), one record per action | Elasticsearch | [Tracking Activities](Reporting-Api-TrackingActivities-Endpoints) |
-| `GET /odata/TrackingLogins` | Member logins, one record per login | Elasticsearch | [Tracking Logins](Reporting-Api-TrackingLogins-Endpoints) |
-| `GET /odata/TrackingImpressions` | Each time a reward was shown to a member | Database | [Tracking Impressions](Reporting-Api-TrackingImpressions-Endpoints) |
-| `GET /odata/Users` | Your members and their status, dates and level | Database | [Users](Reporting-Api-Users-Endpoints) |
-| `GET /odata/UsersElastic` | Members who have logged in at least once (built for very large exports) | Elasticsearch | [Users Elastic](Reporting-Api-UsersElastic-Endpoints) |
+| Endpoint | What it gives you | Documentation |
+|---|---|---|
+| `GET /odata/Partners` | Your partner (organisation) record | [Partners](Reporting-Api-Partners-Endpoints) |
+| `GET /odata/PartnerCategories` | The reward categories your partner uses | [Partner Categories](Reporting-Api-PartnerCategories-Endpoints) |
+| `GET /odata/Rewards` | The rewards you offer (title, discount, validity, brand, locations) | [Rewards](Reporting-Api-Rewards-Endpoints) |
+| `GET /odata/RewardBrands` | The brands that supply rewards | [Reward Brands](Reporting-Api-RewardBrands-Endpoints) |
+| `GET /odata/RewardCountries` | Countries a reward can apply to | [Reward Countries](Reporting-Api-RewardCountries-Endpoints) |
+| `GET /odata/TrackingActivities` | What members did (for example clicked a reward), one record per action | [Tracking Activities](Reporting-Api-TrackingActivities-Endpoints) |
+| `GET /odata/TrackingLogins` | Member logins, one record per login | [Tracking Logins](Reporting-Api-TrackingLogins-Endpoints) |
+| `GET /odata/TrackingImpressions` | Each time a reward was shown to a member | [Tracking Impressions](Reporting-Api-TrackingImpressions-Endpoints) |
+| `GET /odata/Users` | Your members and their status, dates and level | [Users](Reporting-Api-Users-Endpoints) |
+| `GET /odata/UsersElastic` | Members who have logged in at least once (built for very large exports) | [Users Elastic](Reporting-Api-UsersElastic-Endpoints) |
 
 Every set above also has a single-record form, for example `GET /odata/Rewards(123)`, documented on the same page.
 

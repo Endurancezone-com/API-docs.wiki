@@ -52,7 +52,7 @@ Swagger and the written guides are served by the API itself, in every environmen
 
 ### 2. OData Metadata Endpoint (Standard OData Documentation)
 
-**What it is:** the OData "schema". It is an XML document listing every entity (such as `Rewards` or `TrackingLogins`), each property with its data type, and the relationships you can `$expand`. **Use it when** you need the exact spelling or type of a field before writing a `$filter` or `$select`, or when a tool (such as Power BI or an OData client library) needs to read the model. It is aimed at tools and developers rather than at casual reading. Remember that the metadata describes what the model contains, but some endpoints (the Elasticsearch-backed ones) accept only a limited `$filter` even though the field exists.
+**What it is:** the OData "schema". It is an XML document listing every entity (such as `Rewards` or `TrackingLogins`), each property with its data type, and the relationships you can `$expand`. **Use it when** you need the exact spelling or type of a field before writing a `$filter` or `$select`, or when a tool (such as Power BI or an OData client library) needs to read the model. It is aimed at tools and developers rather than at casual reading. Remember that the metadata describes what the model contains, but some endpoints (the high-volume ones) accept only a limited `$filter` even though the field exists.
 
 **URL**: `https://reporting.api.myezrewards.com/odata/$metadata`
 
@@ -70,7 +70,7 @@ Swagger and the written guides are served by the API itself, in every environmen
 <?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
   <edmx:DataServices>
-    <Schema Namespace="EnduranceZone.Database" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+    <Schema Namespace="Default" xmlns="http://docs.oasis-open.org/odata/ns/edm">
       <EntityType Name="RewardPartner">
         <Key>
           <PropertyRef Name="Id"/>
@@ -263,7 +263,7 @@ Authorization: Bearer {{bearerToken}}
 
 ## Quick Reference: Available Endpoints
 
-A cheat sheet of the addresses you will use most. Entity sets under `/odata/` are queried with OData options (`$filter`, `$top`, and so on) and are paged: follow `@odata.nextLink` for more results. `$top` is capped at 1000 (`UsersElastic` differs). Entity sets marked Elasticsearch-backed accept only a limited `$filter` and use `searchAfter` for deep paging. Tokens last 24 hours, and some results are cached for 30 minutes. If you send a malformed OData query you get a `400` response with a JSON `{"error": {"code", "message"}}` body.
+A cheat sheet of the addresses you will use most. Entity sets under `/odata/` are queried with OData options (`$filter`, `$top`, and so on) and are paged: follow `@odata.nextLink` for more results. `$top` is capped at 1000 (`UsersElastic` differs). Entity sets marked high-volume accept only a limited `$filter` and use `searchAfter` for deep paging. Tokens last 24 hours, and some results are cached for 30 minutes. If you send a malformed OData query you get a `400` response with a JSON `{"error": {"code", "message"}}` body.
 
 ### When API is Running
 
@@ -289,11 +289,11 @@ https://reporting.api.myezrewards.com/odata/PartnerCategories
 https://reporting.api.myezrewards.com/odata/Rewards
 https://reporting.api.myezrewards.com/odata/RewardCountries
 https://reporting.api.myezrewards.com/odata/RewardBrands
-https://reporting.api.myezrewards.com/odata/TrackingActivities    (Elasticsearch-backed)
-https://reporting.api.myezrewards.com/odata/TrackingLogins         (Elasticsearch-backed)
+https://reporting.api.myezrewards.com/odata/TrackingActivities    (high-volume)
+https://reporting.api.myezrewards.com/odata/TrackingLogins         (high-volume)
 https://reporting.api.myezrewards.com/odata/TrackingImpressions
 https://reporting.api.myezrewards.com/odata/Users
-https://reporting.api.myezrewards.com/odata/UsersElastic           (Elasticsearch-backed)
+https://reporting.api.myezrewards.com/odata/UsersElastic           (high-volume)
 ```
 
 **REST Endpoints**:
@@ -411,8 +411,7 @@ If you cannot reach or read one of the documentation pages, check the common cau
 
 ### Can't See Entity Properties
 - Check `$metadata` endpoint
-- Verify entity is in OData model (Program.cs)
-- Check database connection
+- If a property is missing, check it against `$metadata` and the [Field Query Guide](Reporting-Api-Field-Query-Guide)
 
 ---
 

@@ -10,7 +10,7 @@ A few ground rules that apply throughout this page:
 - Field names inside the options use PascalCase (`FirstName`). The JSON you get back uses camelCase (`firstName`). See the [Field Query Guide](Reporting-Api-Field-Query-Guide) for the full list of fields on each endpoint.
 - In real requests, spaces and quotes must be URL-encoded. Most tools (curl with `--data-urlencode`, Postman, browsers, HTTP libraries) do this for you.
 - Responses come back as `{ "value": [ ... ] }`, with optional `@odata.count` and `@odata.nextLink`.
-- Write dates in ISO 8601 with a `Z`, for example `2024-01-01T00:00:00Z`. The shorter `2024-01-01` used in a few examples below is accepted on the Elasticsearch endpoints (TrackingActivities, TrackingLogins, UsersElastic) as midnight UTC, but the full form is the safe choice everywhere.
+- Write dates in ISO 8601 with a `Z`, for example `2024-01-01T00:00:00Z`. The shorter `2024-01-01` used in a few examples below is accepted on the high-volume endpoints (TrackingActivities, TrackingLogins, UsersElastic) as midnight UTC, but the full form is the safe choice everywhere.
 
 ## Common OData Parameters
 
@@ -43,7 +43,7 @@ What comes back is the matching records only:
 
 (Real responses include every field of the record, with `null` for empty ones. Trimmed here.) If nothing matches you get `{ "value": [] }`, not an error.
 
-**Limits on Elasticsearch endpoints.** TrackingActivities, TrackingLogins and UsersElastic accept only certain filters, joined with `and`. See the [Field Query Guide](Reporting-Api-Field-Query-Guide) for the exact list. Anything else returns a `400`.
+**Limits on high-volume endpoints.** TrackingActivities, TrackingLogins and UsersElastic accept only certain filters, joined with `and`. See the [Field Query Guide](Reporting-Api-Field-Query-Guide) for the exact list. Anything else returns a `400`.
 
 ### $select
 Select specific properties:
@@ -119,7 +119,7 @@ $orderby=LastName,FirstName
 GET /odata/TrackingLogins?$orderby=LoginTime desc&$top=3
 ```
 
-The three most recent logins, newest first. On the Elasticsearch endpoints only a single field is allowed (activities: `CreatedAt`, `UserId`, `RewardId`, `Type`; logins: `LoginTime`, `UserId`; UsersElastic: `Id` ascending only). Two fields, or a field that is not on the list, return a `400`.
+The three most recent logins, newest first. On the high-volume endpoints only a single field is allowed (activities: `CreatedAt`, `UserId`, `RewardId`, `Type`; logins: `LoginTime`, `UserId`; UsersElastic: `Id` ascending only). Two fields, or a field that is not on the list, return a `400`.
 
 ### $top and $skip
 Pagination:
@@ -235,9 +235,9 @@ Treat the link as opaque. Do not rebuild it by hand, and do not stop just becaus
 
 **What is carried into the next link.** The link repeats `$top`, `$filter`, `$orderby` and `$select`. TrackingActivities, TrackingLogins and TrackingImpressions also repeat `$expand`. The other endpoints (for example Users and Rewards) do not, and no endpoint repeats `$count`, so add those options to your request again if you need them on later pages.
 
-**`$skip` paging (database endpoints).** Users, Rewards, TrackingImpressions, RewardCountries, RewardBrands and PartnerCategories page with `$skip` and `$top`. The next link just adds `$top` to your `$skip`.
+**`$skip` paging (standard endpoints).** Users, Rewards, TrackingImpressions, RewardCountries, RewardBrands and PartnerCategories page with `$skip` and `$top`. The next link just adds `$top` to your `$skip`.
 
-**`searchAfter` paging (Elasticsearch endpoints).** TrackingActivities, TrackingLogins and UsersElastic are backed by Elasticsearch, which can only skip the first 10,000 records. Beyond that, the link carries a `searchAfter` marker instead of a `$skip`:
+**`searchAfter` paging (high-volume endpoints).** TrackingActivities, TrackingLogins and UsersElastic are built for high volume, which can only skip the first 10,000 records. Beyond that, the link carries a `searchAfter` marker instead of a `$skip`:
 
 ```
 https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=1000&searchAfter=<token>&$filter=...
@@ -268,10 +268,10 @@ Read the `message`. It is written to tell you what to change. Typical causes:
 | What you did | Typical message | Fix |
 |--------------|-----------------|-----|
 | Used a field that does not exist in `$select` | `Could not find a property named 'Nmae' on type '...' for $select.` | Check the spelling and the PascalCase name in the [Field Query Guide](Reporting-Api-Field-Query-Guide). |
-| Filtered an Elasticsearch endpoint on an unsupported field or operator | `Filtering on 'X' is not supported. Supported $filter predicates: ...` | Use only the predicates listed in the message. |
-| Used `or` on an Elasticsearch endpoint between anything but `Type` | `'or' is only supported between Type eq predicates. ...` | Run two requests, or use `Type in ('click','view')` on activities. |
+| Filtered a high-volume endpoint on an unsupported field or operator | `Filtering on 'X' is not supported. Supported $filter predicates: ...` | Use only the predicates listed in the message. |
+| Used `or` on a high-volume endpoint between anything but `Type` | `'or' is only supported between Type eq predicates. ...` | Run two requests, or use `Type in ('click','view')` on activities. |
 | Used `gt`/`lt`-style operators on `UserId`, `RewardId` or `Type` | `UserId supports the 'eq' operator only.` | Use `eq`. |
-| Sorted an Elasticsearch endpoint by several fields or an unlisted field | `$orderby supports a single property. Supported: ...` | Sort by one allowed field. |
+| Sorted a high-volume endpoint by several fields or an unlisted field | `$orderby supports a single property. Supported: ...` | Sort by one allowed field. |
 | Sorted UsersElastic by anything but ascending `Id` | `UsersElastic only supports '$orderby=Id' (ascending).` | Use `$orderby=Id` or leave it out. |
 | Filtered UsersElastic by anything but `DateJoined le` | `Only '$filter=DateJoined le <date>' is supported on UsersElastic.` | Use `DateJoined le 2024-01-01T00:00:00Z`, or filter after download. |
 | Compared a date field with something that is not a date | `CreatedAt must be compared with a date, e.g. 2024-01-01T00:00:00Z.` | Use ISO 8601. |
@@ -285,7 +285,7 @@ Read the `message`. It is written to tell you what to change. Typical causes:
 - `401 Unauthorized`: missing, invalid or expired token. Get a new token.
 - `403 Forbidden`: your token is valid but not allowed to do that.
 - `404 Not Found`: a by-ID request (for example `/odata/Users(123)`) for a record that does not exist or is not yours.
-- `500`: something failed on the server side, for example while contacting Elasticsearch. The body has `error` and `message`. Retry after a short wait, and contact support if it persists.
+- `500`: something failed on the server side, for example while retrieving the data. The body has `error` and `message`. Retry after a short wait, and contact support if it persists.
 
 **Debugging tip.** If a query fails, strip it back to just the endpoint, then add one option at a time. The option you added last is the culprit.
 
