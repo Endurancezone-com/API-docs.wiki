@@ -237,14 +237,14 @@ Treat the link as opaque. Do not rebuild it by hand, and do not stop just becaus
 
 **`$skip` paging (standard endpoints).** Users, Rewards, TrackingImpressions, RewardCountries, RewardBrands and PartnerCategories page with `$skip` and `$top`. The next link just adds `$top` to your `$skip`.
 
-**`searchAfter` paging (high-volume endpoints).** TrackingActivities, TrackingLogins and UsersElastic are built for high volume, which can only skip the first 10,000 records. Beyond that, the link carries a `searchAfter` marker instead of a `$skip`:
+**`searchAfter` paging (high-volume endpoints).** TrackingActivities, TrackingLogins and UsersElastic are built for high volume, which cannot jump straight to a deep position, so the link carries a `searchAfter` marker instead of a `$skip`:
 
 ```
 https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=1000&searchAfter=<token>&$filter=...
 ```
 
 - Pass `searchAfter` back exactly as given. It is an opaque bookmark that says "carry on after this record". Do not edit it. URL-encode it if you copy it by hand.
-- On TrackingActivities and TrackingLogins you can also send it in an `X-Search-After` request header. If you jump straight to `$skip=10000` or higher without a token, the API works out the bookmark for you, but following `@odata.nextLink` is cheaper.
+- On TrackingActivities and TrackingLogins you can also send it in an `X-Search-After` request header. If you jump straight to a large `$skip` without a token, the API works out the bookmark for you (it walks forward to that position), but this is slow for very large values, so following `@odata.nextLink` is much cheaper.
 - On UsersElastic, `searchAfter` is a plain number (the last user ID seen). If `$skip` is 10000 or more it is required, and a missing or non-numeric value returns a `400` with the standard JSON error. The next link there carries both `$skip` and `searchAfter`.
 - `@odata.count` is left out once `searchAfter` is in use on activities and logins.
 

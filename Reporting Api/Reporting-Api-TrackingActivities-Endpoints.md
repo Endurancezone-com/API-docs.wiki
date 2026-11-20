@@ -22,7 +22,7 @@ Send `Authorization: Bearer <token>` (see [Authentication](Reporting-Api-Authent
 | `$filter` | Yes, limited | Predicates joined with `and`: `CreatedAt` with `gt`, `ge`, `lt`, `le`; `UserId eq <number>`; `RewardId eq <number>`; `Type eq 'text'`. `or` is allowed **only** between `Type eq` predicates, and `Type in ('a','b')` also works. |
 | `$orderby` | Yes, one property | `CreatedAt` (default, descending), `UserId`, `RewardId` or `Type`. Add `asc` or `desc`. |
 | `$top` | Yes | Default 1000, maximum 1000 (more returns `400`). |
-| `$skip` | Yes | Up to 10,000. From 10,000 onward the API switches to the `searchAfter` token (see [Paging](#paging)). |
+| `$skip` | Yes | Any value works, but large values are slow because the API has to walk forward to that position. Following `@odata.nextLink` (a `searchAfter` token) is much faster (see [Paging](#paging)). |
 | `$select` | Yes | Returns only the properties you list, with camelCase names. |
 | `$expand` | `User`, `Reward` | Adds the linked user and/or reward, nested inside each record. |
 | `$count=true` | Yes | Adds `@odata.count`. Only returned on requests that do not use `searchAfter`, so on your first page but not on pages reached through `@odata.nextLink`. |

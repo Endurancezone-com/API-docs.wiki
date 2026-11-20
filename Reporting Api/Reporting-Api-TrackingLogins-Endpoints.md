@@ -22,7 +22,7 @@ Send `Authorization: Bearer <token>` (see [Authentication](Reporting-Api-Authent
 | `$filter` | Yes, limited | Predicates joined with `and`: `LoginTime` with `gt`, `ge`, `lt`, `le`; `UserId eq <number>`. Nothing else (no `or`, no `contains`). |
 | `$orderby` | Yes, one property | `LoginTime` (default, descending) or `UserId`, with `asc` or `desc`. |
 | `$top` | Yes | Default 1000, maximum 1000 (more returns `400`). |
-| `$skip` | Yes | Up to 10,000; beyond that use the `searchAfter` token in `@odata.nextLink`. |
+| `$skip` | Yes | Any value works, but large values are slow. Following the `searchAfter` token in `@odata.nextLink` is much faster. |
 | `$select` | Yes | Returns only the properties you list, camelCase names. |
 | `$expand` | `User` | Adds the member's basic details to each login. |
 | `$count=true` | Yes | Adds `@odata.count` (not on pages reached through `searchAfter`). |

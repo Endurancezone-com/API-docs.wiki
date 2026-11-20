@@ -21,7 +21,7 @@ Send `Authorization: Bearer <token>` (see [Authentication](Reporting-Api-Authent
 | `$filter` | One filter only | `DateJoined le <date>`, for example `DateJoined le 2024-01-01T00:00:00Z`. Anything else returns `400`. |
 | `$orderby` | `Id` ascending only | Results are always ordered by id; any other order returns `400`. |
 | `$top` | Yes | Default **10,000**. The 1000 limit on other endpoints does not apply here. |
-| `$skip` | Yes | Up to 10,000. From 10,000 you **must** also send `searchAfter`. |
+| `$skip` | Yes | Up to 9,999 on its own. From 10,000 you **must** also send `searchAfter`. |
 | `searchAfter` | Yes | A number: the id of the last member on the previous page. Normally you just follow `@odata.nextLink`, which includes it. |
 | `$select` | Yes | Returns only the properties you list. An unknown name returns `400`. |
 | `$expand` | No | There is nothing to expand. |
@@ -87,6 +87,7 @@ Always follow `@odata.nextLink` until it is no longer returned. It carries both 
 ## Notes and gotchas
 
 - Data is read live, not cached.
+- Each member appears once, however many times they have logged in.
 - Only members who have logged in at least once appear, so the total can be lower than [Users](Reporting-Api-Users-Endpoints).
 - Dates that are always `null` here (`dateRenewed`, `dateCancelled`) are not available from this source.
 - For a one-call bulk list without OData paging, there is also [`GET /api/users/elastic`](Reporting-Api-User-Analytics-Endpoints).

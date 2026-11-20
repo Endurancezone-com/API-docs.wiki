@@ -23,7 +23,7 @@ Caches are kept per partner, so clearing yours does not affect anyone else and n
 These endpoints use the same Bearer token as the data endpoints (see [Authentication](Reporting-Api-Authentication)). They use the `DELETE` HTTP method, not `GET`.
 
 ### Clear All Cache for Your Partner
-Clears cached data (users, logins, activities) for the authenticated partner. Organization unit entries always expire naturally and are not cleared by this endpoint; tracking impressions are not cached (only a timestamp is stored) so there's nothing to clear for them.
+Clears everything cached for the authenticated partner (users, org units, impressions timestamp, rewards lookups, categories, brands and countries). The next request reads fresh data. Logins and activities are always read live, so there is nothing to clear for them.
 
 ```http
 DELETE https://reporting.api.myezrewards.com/api/cache/clear
@@ -68,7 +68,7 @@ DELETE https://reporting.api.myezrewards.com/api/cache/clear/users
 }
 ```
 
-If you use an invalid cache type, the API returns `400 Bad Request` with a message listing the valid types: `users, logins, activities, impressions, orgunits, all`. Matching is not case sensitive.
+If you use an invalid cache type, the API returns `400 Bad Request` with a message listing the valid types: `users, logins, activities, impressions, orgunits, rewards, categories, brands, countries, all`. Matching is not case sensitive.
 
 ### Clear-All Endpoint
 
