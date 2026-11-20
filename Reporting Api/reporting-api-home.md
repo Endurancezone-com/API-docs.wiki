@@ -2,6 +2,75 @@
 
 An OData-enabled C# .NET 10 API for querying tracking, rewards, and partner data from the EZ Loyalty database. Tracking data (logins and activities) is backed by Elasticsearch for high-volume query performance.
 
+## What this API is and who it is for
+
+The Reporting API lets a partner read its own EZ Loyalty data: members (users), rewards, logins, activity and impressions. The data endpoints are read-only. The only thing you can change is your own cached copies (see [Cache Management](Reporting-Api-Cache-Management)).
+
+It is aimed at a partner's developer or data analyst who wants to pull data into their own system, a spreadsheet or a BI tool such as Power BI. You do not need to know OData, JWTs or Elasticsearch to start. Short definitions are given below.
+
+You only ever see data that belongs to your partner. See [Partner Filtering](Reporting-Api-Partner-Filtering).
+
+## How the API fits together
+
+Using the API always follows the same layers:
+
+```
+1. Authenticate          2. Query OData entity sets          3. (Optional) REST analytics
+   API key -> token         /odata/Users, /odata/Rewards ...     /api/users/counts, /cohorts ...
+```
+
+1. **Authentication.** You send your partner API key once to get a short-lived token. Every other call uses that token. See [Authentication](Reporting-Api-Authentication).
+2. **OData entity sets.** These are the `/odata/...` endpoints. Each one is a list of records of one kind (users, rewards, logins and so on). You shape what comes back by adding query options to the URL, for example "only these fields", "only records after this date" or "just the first 100".
+3. **REST analytics endpoints.** These are the `/api/users/...` endpoints. They return ready-made summaries (churn counts, cohorts, segments) or a bulk export, so you do not have to calculate them from raw records.
+
+There is also a small `/api/cache/...` family for clearing cached data, covered in [Cache Management](Reporting-Api-Cache-Management).
+
+### What each endpoint family is for
+
+| Family | Use it when you want to... |
+|---|---|
+| `/api/authentication/...` | Get a token from your API key, or check that your key works |
+| `/odata/Partners`, `/odata/PartnerCategories` | Read your partner record and its categories |
+| `/odata/Rewards`, `/odata/RewardBrands`, `/odata/RewardCountries` | Read the rewards catalogue, the brands behind it and the reward countries |
+| `/odata/Users` | List your members from the database, with filtering, sorting and paging |
+| `/odata/TrackingLogins`, `/odata/TrackingActivities` | Read login events and member activity. These are served from Elasticsearch, a search engine built for very large volumes of events, so they accept fewer filters than the other lists (see the table below) |
+| `/odata/TrackingImpressions` | Read impressions from the database |
+| `/odata/UsersElastic` and `/api/users/elastic` | Read members together with their login data, from Elasticsearch. Use the OData one for paged reads and the REST one for a bulk list |
+| `/api/users/counts`, `/cohorts`, `/segments` | Get churn totals, retention by join month, and churn by country and member level. See the [Churn Metrics Guide](Reporting-Api-Churn-Metrics-Guide) |
+| `/api/cache/...` | Force fresh data instead of waiting for the 30-minute cache to expire |
+
+### Plain-English glossary
+
+- **API key**: a secret string issued to your partner by EZ Loyalty Operations. It identifies you and is sent in an `apikey` header, only to get a token. Treat it like a password.
+- **JWT / Bearer token**: a signed, temporary pass (JWT stands for JSON Web Token) that you get in exchange for your API key. You send it as `Authorization: Bearer <token>` on every other request. It lasts 24 hours. "Bearer" just means "whoever holds this token is let in".
+- **OData**: a standard way of asking a web API for data by adding options to the URL, such as `$filter`, `$select` and `$top`. Each option starts with a `$`.
+- **Paging**: results come back in pages rather than all at once. When there is more data, the response includes an `@odata.nextLink` URL. Request that URL to get the next page, and repeat until a response has no `@odata.nextLink`.
+- **Caching**: the API keeps a copy of some query results for 30 minutes so repeat requests are fast. Data can therefore be up to 30 minutes old.
+- **Elasticsearch**: the search engine that holds logins and activities. You never talk to it directly. It matters only because it limits which `$filter` expressions are allowed on those endpoints.
+
+### What a response looks like
+
+List endpoints return a JSON object with a `value` array of records. `@odata.count` appears only if you asked for `$count=true`, and `@odata.nextLink` appears only when there are more pages.
+
+```json
+{
+  "@odata.count": 2500,
+  "value": [ { "...": "one record per entry" } ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/Users?$skip=1000&$top=1000"
+}
+```
+
+Fetching a single record by ID (for example `/odata/Users(123)`) returns the record itself, with no `value` wrapper. A record that does not exist, or that belongs to another partner, returns `404 Not Found`.
+
+### Quick troubleshooting
+
+| You see | Usually means |
+|---|---|
+| `401 Unauthorized` | Missing, wrong or expired token (or, on the token endpoint, a missing or wrong `apikey` header). See [Authentication](Reporting-Api-Authentication) |
+| `400 Bad Request` with `{"error":{"code":"BadRequest","message":"..."}}` | The query itself is not valid, for example a typo in a field name or a `$filter` the endpoint does not support. The `message` explains what was rejected |
+| `404 Not Found` | The URL is wrong, or the record does not exist for your partner |
+| You only got the first page of data | You did not follow `@odata.nextLink` |
+
 ## Accessing the API
 
 | Environment | URL |
@@ -38,7 +107,9 @@ Interactive Swagger UI is available at `/swagger` and the full guides at `/docs`
 
 ## Authentication
 
-The API uses a two-step authentication process:
+The API uses a two-step authentication process. In short: you swap your permanent API key for a temporary token, then send that token on every other request. The full walkthrough is in [Authentication](Reporting-Api-Authentication).
+
+The two steps:
 
 1. **Obtain a JWT token** by calling the authentication endpoint with your API key:
    ```
@@ -117,6 +188,15 @@ For the `UsersElastic` endpoint, when `$skip >= 10000`, a `searchAfter` query pa
 
 ## Supported Query Options
 
+You tell the API what you want by adding options to the end of the URL, starting with `?` and joined with `&`. The most common are:
+
+- `$filter` keeps only records that match a condition, e.g. `$filter=CreatedAt gt 2024-01-01T00:00:00Z`.
+- `$select` returns only the fields you list, which makes responses smaller.
+- `$orderby` sorts the results.
+- `$top` is how many records you want per page and `$skip` is how many to jump over first. Together they page through results.
+- `$count=true` adds the total number of matching records as `@odata.count`.
+- `$expand` includes related records (for example the user on each activity).
+
 | Option | Database-backed (Users, Rewards, RewardBrands, RewardCountries, PartnerCategories, TrackingImpressions) | Elasticsearch-backed (TrackingActivities, TrackingLogins) | UsersElastic |
 |---|---|---|---|
 | `$filter` | Any property of the entity, all standard operators and string/date functions | `and`-joined predicates only: date field (`gt`/`ge`/`lt`/`le`), `UserId eq`, plus `RewardId eq` and `Type eq` (activities). `or` only between `Type eq` predicates | `DateJoined le <date>` only |
@@ -133,6 +213,15 @@ Notes:
 - Date-time values must be ISO 8601, e.g. `2024-01-01T00:00:00Z`.
 - Property names in `$filter`, `$orderby` and `$select` are the DTO names documented in the [Field Query Guide](Reporting-Api-Field-Query-Guide) (for example Rewards `Name` is the reward title and `IsActive` means `Status eq 'Active'`).
 - Lists for RewardBrands, RewardCountries and PartnerCategories are cached for 30 minutes per distinct query string.
+
+### In plain English
+
+- The database-backed column is the most flexible: filter on almost any field and sort by several.
+- The Elasticsearch-backed endpoints (TrackingActivities, TrackingLogins) are built for huge volumes, so they accept only a short list of filters, joined with `and`, and sort by one field. A filter outside that list is rejected with a `400` whose `message` says so. Filter by date range and user, then do any further slicing on your side.
+- `UsersElastic` accepts only `DateJoined le <date>` as a filter and always sorts by `Id` ascending.
+- Elasticsearch can only skip up to 10,000 records the normal way. Beyond that, the API puts a `searchAfter` marker in `@odata.nextLink` instead of a bigger `$skip`. You do not need to build it yourself: keep following `@odata.nextLink`.
+- The page-size limit on the standard endpoints is 1000 records (`$top` max).
+- To count records without downloading them, use `?$count=true&$top=0`. The `/$count` URL form is not supported.
 
 ## OData Query Examples
 
