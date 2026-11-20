@@ -79,6 +79,18 @@ Fetching a single record by ID (for example `/odata/Users(123)`) returns the rec
 
 Interactive Swagger UI is available at `/swagger` and the full guides at `/docs` on the same host.
 
+## End points
+
+Every endpoint has its own page. Start with the **[Summary of End Points](Reporting-Api-Summary)** for the full list, or jump straight to one:
+
+| Area | Pages |
+|---|---|
+| Sign in | [Authentication End Points](Reporting-Api-Authentication-Endpoints) |
+| Partner and rewards data | [Partners](Reporting-Api-Partners-Endpoints), [Partner Categories](Reporting-Api-PartnerCategories-Endpoints), [Rewards](Reporting-Api-Rewards-Endpoints), [Reward Brands](Reporting-Api-RewardBrands-Endpoints), [Reward Countries](Reporting-Api-RewardCountries-Endpoints) |
+| Member activity | [Tracking Activities](Reporting-Api-TrackingActivities-Endpoints), [Tracking Logins](Reporting-Api-TrackingLogins-Endpoints), [Tracking Impressions](Reporting-Api-TrackingImpressions-Endpoints) |
+| Members | [Users](Reporting-Api-Users-Endpoints), [Users Elastic](Reporting-Api-UsersElastic-Endpoints), [User Analytics](Reporting-Api-User-Analytics-Endpoints) |
+| Housekeeping | [Cache End Points](Reporting-Api-Cache-Endpoints) |
+
 ## 📚 Documentation
 
 - **[Quick Start](Reporting-Api-Quick-Start)** - Get up and running quickly
