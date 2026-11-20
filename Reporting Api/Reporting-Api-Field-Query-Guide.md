@@ -232,7 +232,7 @@ GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive
 - Navigation properties come back as empty lists (`[]`) or `null` until you `$expand` them.
 - `contains()` is case-sensitive. Use `contains(tolower(Title),'discount')` to ignore case.
 - `LocationsList` and `MemberLevelList` are single comma-separated strings. Use the `RewardLocations` and `RewardMemberlevels` expands when you need them as proper lists.
-- `@odata.nextLink` on this endpoint keeps your `$filter`, `$orderby` and `$select` but not `$expand`. Add `$expand` back yourself when you follow it.
+- `@odata.nextLink` on this endpoint keeps your `$filter`, `$orderby`, `$select` and `$expand`, so you can follow it as is.
 - Write dates in full ISO 8601 form (`2024-01-01T00:00:00Z`).
 
 ### Query Examples
@@ -659,9 +659,9 @@ GET /odata/TrackingImpressions?$filter=CreatedAt ge 2024-01-01T00:00:00Z&$orderb
 **Gotchas**
 - `Status` is a free-text string. Compare it exactly, and in the same case it is stored in (for example `'active'`). Use `tolower(Status) eq 'active'` to be safe.
 - `contains()` is case-sensitive. Use `contains(tolower(Email),'test')` to ignore case.
-- Org units are loaded for you on the single-record call `/odata/Users(123)`. On the list endpoint they are not explicitly loaded, so if `accountsUsersOrgUnits` is empty or `null` there, fetch the user by ID instead.
+- Org units are returned on the list endpoint only when you ask for them with `$expand=AccountsUsersOrgUnits`; they are always included on the single-record call `/odata/Users(123)`.
 - Dates that were never set (for example `DateCancelled` for active members) are `null`.
-- The `@odata.nextLink` keeps `$select`, `$filter` and `$orderby` but not `$expand`. Add `$expand` back when you follow it.
+- The `@odata.nextLink` keeps `$select`, `$expand`, `$filter` and `$orderby`, so you can follow it as is.
 - `CachedAt` is set on the single-record call `/odata/Users(123)`. Data is cached for 30 minutes.
 
 ### Query Examples
@@ -777,7 +777,7 @@ Default `$top` is 10000 for this endpoint (the 1000 cap on other endpoints is no
 - Any `$filter` other than `DateJoined le <date>` returns `400` ("Only '$filter=DateJoined le <date>' is supported on UsersElastic"). Filter any other way in your own code once you have the data.
 - `$orderby=Id desc` or any other field returns `400`. Only `$orderby=Id` (ascending) is allowed.
 - The default `$top` is 10000 here, much larger than on other endpoints. Set `$top` yourself if you want smaller pages.
-- If `$skip` is 10000 or more you must also pass `searchAfter`, otherwise you get `400`. The simplest approach is to keep following `@odata.nextLink`, which includes it. `searchAfter` must be a whole number (the last user ID on the previous page). Errors on these two checks come back as a plain message rather than the JSON error object.
+- If `$skip` is 10000 or more you must also pass `searchAfter`, otherwise you get `400`. The simplest approach is to keep following `@odata.nextLink`, which includes it. `searchAfter` must be a whole number (the last user ID on the previous page). Errors on these two checks use the same JSON error object as other 400 errors.
 - A `@odata.nextLink` is only returned when you received a full page.
 - Only users who have logged in at least once are returned.
 

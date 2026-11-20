@@ -245,7 +245,7 @@ https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=1000&searchA
 
 - Pass `searchAfter` back exactly as given. It is an opaque bookmark that says "carry on after this record". Do not edit it. URL-encode it if you copy it by hand.
 - On TrackingActivities and TrackingLogins you can also send it in an `X-Search-After` request header. If you jump straight to `$skip=10000` or higher without a token, the API works out the bookmark for you, but following `@odata.nextLink` is cheaper.
-- On UsersElastic, `searchAfter` is a plain number (the last user ID seen). If `$skip` is 10000 or more it is required, and a missing or non-numeric value returns a `400` with a plain message. The next link there carries both `$skip` and `searchAfter`.
+- On UsersElastic, `searchAfter` is a plain number (the last user ID seen). If `$skip` is 10000 or more it is required, and a missing or non-numeric value returns a `400` with the standard JSON error. The next link there carries both `$skip` and `searchAfter`.
 - `@odata.count` is left out once `searchAfter` is in use on activities and logins.
 
 **Tips.** Always include an `$orderby` (or accept the default) so the order never changes between pages. If you only need a total, use `$count=true&$top=0` instead of paging through everything. Data is cached for 30 minutes, so records added in the last few minutes may not appear yet.
@@ -278,7 +278,7 @@ Read the `message`. It is written to tell you what to change. Typical causes:
 | Put quotes around a number or left them off text | `UserId must be compared with a whole number.` / `Type must be compared with a string, e.g. 'click'.` | Numbers unquoted, text in single quotes. |
 | Wrote a date comparison backwards (`2024-01-01 lt CreatedAt`) | `Write comparisons as '<property> <operator> <value>'. ...` | Put the field first: `CreatedAt gt 2024-01-01T00:00:00Z`. |
 | Wrote a malformed `$filter`, such as a missing bracket | A message from the OData parser | Check brackets, quotes, and `and`/`or` spelling. |
-| Used `$skip` of 10000 or more on UsersElastic without `searchAfter` | `When $skip is >= 10000, the searchAfter parameter is required. ...` | Follow `@odata.nextLink`. This one is returned as a plain message, not the JSON shape above. |
+| Used `$skip` of 10000 or more on UsersElastic without `searchAfter` | `When $skip is >= 10000, the searchAfter parameter is required. ...` | Follow `@odata.nextLink`.  |
 
 **Other status codes you may see.**
 
