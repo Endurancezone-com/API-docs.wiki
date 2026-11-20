@@ -66,10 +66,35 @@ GET /odata/PartnerCategories?$filter=contains(Name,'Fitness')
 GET /odata/PartnerCategories?$select=id,name,categoryAlias
 ```
 
+With `$select=id,name,categoryAlias` only those three fields come back:
+
+```json
+{
+  "value": [
+    { "id": 1, "name": "Food & Drink", "categoryAlias": "food" }
+  ]
+}
+```
+
 **One category**
 
 ```text
 GET /odata/PartnerCategories(1)
+```
+
+The by-id call uses the standard OData response format, so it includes `@odata.context` and property names begin with a capital letter. Every field is returned:
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#PartnerCategories/$entity",
+  "Id": 1,
+  "Name": "Food & Drink",
+  "Description": "Food & Drink",
+  "CategoryAlias": "food",
+  "CategoryImageUrl": "https://example.com/food.png",
+  "ShowCategory": true,
+  "SortOrder": 1
+}
 ```
 
 ## Paging

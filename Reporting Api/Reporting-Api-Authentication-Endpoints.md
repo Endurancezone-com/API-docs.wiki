@@ -48,6 +48,7 @@ curl "https://reporting.api.myezrewards.com/api/authentication/getauthtoken" \
 | `partnerId` | Your partner id (as text) |
 | `partnerName` | Your organisation name |
 | `expiresIn` | How long the token lasts: 24 hours |
+| `usage` | A reminder of how to send the token |
 
 Request a new token when it expires (you will get `401`), or at the start of each scheduled job.
 
@@ -70,6 +71,14 @@ curl "https://reporting.api.myezrewards.com/api/authentication/partners" \
   "message": "Use your API key in the 'apikey' header to call /api/authentication/getauthtoken"
 }
 ```
+
+| Field | Meaning |
+|---|---|
+| `partners` | A list with one item, your own partner |
+| `partners[].id` | Your partner id (number) |
+| `partners[].partnerName` | Your organisation name |
+| `partners[].apiKey` | Your API key |
+| `message` | A reminder of how to use your key |
 
 ## Errors
 

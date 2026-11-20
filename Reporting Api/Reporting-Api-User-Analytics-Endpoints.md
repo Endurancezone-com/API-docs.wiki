@@ -103,7 +103,8 @@ The five countries and five member levels with the highest churn rate, sorted fr
 
 ```json
 [
-  { "segment": "Gold", "category": "MemberLevel", "totalUsers": 300, "highRiskCount": 22, "churnRate": 0.21 }
+  { "segment": "Gold", "category": "MemberLevel", "totalUsers": 300, "highRiskCount": 22, "churnRate": 0.21 },
+  { "segment": "United Kingdom", "category": "Country", "totalUsers": 600, "highRiskCount": 31, "churnRate": 0.18 }
 ]
 ```
 
@@ -128,7 +129,29 @@ Invalid values return `400`.
 GET /api/users/elastic?maxUsers=1000&joinedBefore=2025-12-31
 ```
 
-Each item has the same fields as [Users Elastic](Reporting-Api-UsersElastic-Endpoints).
+
+```json
+[
+  {
+    "id": 501,
+    "email": "alex@example.com",
+    "firstName": "Alex",
+    "lastName": "Smith",
+    "isActive": true,
+    "status": "active",
+    "memberLevel": "Gold",
+    "accountType": "individual",
+    "countryName": "United Kingdom",
+    "dateJoined": "2025-02-01T00:00:00Z",
+    "renewalDate": "2026-02-01T00:00:00Z",
+    "dateRenewed": null,
+    "dateCancelled": null,
+    "cancelMethod": null
+  }
+]
+```
+
+Each item has these fourteen fields. `dateRenewed`, `dateCancelled` and `cancelMethod` are always `null` here (see [Users Elastic](Reporting-Api-UsersElastic-Endpoints)).
 
 ---
 

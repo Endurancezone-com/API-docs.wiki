@@ -24,12 +24,12 @@ All endpoints require a bearer token (see [Authorization](Authorisation-v2)) and
 
 Every endpoint reads and/or returns a list of `OrgUnits`.
 
-| Field      | Type                | Description                                                                                                         |
-|------------|---------------------|---------------------------------------------------------------------------------------------------------------------|
-| `Id`       | long (nullable)     | The org unit Id. Omit or `null` to let the system assign one.                                                       |
-| `Name`     | string              | The org unit name.                                                                                                  |
-| `Children` | array (nullable)    | Child org units nested under this unit, using the same model.                                                       |
-| `Parent`   | object (nullable)   | Optional, requests only. Only `Parent.Id` is used, to attach the unit to an existing parent. Never returned in responses. |
+| Field      | Type                | Nullable | Description                                                                                                         | Allowed values |
+|------------|---------------------|----------|---------------------------------------------------------------------------------------------------------------------|----------------|
+| `Id`       | integer (64 bit)    | Yes      | The org unit Id. In requests, omit or `null` to let the system assign one. Always present in responses.             | Whole number   |
+| `Name`     | string              | No       | The org unit name.                                                                                                  | Free text      |
+| `Children` | array of org units  | Yes      | Child org units nested under this unit, using the same model. In responses: `[]` for a unit with no children on the first three levels, `null` on the fourth (deepest) level. | Same model |
+| `Parent`   | object (nullable)   | Yes      | Optional, requests only. Only `Parent.Id` is used, to attach the unit to an existing parent. Never returned in responses. | Org unit with an existing `Id` |
 
 > There is no `OrgUnitId` field. Use `Id`.
 
@@ -74,6 +74,39 @@ This call does not return `404`: if you have no org units the answer is `200` wi
     }
 ]
 ```
+
+### Example response showing all four levels
+
+```json
+[
+    {
+        "Id": 101,
+        "Name": "Locations",
+        "Children": [
+            {
+                "Id": 102,
+                "Name": "North",
+                "Children": [
+                    {
+                        "Id": 103,
+                        "Name": "Leeds",
+                        "Children": [
+                            { "Id": 104, "Name": "City Centre", "Children": null }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
+```
+
+When you have no org units the body is an empty list:
+
+```json
+[]
+```
+
 
 Units on the first three levels show `"Children": []` when they have no children. Units on the fourth (deepest) level always show `"Children": null`. Units nested deeper than four levels are not returned.
 
@@ -253,6 +286,26 @@ PATCH /v2/meta/OrgUnitLevels?useIds=true HTTP/1.1
 ]
 ```
 
+Response (`200 OK`, the full tree, assuming "North" is `301`, "South" is `302` and "Central" was added under "North" only so far):
+
+```json
+[
+    {
+        "Id": 301,
+        "Name": "North",
+        "Children": [
+            { "Id": 303, "Name": "Central", "Children": [] }
+        ]
+    },
+    {
+        "Id": 302,
+        "Name": "South",
+        "Children": []
+    }
+]
+```
+
+
 ### Example 3: POST refused because members are attached
 
 ```text
@@ -271,6 +324,38 @@ POST /v2/meta/OrgUnitLevels HTTP/1.1
     "ResultDetails": "Users already on this orgunit, cannot change, use patch instead"
 }
 ```
+
+### Example 4: POST saves a new tree
+
+```text
+POST /v2/meta/OrgUnitLevels HTTP/1.1
+```
+
+```json
+[
+    {
+        "Name": "East",
+        "Children": [
+            { "Name": "Norwich", "Children": [] }
+        ]
+    }
+]
+```
+
+`HTTP/1.1 200 OK` with the full tree (every org unit you have, not just the ones you posted):
+
+```json
+[
+    {
+        "Id": 401,
+        "Name": "East",
+        "Children": [
+            { "Id": 402, "Name": "Norwich", "Children": [] }
+        ]
+    }
+]
+```
+
 
 ## Common mistakes and tips
 

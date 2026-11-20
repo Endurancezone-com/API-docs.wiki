@@ -132,17 +132,52 @@ Response (`200 OK`):
 
 ## Response fields
 
-| Field | Description |
-| ----- | ----------- |
-| Identifier | The user's identifier. Use it in the route of the other user endpoints |
-| Status | `Active` for a newly created user |
-| Level | The level without spaces, e.g. `BasicPlus`, `PremiumPlus` |
-| JoinDate / RenewalDate | Dates (`yyyy-MM-dd`, UTC). RenewalDate is one year from the join date, less one day |
-| LoginUrl / HubLoginUrl | Personal links for the member to access the rewards site. They contain a member specific key - treat them like a password and only send them to that member |
-| ExternalMemberId | The `PartnerMemberId` you supplied (null if none) |
-| OrgUnits | Top level org units the user belongs to, with child units nested under `Children` (can be null) |
-| Action | Always null for this endpoint (only used by [Upsert User](Upsert-(Create-or-Update)-User)) |
-| API | Always `Members` |
+The `200` body is a single object with these properties (all are always present; a value that does not apply is `null`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews. One year from the join date, less one day | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined (today, UTC) | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | `Active` for a newly created user | `Active` |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address, stored in lower case | Free text |
+| Identifier | integer | No | The user's identifier. Use it in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | The `PartnerMemberId` you supplied (null if none) | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with child units nested under `Children` | See below |
+| Action | string | Yes | Always null for this endpoint (only used by [Upsert User](Upsert-(Create-or-Update)-User)) | `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units of this unit, using this same shape (up to three levels below the top level unit). `null` or an empty list when the unit has no children | See above |
+
+No other properties are returned (the optional `Parent` property used when [setting up org units](Org-Units) is never present in a user response).
+
+An org unit with children looks like this (the same shape is used on every endpoint that returns `OrgUnits`):
+
+```json
+{
+    "Children": [
+        {
+            "Children": [
+                { "Children": null, "Id": 103, "Name": "Room 1" }
+            ],
+            "Id": 102,
+            "Name": "Bristol Gymn"
+        }
+    ],
+    "Id": 101,
+    "Name": "South West"
+}
+```
 
 - `Level` is returned without spaces (e.g. `BasicPlus`).
 - `EmailAddress` is stored in lower case.
@@ -157,6 +192,15 @@ Error bodies have this shape (the HTTP status code carries the meaning; `Result`
 ````json
 {
     "ResultDetails": "FirstName is required",
+    "Result": "400- NOT OK"
+}
+````
+
+The error body has exactly these two properties, both strings, never null. Example `409 Conflict` response:
+
+````json
+{
+    "ResultDetails": "A User already exists with that email address",
     "Result": "400- NOT OK"
 }
 ````

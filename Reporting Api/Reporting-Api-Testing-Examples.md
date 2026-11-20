@@ -281,34 +281,44 @@ Understanding the response shape saves a lot of debugging.
 - `@odata.nextLink`: only present when there are more pages. If it is missing, you have reached the end.
 
 ### Successful Response
+
+Example for `GET /odata/Partners?$count=true`, with every field of the record:
+
 ```json
 {
   "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners",
-  "@odata.count": 150,
+  "@odata.count": 1,
   "value": [
     {
-      "Id": 1,
+      "Id": 123,
       "Name": "Example Partner",
-      "Description": "Example partner description",
+      "Description": "(c) Example Partner",
+      "LogoUrl": "https://example.com/logo.png",
       "WebsiteUrl": "https://example-partner.com",
       "IsActive": true,
-      ...
+      "CreatedAt": null,
+      "UpdatedAt": null,
+      "CategoryId": null
     }
   ]
 }
 ```
 
+Partners is one of the endpoints that use the standard OData format (capitalised property names and an `@odata.context` line). Most list endpoints return lower camel case names (`id`, `firstName`) and no `@odata.context`; see each endpoint page for its complete example.
+
 ### Error Response
-Errors come back as JSON with an `error` object containing `code` and `message`. A malformed OData query (for example a bad `$filter` or an unknown field in `$select`) returns HTTP `400` in this same shape, with `message` describing the problem.
+Errors come back as JSON with an `error` object containing `code` and `message`. A malformed OData query (for example a bad `$filter`, `$top` above 1000, or an unknown field in `$select`) returns HTTP `400` in this shape, with `message` describing the problem.
 
 ```json
 {
   "error": {
-    "code": "401",
-    "message": "Invalid API key provided"
+    "code": "BadRequest",
+    "message": "Could not find a property named 'Nmae' on type '...' for $select."
   }
 }
 ```
+
+A `401` means your token or API key was missing, wrong or expired. See [Authentication](Reporting-Api-Authentication).
 
 ## Looping Through Pages
 

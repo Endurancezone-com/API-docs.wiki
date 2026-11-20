@@ -81,11 +81,33 @@ curl -H "Authorization: Bearer YOUR_JWT_TOKEN" https://reporting.api.myezrewards
 - Authorization: Bearer Token
 - Token: YOUR_JWT_TOKEN
 
-What you should see: a JSON object with a `value` array holding up to five user records. For example:
+What you should see: a JSON object with a `value` array holding up to five user records, each with all of the member fields. For example (first record, with `$top=1`):
 
 ```json
 {
-  "value": [ { "...": "user 1" }, { "...": "user 2" } ]
+  "value": [
+    {
+      "id": 456,
+      "email": "member@example.com",
+      "firstName": "Alex",
+      "lastName": "Smith",
+      "isActive": true,
+      "createdAt": null,
+      "updatedAt": null,
+      "partnerId": 123,
+      "dateJoined": "2023-06-01T00:00:00Z",
+      "dateRenewed": null,
+      "countryName": "United Kingdom",
+      "renewalDate": "2024-06-01T00:00:00Z",
+      "dateCancelled": null,
+      "status": "active",
+      "memberLevel": "Gold",
+      "cancelMethod": null,
+      "accountsUsersOrgUnits": [],
+      "cachedAt": null
+    }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/Users?$skip=1&$top=1"
 }
 ```
 

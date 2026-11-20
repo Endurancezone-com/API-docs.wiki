@@ -3,6 +3,7 @@
     * [Authorization](Authentication-API-Documentation)
     * [Summary](API-Controllers-Summary)
     * End Points
+      * [Badges End Points](BadgesController-API-Documentation)
       * [Branding End Points](BrandingController-API-Documentation)
       * [Buckets End Points](BucketsController-API-Documentation)
       * [Competition End Points](CompetitionsController-API-Documentation)

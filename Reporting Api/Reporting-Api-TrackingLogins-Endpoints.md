@@ -37,12 +37,12 @@ Send `Authorization: Bearer <token>` (see [Authentication](Reporting-Api-Authent
 | `id` | number | Login id | |
 | `loginTime` | date-time | When the member logged in | |
 | `userId` | number | The member | |
-| `user` | object | The member (only with `$expand=User`) | Only `id`, `email`, `firstName`, `lastName`, `isActive` are filled in |
+| `user` | object | The member. `null` unless you use `$expand=User` (always filled on the by-id call when available) | A full member object, but only `id`, `email`, `firstName`, `lastName`, `isActive` are filled in; its other fields are `null` |
 | `cachedAt` | date-time | Time of your request | Not a cache time; the data is read live |
 
 ## Examples
 
-**The 3 most recent logins**
+**The 3 most recent logins** (complete, no `$select`)
 
 ```text
 curl "https://reporting.api.myezrewards.com/odata/TrackingLogins?$top=3" \
@@ -72,11 +72,48 @@ GET /odata/TrackingLogins?$filter=LoginTime ge 2026-10-01T00:00:00Z and LoginTim
 GET /odata/TrackingLogins?$filter=UserId eq 501&$orderby=LoginTime desc&$top=1
 ```
 
-**Logins with member details**
+**Logins with member details (complete, `$expand=User`, no `$select`)**
 
 ```text
-GET /odata/TrackingLogins?$expand=User&$top=10
+GET /odata/TrackingLogins?$expand=User&$top=1
 ```
+
+```json
+{
+  "value": [
+    {
+      "id": 5003,
+      "userId": 501,
+      "loginTime": "2026-11-19T08:30:00Z",
+      "user": {
+        "id": 501,
+        "email": "alex@example.com",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "dateJoined": null,
+        "dateRenewed": null,
+        "countryName": null,
+        "renewalDate": null,
+        "dateCancelled": null,
+        "status": null,
+        "memberLevel": null,
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": null,
+        "cachedAt": null
+      },
+      "cachedAt": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/TrackingLogins?$top=1&$expand=User&searchAfter=..."
+}
+```
+
+The expanded `user` object carries every field of a member, but only `id`, `email`, `firstName`, `lastName` and `isActive` are filled in; its other fields are `null`. If the member is not available, `user` is `null`.
+
 
 **How many logins in a month (count only)**
 
@@ -86,11 +123,42 @@ GET /odata/TrackingLogins?$filter=LoginTime ge 2026-10-01T00:00:00Z and LoginTim
 
 Response: `{ "@odata.count": 842, "value": [] }`
 
-**One login by id**
+**One login by id (complete)**
 
 ```text
 GET /odata/TrackingLogins(5003)
 ```
+
+```json
+{
+  "id": 5003,
+  "userId": 501,
+  "loginTime": "2026-11-19T08:30:00Z",
+  "user": {
+    "id": 501,
+    "email": "alex@example.com",
+    "firstName": "Alex",
+    "lastName": "Example",
+    "isActive": true,
+    "createdAt": null,
+    "updatedAt": null,
+    "partnerId": null,
+    "dateJoined": null,
+    "dateRenewed": null,
+    "countryName": null,
+    "renewalDate": null,
+    "dateCancelled": null,
+    "status": null,
+    "memberLevel": null,
+    "cancelMethod": null,
+    "accountsUsersOrgUnits": null,
+    "cachedAt": null
+  },
+  "cachedAt": "2026-11-20T09:00:00Z"
+}
+```
+
+The by-id response is the record directly (no `value` wrapper), with `user` filled in when available (otherwise `null`). Property names are lower camel case, as on the list.
 
 ## Paging
 

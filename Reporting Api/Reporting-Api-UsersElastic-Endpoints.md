@@ -40,11 +40,11 @@ Send `Authorization: Bearer <token>` (see [Authentication](Reporting-Api-Authent
 | `countryName` | text | Country |
 | `dateJoined` | date-time | When they joined |
 | `renewalDate` | date-time | Next renewal due |
-| `dateRenewed`, `dateCancelled`, `cancelMethod` | | Always `null` on this endpoint. Use [Users](Reporting-Api-Users-Endpoints) for these. |
+| `dateRenewed`, `dateCancelled`, `cancelMethod` | date-time, date-time, text | Always `null` on this endpoint. Use [Users](Reporting-Api-Users-Endpoints) for these. |
 
 ## Examples
 
-**The first 5,000 members who have logged in**
+**The first 5,000 members who have logged in** (complete, no `$select`)
 
 ```text
 curl "https://reporting.api.myezrewards.com/odata/UsersElastic?$top=5000" \
@@ -54,7 +54,22 @@ curl "https://reporting.api.myezrewards.com/odata/UsersElastic?$top=5000" \
 ```json
 {
   "value": [
-    { "id": 501, "email": "alex@example.com", "firstName": "Alex", "lastName": "Smith", "isActive": true, "status": "active", "memberLevel": "Gold", "countryName": "United Kingdom", "dateJoined": "2025-02-01T00:00:00Z" }
+    {
+      "id": 501,
+      "email": "alex@example.com",
+      "firstName": "Alex",
+      "lastName": "Smith",
+      "isActive": true,
+      "status": "active",
+      "memberLevel": "Gold",
+      "accountType": "individual",
+      "countryName": "United Kingdom",
+      "dateJoined": "2025-02-01T00:00:00Z",
+      "renewalDate": "2026-02-01T00:00:00Z",
+      "dateRenewed": null,
+      "dateCancelled": null,
+      "cancelMethod": null
+    }
   ],
   "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/UsersElastic?$skip=5000&$top=5000&searchAfter=5420"
 }
@@ -70,6 +85,17 @@ GET /odata/UsersElastic?$filter=DateJoined le 2024-01-01T00:00:00Z&$top=10000
 
 ```text
 GET /odata/UsersElastic?$select=id,email,dateJoined&$top=10000
+```
+
+With `$select=id,email,dateJoined` only those three fields come back:
+
+```json
+{
+  "value": [
+    { "id": 501, "email": "alex@example.com", "dateJoined": "2025-02-01T00:00:00Z" }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/UsersElastic?$skip=10000&$top=10000&$select=id,email,dateJoined&searchAfter=10420"
+}
 ```
 
 ## Paging

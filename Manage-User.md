@@ -86,6 +86,27 @@ curl --request PATCH 'https://api.test.myezrewards.com/v2/users/15140131' \
 }'
 ````
 
+Response (`200 OK`) for the minimal request (no PartnerMemberId and no org units stored):
+
+````json
+{
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=<member-key>",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=<member-key>",
+    "Level": "Premium",
+    "LastName": "Doe",
+    "Status": "Active",
+    "FirstName": "Jane",
+    "EmailAddress": "jane@example.com",
+    "Identifier": 15140131,
+    "ExternalMemberId": null,
+    "OrgUnits": null,
+    "Action": null
+}
+````
+
 ### Full request
 
 See the JSON body above. A successful response looks like:
@@ -112,6 +133,55 @@ See the JSON body above. A successful response looks like:
 }
 ````
 
+### Response fields
+
+The `200` body (for all three routes on this page) is a single object. All properties are always present; a value that does not apply is `null`. `Action` is always `null` here.
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | The user's status | `Active`, `Cancelled` (other values such as `InActive` can occur for some integrations) |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address as stored (lower case). Ends in `_cancelled` for a cancelled user | Free text |
+| Identifier | integer | No | The user's identifier, used in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId` for the user | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with children nested under `Children` | See the org unit object below |
+| Action | string | Yes | Which operation was carried out. Only set by [Upsert User](Upsert-(Create-or-Update)-User) | `New`, `Update`, or `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units of this unit, using this same shape. `null` or an empty list when there are none | See above |
+
+An org unit with nested children looks like this:
+
+```json
+{
+    "Children": [
+        {
+            "Children": [
+                { "Children": null, "Id": 103, "Name": "Room 1" }
+            ],
+            "Id": 102,
+            "Name": "Bristol Gymn"
+        }
+    ],
+    "Id": 101,
+    "Name": "South West"
+}
+```
+
+No other properties are returned.
+
 `EmailAddress` in the response is the user's stored email address. `Action` is always null here.
 
 ## Validation rules and errors
@@ -127,6 +197,40 @@ Error bodies are `{ "ResultDetails": "<message>", "Result": "400- NOT OK" }`.
 | 404 | `No matching User found with provided email address/RewardPartner AccountsUser id` (in `ResultDetails`, with `Result` = `400- NOT OK`) | No user found for the identifier, PartnerMemberId or email |
 | 500 | `User subscription not updated - <reason>` | Unexpected failure |
 | 401 | (no body) | Missing, invalid or expired Bearer token |
+
+### Error response examples
+
+`400 Bad Request` (validation, two string properties, never null):
+
+```json
+{
+    "ResultDetails": "MemberLevel must be set to Basic, Basic Plus, Premium or Premium Plus",
+    "Result": "400- NOT OK"
+}
+```
+
+`404 Not Found`:
+
+```json
+{
+    "Result": "400- NOT OK",
+    "ResultDetails": "No matching User found with provided email address/RewardPartner AccountsUser id"
+}
+```
+
+`500 Internal Server Error` (standard problem document):
+
+```json
+{
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+    "title": "An error occurred while processing your request.",
+    "status": 500,
+    "detail": "User subscription not updated - <reason>"
+}
+```
+
+The same three error bodies are returned by the two other routes on this page (change level, change email address).
+
 
 ## Common mistakes and tips
 

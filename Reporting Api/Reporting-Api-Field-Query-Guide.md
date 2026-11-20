@@ -33,7 +33,7 @@ Most fields can be empty (null). In a filter you test for that with `eq null` or
 
 **Field names in queries versus responses.** Field names in this guide use PascalCase (`FirstName`, `CreatedAt`). Use exactly that spelling inside `$filter`, `$orderby`, `$select` and `$expand`. The JSON you get back on the collection endpoints uses camelCase (`firstName`, `createdAt`). The name is the same, only the first letter changes. So you filter on `CreatedAt` and read `createdAt`.
 
-> The `Partners` endpoint and the by-ID endpoints such as `/odata/Rewards(123)` go through the standard OData response pipeline. Their key casing and extra annotations such as `@odata.context` can differ slightly from the list endpoints. Match JSON keys case-insensitively in your client to be safe.
+> The `Partners` endpoint and the by-ID endpoints for Partners, Rewards, Users, Reward Brands, Reward Countries, Partner Categories and Tracking Impressions go through the standard OData response format: property names start with a capital letter (`Id`, `FirstName`) and the response includes an `@odata.context` line. Their linked items (`RewardBrand`, `AccountsUsersOrgUnits` and so on) appear only when you `$expand` them. Tracking Activities and Tracking Logins by-id responses use the same lower-case style as their lists. Matching JSON keys case-insensitively in your client is the safest approach.
 
 **What a list response looks like.** Collection endpoints return an object, not a bare array:
 
@@ -82,16 +82,38 @@ Most fields can be empty (null). In a filter you test for that with `eq null` or
 ### Navigation Properties (use `$expand`)
 - `RewardRewards` - Rewards belonging to this partner (available via single-record endpoint)
 
-**Example response** (`GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive`, single record in `value`):
+**Example response, complete** (`GET /odata/Partners`, single record in `value`, no `$select`). This endpoint uses the standard OData format, so property names start with a capital letter and the response includes `@odata.context`:
 
 ```json
 {
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners",
   "value": [
     {
-      "id": 123,
-      "name": "Example Partner",
-      "websiteUrl": "https://rewards.example.com",
-      "isActive": true
+      "Id": 123,
+      "Name": "Example Partner",
+      "Description": "(c) Example Partner",
+      "LogoUrl": "https://example.com/logo.png",
+      "WebsiteUrl": "https://rewards.example.com",
+      "IsActive": true,
+      "CreatedAt": null,
+      "UpdatedAt": null,
+      "CategoryId": null
+    }
+  ]
+}
+```
+
+**Example response with `$select`** (`GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive`). Only the selected fields come back:
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners(Id,Name,WebsiteUrl,IsActive)",
+  "value": [
+    {
+      "Id": 123,
+      "Name": "Example Partner",
+      "WebsiteUrl": "https://rewards.example.com",
+      "IsActive": true
     }
   ]
 }
@@ -102,7 +124,7 @@ Most fields can be empty (null). In a filter you test for that with `eq null` or
 - `Description` is not a free-text description. It comes from the partner's footer copyright text.
 - `GET /odata/Partners(123)` returns `404 Not Found` if `123` is not your own partner ID.
 - `RewardRewards` (the `$expand` target) is only filled in on the single-record call `/odata/Partners(123)`. For all your rewards use the [Rewards endpoint](#rewards-api---odatarewards).
-- This endpoint is served through the standard OData pipeline, so the exact JSON key casing and extra annotations such as `@odata.context` may differ from the example. Read keys case-insensitively.
+- This endpoint uses the standard OData format, so property names start with a capital letter and the response includes `@odata.context` (as in the examples above).
 
 ### Query Examples
 
@@ -188,7 +210,7 @@ GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive
 - `RewardBrand` - Brand details
 - `RewardPartner` - Partner details
 
-**Example response** (`GET /odata/Rewards?$top=1`, trimmed to the main fields):
+**Example response, complete** (`GET /odata/Rewards?$top=1`, no `$select`, no `$expand`):
 
 ```json
 {
@@ -196,35 +218,55 @@ GET /odata/Partners?$select=Id,Name,WebsiteUrl,IsActive
     {
       "id": 789,
       "name": "10% off sportswear",
-      "title": "10% off sportswear",
-      "subTitleText": "Members only",
       "description": "Get 10% off all sportswear.",
-      "offerDescription": "Get 10% off all sportswear.",
-      "brandName": "Example Brand",
-      "brandId": 55,
-      "partnerId": 123,
-      "status": "Active",
+      "pointsCost": null,
       "isActive": true,
-      "discountAmt": 10.0,
+      "createdAt": "2023-11-20T09:00:00Z",
+      "updatedAt": null,
+      "partnerId": 123,
+      "brandId": 55,
+      "countryId": null,
+      "status": "Active",
+      "brandName": "Example Brand",
+      "subTitleText": "Members only",
+      "discountAmt": 10,
       "discountCode": "SAVE10",
       "discountString": "10% off",
+      "howToClaim": "Show your membership card in store.",
       "isFeatured": true,
       "isHotOffer": false,
-      "validFrom": "2024-01-01T00:00:00",
-      "validUntil": "2024-12-31T00:00:00",
-      "dateAdded": "2023-11-20T09:00:00",
-      "createdAt": "2023-11-20T09:00:00",
+      "browseUrl": "https://rewards.example.com/sportswear",
+      "locationAll": true,
+      "locationsList": null,
+      "memberLevelList": "Gold,Silver",
+      "offerDescription": "Get 10% off all sportswear.",
+      "partnerHighlighted": false,
+      "dateAdded": "2023-11-20T09:00:00Z",
+      "rewardTerms": "One use per member.",
+      "rewardUrl": "https://rewards.example.com/sportswear/claim",
+      "rewardUrlInstruction": "Open the link and enter your code.",
+      "sortOrder": 1,
+      "title": "10% off sportswear",
+      "useOneTimeRewardCodes": false,
+      "useOneTimeQrRewardCodes": false,
       "viewCount": 42,
-      "rewardBrand": null,
-      "rewardPartner": null,
+      "minAvailLevel": "Silver",
+      "moreInfoUrl": "https://rewards.example.com/sportswear/info",
+      "validFrom": "2024-01-01T00:00:00Z",
+      "validUntil": "2024-12-31T00:00:00Z",
       "rewardRewardOrgUnit": [],
       "rewardMemberlevels": [],
       "rewardLocations": [],
-      "rewardRewardDiscountCountrys": []
+      "rewardRewardDiscountCountrys": [],
+      "rewardBrand": null,
+      "rewardPartner": null
     }
-  ]
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/Rewards?$skip=1&$top=1"
 }
 ```
+
+With `$expand`, the linked items are filled in. For the complete shape of every expanded item and of the by-id response, see [Rewards](Reporting-Api-Rewards-Endpoints).
 
 **Gotchas**
 - `Name` and `Title` are the same value, `Description` and `OfferDescription` are the same value, and `CreatedAt` equals `DateAdded`.
@@ -327,7 +369,7 @@ This endpoint supports filtering on: `CreatedAt` (gt/ge/lt/le), `UserId` (eq), `
 ### Supported `$orderby` Fields
 `CreatedAt` (default, descending), `UserId`, `RewardId`, `Type`
 
-**Example response** (`GET /odata/TrackingActivities?$expand=User,Reward&$top=1&$count=true`):
+**Example response, complete** (`GET /odata/TrackingActivities?$expand=User,Reward&$top=1&$count=true`, no `$select`):
 
 ```json
 {
@@ -343,13 +385,66 @@ This endpoint supports filtering on: `CreatedAt` (gt/ge/lt/le), `UserId` (eq), `
         "email": "member@example.com",
         "firstName": "Alex",
         "lastName": "Smith",
-        "isActive": true
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "dateJoined": null,
+        "dateRenewed": null,
+        "countryName": null,
+        "renewalDate": null,
+        "dateCancelled": null,
+        "status": null,
+        "memberLevel": null,
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": null,
+        "cachedAt": null
       },
       "reward": {
         "id": 789,
-        "title": "10% off sportswear",
+        "name": null,
+        "description": null,
+        "pointsCost": null,
+        "isActive": null,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "brandId": 55,
+        "countryId": null,
+        "status": null,
         "brandName": "Example Brand",
-        "brandId": 55
+        "subTitleText": null,
+        "discountAmt": null,
+        "discountCode": null,
+        "discountString": null,
+        "howToClaim": null,
+        "isFeatured": null,
+        "isHotOffer": null,
+        "browseUrl": null,
+        "locationAll": null,
+        "locationsList": null,
+        "memberLevelList": null,
+        "offerDescription": null,
+        "partnerHighlighted": null,
+        "dateAdded": null,
+        "rewardTerms": null,
+        "rewardUrl": null,
+        "rewardUrlInstruction": null,
+        "sortOrder": null,
+        "title": "10% off sportswear",
+        "useOneTimeRewardCodes": null,
+        "useOneTimeQrRewardCodes": null,
+        "viewCount": null,
+        "minAvailLevel": null,
+        "moreInfoUrl": null,
+        "validFrom": null,
+        "validUntil": null,
+        "rewardRewardOrgUnit": null,
+        "rewardMemberlevels": null,
+        "rewardLocations": null,
+        "rewardRewardDiscountCountrys": null,
+        "rewardBrand": null,
+        "rewardPartner": null
       },
       "type": "click",
       "cachedAt": "2024-01-15T10:40:12Z"
@@ -359,7 +454,7 @@ This endpoint supports filtering on: `CreatedAt` (gt/ge/lt/le), `UserId` (eq), `
 }
 ```
 
-(The `user` and `reward` objects also contain their other fields set to `null`. They are left out here for space.)
+The `user` and `reward` objects are shown complete: they contain every field of a member and of a reward, but only the few fields listed under Gotchas are filled in, and the rest are `null`.
 
 **Gotchas**
 - Filter `gt` and `ge` behave the same (both include the date you give), and so do `lt` and `le`. Use `CreatedAt ge ... and CreatedAt le ...` and treat both ends as inclusive.
@@ -442,7 +537,7 @@ This endpoint supports filtering on: `LoginTime` (gt/ge/lt/le), `UserId` (eq)
 ### Supported `$orderby` Fields
 `LoginTime` (default, descending), `UserId`
 
-**Example response** (`GET /odata/TrackingLogins?$filter=UserId eq 456&$expand=User&$top=1`):
+**Example response, complete** (`GET /odata/TrackingLogins?$filter=UserId eq 456&$expand=User&$top=1`, no `$select`):
 
 ```json
 {
@@ -456,13 +551,28 @@ This endpoint supports filtering on: `LoginTime` (gt/ge/lt/le), `UserId` (eq)
         "email": "member@example.com",
         "firstName": "Alex",
         "lastName": "Smith",
-        "isActive": true
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "dateJoined": null,
+        "dateRenewed": null,
+        "countryName": null,
+        "renewalDate": null,
+        "dateCancelled": null,
+        "status": null,
+        "memberLevel": null,
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": null,
+        "cachedAt": null
       },
       "cachedAt": "2024-01-15T10:40:12Z"
     }
   ]
 }
 ```
+
+The `user` object is shown complete: it contains every field of a member, but only `id`, `email`, `firstName`, `lastName` and `isActive` are filled in, and the rest are `null`.
 
 **Gotchas**
 - As with activities, `gt` and `ge` both include the date you give, and `lt` and `le` both include it.
@@ -524,7 +634,7 @@ GET /odata/TrackingLogins?$filter=UserId eq 456&$orderby=LoginTime desc&$top=1
 - `Reward` - Reward that was viewed
 - `User($expand=AccountsUsersOrgUnits)` - Include user's organisation units
 
-**Example response** (`GET /odata/TrackingImpressions?$expand=User&$top=1`):
+**Example response, complete** (`GET /odata/TrackingImpressions?$expand=User&$top=1`, no `$select`):
 
 ```json
 {
@@ -539,16 +649,32 @@ GET /odata/TrackingLogins?$filter=UserId eq 456&$orderby=LoginTime desc&$top=1
         "email": "member@example.com",
         "firstName": "Alex",
         "lastName": "Smith",
-        "isActive": true
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": 123,
+        "dateJoined": "2023-06-01T00:00:00Z",
+        "dateRenewed": null,
+        "countryName": "United Kingdom",
+        "renewalDate": "2024-06-01T00:00:00Z",
+        "dateCancelled": null,
+        "status": "active",
+        "memberLevel": "Gold",
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": [
+          { "id": 71, "userId": 456, "orgUnitId": 5, "createdAt": null, "name": "North Region" }
+        ],
+        "cachedAt": null
       },
       "reward": null,
       "cachedAt": "2024-01-15T10:20:00Z"
     }
-  ]
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/TrackingImpressions?$skip=1&$top=1&$expand=User"
 }
 ```
 
-(The `user` object also contains its other fields. They are left out here for space.)
+The `user` object is complete. A member with no org units has `"accountsUsersOrgUnits": []`. Without `$expand=User`, `user` is `null`. `reward` is always `null`.
 
 **Gotchas**
 - `UserId` here is a string (`"456"`), unlike the numeric `userId` on activities and logins. In a filter, quote it: `UserId eq '456'`.
@@ -624,12 +750,64 @@ GET /odata/TrackingImpressions?$filter=CreatedAt ge 2024-01-01T00:00:00Z&$orderb
 
 #### Navigation Properties (use `$expand`)
 - `AccountsUsersOrgUnits` - Organisation units the user belongs to
-- `AccountsUsersOrgUnits($expand=OrgUnit)` - Include org unit details
 
 #### Cache Metadata
 - `CachedAt` (DateTime) - Time data was cached
 
-**Example response** (`GET /odata/Users?$select=Id,Email,FirstName,LastName,IsActive,DateJoined&$top=2&$count=true`):
+**Example response, complete** (`GET /odata/Users?$top=2&$count=true`, no `$select`):
+
+```json
+{
+  "@odata.count": 4800,
+  "value": [
+    {
+      "id": 456,
+      "email": "member@example.com",
+      "firstName": "Alex",
+      "lastName": "Smith",
+      "isActive": true,
+      "createdAt": null,
+      "updatedAt": null,
+      "partnerId": 123,
+      "dateJoined": "2023-06-01T00:00:00Z",
+      "dateRenewed": "2024-06-01T00:00:00Z",
+      "countryName": "United Kingdom",
+      "renewalDate": "2025-06-01T00:00:00Z",
+      "dateCancelled": null,
+      "status": "active",
+      "memberLevel": "Gold",
+      "cancelMethod": null,
+      "accountsUsersOrgUnits": [],
+      "cachedAt": null
+    },
+    {
+      "id": 457,
+      "email": "another@example.com",
+      "firstName": "Sam",
+      "lastName": "Jones",
+      "isActive": false,
+      "createdAt": null,
+      "updatedAt": null,
+      "partnerId": 123,
+      "dateJoined": "2023-06-03T00:00:00Z",
+      "dateRenewed": null,
+      "countryName": "Brazil",
+      "renewalDate": "2024-06-03T00:00:00Z",
+      "dateCancelled": "2024-07-01T12:00:00Z",
+      "status": "cancelled",
+      "memberLevel": "Silver",
+      "cancelMethod": "member",
+      "accountsUsersOrgUnits": [],
+      "cachedAt": null
+    }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/Users?$skip=2&$top=2"
+}
+```
+
+`accountsUsersOrgUnits` is `[]` unless you add `$expand=AccountsUsersOrgUnits`, which fills it with items of the form `{ "id": 71, "userId": 456, "orgUnitId": 5, "createdAt": null, "name": "North Region" }`. `cachedAt` is `null` on list calls.
+
+**Example response with `$select`** (`GET /odata/Users?$select=Id,Email,FirstName,LastName,IsActive,DateJoined&$top=2&$count=true`). Only the selected fields come back:
 
 ```json
 {
@@ -659,7 +837,7 @@ GET /odata/TrackingImpressions?$filter=CreatedAt ge 2024-01-01T00:00:00Z&$orderb
 **Gotchas**
 - `Status` is a free-text string. Compare it exactly, and in the same case it is stored in (for example `'active'`). Use `tolower(Status) eq 'active'` to be safe.
 - `contains()` is case-sensitive. Use `contains(tolower(Email),'test')` to ignore case.
-- Org units are returned on the list endpoint only when you ask for them with `$expand=AccountsUsersOrgUnits`; they are always included on the single-record call `/odata/Users(123)`.
+- Org units are returned on the list endpoint only when you ask for them with `$expand=AccountsUsersOrgUnits`; on the single-record call `/odata/Users(123)` they also appear only with that `$expand`.
 - Dates that were never set (for example `DateCancelled` for active members) are `null`.
 - The `@odata.nextLink` keeps `$select`, `$expand`, `$filter` and `$orderby`, so you can follow it as is.
 - `CachedAt` is set on the single-record call `/odata/Users(123)`. Data is cached for 30 minutes.
@@ -704,11 +882,6 @@ GET /odata/Users?$select=Id,Email,FirstName,LastName,IsActive,DateJoined
 #### Expand Org Units
 ```
 GET /odata/Users?$expand=AccountsUsersOrgUnits
-```
-
-#### Expand Org Units with Details
-```
-GET /odata/Users?$expand=AccountsUsersOrgUnits($expand=OrgUnit)
 ```
 
 ---

@@ -112,6 +112,76 @@ HTTP/1.1 200 OK
 }
 ```
 
+### Response fields
+
+The `200` body is a single object. All properties are always present; a value that does not apply is `null`.
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | The user's status | `Active`, `Cancelled` (other values such as `InActive` can occur for some integrations) |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address as stored (lower case). Ends in `_cancelled` for a cancelled user | Free text |
+| Identifier | integer | No | The user's identifier, used in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId` for the user | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with children nested under `Children` | See the org unit object below |
+| Action | string | Yes | Which operation was carried out. Only set by [Upsert User](Upsert-(Create-or-Update)-User) | `New`, `Update`, or `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units of this unit, using this same shape. `null` or an empty list when there are none | See above |
+
+An org unit with nested children looks like this:
+
+```json
+{
+    "Children": [
+        {
+            "Children": [
+                { "Children": null, "Id": 103, "Name": "Room 1" }
+            ],
+            "Id": 102,
+            "Name": "Bristol Gymn"
+        }
+    ],
+    "Id": 101,
+    "Name": "South West"
+}
+```
+
+No other properties are returned.
+
+Response when a new user was created (`200 OK`, `"Action": "New"`), for the minimal request above (no PartnerMemberId, no org units):
+
+```json
+{
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "https://rewards.client.com/preload/client?iframe=<member-key>",
+    "HubLoginUrl": "https://landing.myezrewards.com/client/default/?iframe=<member-key>",
+    "Level": "Basic",
+    "LastName": "Doe",
+    "Status": "Active",
+    "FirstName": "Jane",
+    "EmailAddress": "jane@example.com",
+    "Identifier": 15140132,
+    "ExternalMemberId": null,
+    "OrgUnits": null,
+    "Action": "New"
+}
+```
+
 The "Action" field in the response indicates whether a new user was created ("New") or an existing user was updated ("Update").
 
 When a new user is created the behaviour is the same as [Create New user](Create-New-User) (status `Active`, renewal date one year ahead, `Level` returned without spaces).
@@ -124,7 +194,22 @@ When an existing user is updated:
 
 ### Validation rules and errors
 
-Error bodies are `{ "ResultDetails": "<message>", "Result": "400- NOT OK" }`.
+Error bodies are `{ "ResultDetails": "<message>", "Result": "400- NOT OK" }`. Example `400 Bad Request` response:
+
+```json
+{
+    "ResultDetails": "Invalid Country",
+    "Result": "400- NOT OK"
+}
+```
+
+Example `409 Conflict` response (concurrent update):
+
+```json
+{
+    "message": "Member was modified by another request, please retry"
+}
+```
 
 | Status | Message | Cause |
 |--------|---------|-------|

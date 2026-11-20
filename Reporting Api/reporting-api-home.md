@@ -54,12 +54,35 @@ List endpoints return a JSON object with a `value` array of records. `@odata.cou
 ```json
 {
   "@odata.count": 2500,
-  "value": [ { "...": "one record per entry" } ],
+  "value": [
+    {
+      "id": 456,
+      "email": "member@example.com",
+      "firstName": "Alex",
+      "lastName": "Smith",
+      "isActive": true,
+      "createdAt": null,
+      "updatedAt": null,
+      "partnerId": 123,
+      "dateJoined": "2023-06-01T00:00:00Z",
+      "dateRenewed": null,
+      "countryName": "United Kingdom",
+      "renewalDate": "2024-06-01T00:00:00Z",
+      "dateCancelled": null,
+      "status": "active",
+      "memberLevel": "Gold",
+      "cancelMethod": null,
+      "accountsUsersOrgUnits": [],
+      "cachedAt": null
+    }
+  ],
   "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/Users?$skip=1000&$top=1000"
 }
 ```
 
-Fetching a single record by ID (for example `/odata/Users(123)`) returns the record itself, with no `value` wrapper. A record that does not exist, or that belongs to another partner, returns `404 Not Found`.
+This is one member from `/odata/Users`, shown with all of its fields (the list holds one such object per member, up to `$top`). Each endpoint page lists the complete set of fields and a complete example for that endpoint.
+
+Fetching a single record by ID (for example `/odata/Users(123)`) returns the record itself, with no `value` wrapper. On the by-id routes that use the standard OData format (Partners, Rewards, Users, Reward Brands, Reward Countries, Partner Categories and Tracking Impressions) the property names start with a capital letter and the record starts with an `@odata.context` line; the endpoint pages show each one. A record that does not exist, or that belongs to another partner, returns `404 Not Found`.
 
 ### Quick troubleshooting
 

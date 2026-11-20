@@ -36,12 +36,31 @@ What comes back is the matching records only:
 ```json
 {
   "value": [
-    { "id": 456, "email": "user@example.com", "firstName": "Alex", "lastName": "Smith", "isActive": true }
+    {
+      "id": 456,
+      "email": "user@example.com",
+      "firstName": "Alex",
+      "lastName": "Smith",
+      "isActive": true,
+      "createdAt": null,
+      "updatedAt": null,
+      "partnerId": 123,
+      "dateJoined": "2023-06-01T00:00:00Z",
+      "dateRenewed": null,
+      "countryName": "United Kingdom",
+      "renewalDate": "2024-06-01T00:00:00Z",
+      "dateCancelled": null,
+      "status": "active",
+      "memberLevel": "Gold",
+      "cancelMethod": null,
+      "accountsUsersOrgUnits": [],
+      "cachedAt": null
+    }
   ]
 }
 ```
 
-(Real responses include every field of the record, with `null` for empty ones. Trimmed here.) If nothing matches you get `{ "value": [] }`, not an error.
+Every response record includes all of the fields of that record type, with `null` for empty ones (and `[]` for an empty list). If nothing matches you get `{ "value": [] }`, not an error.
 
 **Limits on high-volume endpoints.** TrackingActivities, TrackingLogins and UsersElastic accept only certain filters, joined with `and`. See the [Field Query Guide](Reporting-Api-Field-Query-Guide) for the exact list. Anything else returns a `400`.
 
@@ -76,7 +95,6 @@ Expand related entities:
 $expand=User
 $expand=User,Reward
 $expand=User($expand=AccountsUsersOrgUnits)
-$expand=User($expand=AccountsUsersOrgUnits($expand=OrgUnit))
 ```
 
 **In words.** Some records link to others: a login belongs to a user, an activity points at a user and a reward. By default you only get the record itself (for example a `userId` number). `$expand` also pulls in the linked record, nested inside. Separate several links with commas. Brackets with another `$expand` inside go a level deeper (a user's organisation units).
@@ -94,7 +112,26 @@ GET /odata/TrackingLogins?$expand=User&$top=1
       "id": 5001,
       "userId": 456,
       "loginTime": "2024-01-15T08:05:00Z",
-      "user": { "id": 456, "email": "user@example.com", "firstName": "Alex", "lastName": "Smith", "isActive": true },
+      "user": {
+        "id": 456,
+        "email": "user@example.com",
+        "firstName": "Alex",
+        "lastName": "Smith",
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "dateJoined": null,
+        "dateRenewed": null,
+        "countryName": null,
+        "renewalDate": null,
+        "dateCancelled": null,
+        "status": null,
+        "memberLevel": null,
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": null,
+        "cachedAt": null
+      },
       "cachedAt": "2024-01-15T10:40:12Z"
     }
   ]
@@ -171,8 +208,8 @@ Only the `$count=true` form works. `/odata/Users/$count` is not supported. On Tr
 // Search by email
 /odata/Users?$filter=contains(Email, 'test')&$select=Id,Email,FirstName
 
-// Get users with org units and their details
-/odata/Users?$expand=AccountsUsersOrgUnits($expand=OrgUnit)&$count=true
+// Get users with their org units and a count
+/odata/Users?$expand=AccountsUsersOrgUnits&$count=true
 ```
 
 ### Tracking Logins
@@ -207,8 +244,8 @@ Only the `$count=true` form works. `/odata/Users/$count` is not supported. On Tr
 // Filter by date range
 /odata/TrackingImpressions?$filter=CreatedAt gt 2024-01-01 and CreatedAt lt 2024-12-31
 
-// Get impressions with full user details
-/odata/TrackingImpressions?$expand=User($expand=AccountsUsersOrgUnits($expand=OrgUnit))
+// Get impressions with full user details (including org units)
+/odata/TrackingImpressions?$expand=User
 ```
 
 ## Reading paging responses
@@ -233,7 +270,7 @@ Big result sets are returned in pages. Here is how to read the signals and walk 
 
 Treat the link as opaque. Do not rebuild it by hand, and do not stop just because a page has fewer records than you expected. Only a missing `@odata.nextLink` means you are done.
 
-**What is carried into the next link.** The link repeats `$top`, `$filter`, `$orderby` and `$select`. TrackingActivities, TrackingLogins and TrackingImpressions also repeat `$expand`. The other endpoints (for example Users and Rewards) do not, and no endpoint repeats `$count`, so add those options to your request again if you need them on later pages.
+**What is carried into the next link.** The link repeats `$top`, `$filter`, `$orderby` and `$select`. Users, Rewards, TrackingActivities, TrackingLogins and TrackingImpressions also repeat `$expand`. No endpoint repeats `$count`, so add those options to your request again if you need them on later pages.
 
 **`$skip` paging (standard endpoints).** Users, Rewards, TrackingImpressions, RewardCountries, RewardBrands and PartnerCategories page with `$skip` and `$top`. The next link just adds `$top` to your `$skip`.
 

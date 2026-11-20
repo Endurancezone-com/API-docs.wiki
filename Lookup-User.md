@@ -56,22 +56,53 @@ A member that has been cancelled has `_cancelled` added to the end of their stor
 
 The same member object is returned by every endpoint on this page, except where noted. Field names are exactly as shown (capitalised, as in the examples).
 
-| Field | Type | Nullable | Description |
-|---|---|---|---|
-| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires. `null` if none is set. |
-| API | string | No | Always `"Members"`. |
-| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the member joined. |
-| LoginUrl | string | Yes | The member's personal link into the rewards site. It contains the member's own access key, so treat it like a password and only give it to that member. For some partners the web address in this link depends on the member's country. |
-| HubLoginUrl | string | Yes | The member's personal link into the rewards hub. Treat it as a secret in the same way. |
-| Level | string | Yes | The member's level, without spaces: `Basic`, `BasicPlus`, `Premium` or `PremiumPlus`. |
-| LastName | string | Yes | Last name. |
-| Status | string | Yes | `Active` or `Cancelled`. Some integrations can also produce other values such as `InActive`, so do not assume the list is closed. |
-| FirstName | string | Yes | First name. |
-| EmailAddress | string | Yes | Email address, as stored (lower case). Ends in `_cancelled` for cancelled members. |
-| Identifier | integer | No | The member's EZ Loyalty identifier. Use it in the `/v2/users/{identifier}` endpoints. |
-| ExternalMemberId | string | Yes | Your `PartnerMemberId` for this member. **Not returned by [lookup by identifier](#lookup-user-by-identifier)** (always `null` there). |
-| OrgUnits | array | Yes | The member's top level [org units](Org-Units), each with `Id`, `Name` and `Children`. `null` when the member has no org units. |
-| Action | string | Yes | Not used. Always `null`. |
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | The member's status | `Active`, `Cancelled` (other values such as `InActive` can occur for some integrations) |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address as stored (lower case). Ends in `_cancelled` for a cancelled user | Free text |
+| Identifier | integer | No | The user's identifier, used in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId` for the user | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with children nested under `Children` | See the org unit object below |
+| Action | string | Yes | Not used by lookups. Always `null` | `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units of this unit, using this same shape. `null` or an empty list when there are none | See above |
+
+An org unit with nested children looks like this:
+
+```json
+{
+    "Children": [
+        {
+            "Children": [
+                { "Children": null, "Id": 103, "Name": "Room 1" }
+            ],
+            "Id": 102,
+            "Name": "Bristol Gymn"
+        }
+    ],
+    "Id": 101,
+    "Name": "South West"
+}
+```
+
+No other properties are returned.
+
+
+An org unit object has three properties: `Id` (integer, nullable), `Name` (string) and `Children` (array of org unit objects, or `null`/`[]` when none). No other properties are returned.
 
 ### Example 1: look up by email address
 
@@ -99,6 +130,38 @@ Authorization: Bearer <token>
     "Action": null
 }
 ```
+
+### Example 1b: a member who belongs to org units
+
+When the member belongs to org units, `OrgUnits` lists their top level units with children nested under `Children` (see the org unit object above). The leaf units at the deepest level have `"Children": null`; other units without children may show `[]` or `null`.
+
+```json
+{
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "https://rewards.example.com/preload/example?iframe=<member-key>",
+    "HubLoginUrl": "https://landing.myezrewards.com/example/default/?iframe=<member-key>",
+    "Level": "Premium",
+    "LastName": "Member",
+    "Status": "Active",
+    "FirstName": "Jane",
+    "EmailAddress": "jane.member@example.com",
+    "Identifier": 1000001,
+    "ExternalMemberId": "your-identifier",
+    "OrgUnits": [
+        {
+            "Children": [
+                { "Children": [], "Id": 102, "Name": "Leamington" }
+            ],
+            "Id": 101,
+            "Name": "Locations"
+        }
+    ],
+    "Action": null
+}
+```
+
 
 ### Example 2: look up by your own member id (member not found)
 

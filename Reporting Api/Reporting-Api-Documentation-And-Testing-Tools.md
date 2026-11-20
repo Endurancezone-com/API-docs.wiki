@@ -65,7 +65,7 @@ Swagger and the written guides are served by the API itself, in every environmen
 - Describes navigation properties
 - Standard OData format
 
-**Example Response**:
+**Example Response** (the block for one entity type, showing every property of the Partners record; the real document contains one such block for each entity type, plus a container listing the entity sets):
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
@@ -77,7 +77,13 @@ Swagger and the written guides are served by the API itself, in every environmen
         </Key>
         <Property Name="Id" Type="Edm.Int64" Nullable="false"/>
         <Property Name="Name" Type="Edm.String"/>
-        ...
+        <Property Name="Description" Type="Edm.String"/>
+        <Property Name="LogoUrl" Type="Edm.String"/>
+        <Property Name="WebsiteUrl" Type="Edm.String"/>
+        <Property Name="IsActive" Type="Edm.Boolean"/>
+        <Property Name="CreatedAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="UpdatedAt" Type="Edm.DateTimeOffset"/>
+        <Property Name="CategoryId" Type="Edm.Int64"/>
       </EntityType>
     </Schema>
   </edmx:DataServices>
@@ -109,17 +115,16 @@ Swagger and the written guides are served by the API itself, in every environmen
 {
   "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata",
   "value": [
-    {
-      "name": "Partners",
-      "kind": "EntitySet",
-      "url": "Partners"
-    },
-    {
-      "name": "Rewards",
-      "kind": "EntitySet",
-      "url": "Rewards"
-    },
-    ...
+    { "name": "Partners", "kind": "EntitySet", "url": "Partners" },
+    { "name": "PartnerCategories", "kind": "EntitySet", "url": "PartnerCategories" },
+    { "name": "Rewards", "kind": "EntitySet", "url": "Rewards" },
+    { "name": "RewardCountries", "kind": "EntitySet", "url": "RewardCountries" },
+    { "name": "RewardBrands", "kind": "EntitySet", "url": "RewardBrands" },
+    { "name": "TrackingActivities", "kind": "EntitySet", "url": "TrackingActivities" },
+    { "name": "TrackingLogins", "kind": "EntitySet", "url": "TrackingLogins" },
+    { "name": "TrackingImpressions", "kind": "EntitySet", "url": "TrackingImpressions" },
+    { "name": "Users", "kind": "EntitySet", "url": "Users" },
+    { "name": "UsersElastic", "kind": "EntitySet", "url": "UsersElastic" }
   ]
 }
 ```

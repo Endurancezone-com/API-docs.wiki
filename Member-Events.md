@@ -94,22 +94,30 @@ Note that because an existing member is renewed rather than rejected, the 409 re
 
 The same member object as returned by [Lookup User](Lookup-User). Property names are PascalCase. Dates are `yyyy-MM-dd`.
 
-| Field | Type | Nullable | Description |
-| ----- | ---- | -------- | ----------- |
-| API | string | No | Always `Members` |
-| Identifier | number | No | The member's unique id in EZ Loyalty |
-| EmailAddress | string | Yes | Member's email address (lower-case) |
-| FirstName | string | Yes | Member's first name |
-| LastName | string | Yes | Member's last name |
-| Level | string | Yes | Membership level, without spaces (for example `BasicPlus`) |
-| Status | string | Yes | Member status, `Active` after this call |
-| JoinDate | string (date) | Yes | Date the member joined |
-| RenewalDate | string (date) | Yes | Date the membership renews / expires |
-| LoginUrl | string | Yes | Member's login URL for your rewards site |
-| HubLoginUrl | string | Yes | Member's login URL for the hub site |
-| ExternalMemberId | string | Yes | Your `PartnerMemberId`. Populated for new members; `null` when an existing member was renewed |
-| OrgUnits | array | Yes | The member's org units (`Id`, `Name`, `Children`). Populated for new members that were given `OrgUnitLevels`; `null` when an existing member was renewed |
-| Action | string | Yes | Always `null` on this endpoint |
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | Date the membership renews / expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | Date the member joined | Date |
+| LoginUrl | string | Yes | Member's login URL for your rewards site. Contains a member specific key - keep it private | URL |
+| HubLoginUrl | string | Yes | Member's login URL for the hub site. Keep it private | URL |
+| Level | string | Yes | Membership level, without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | Member's last name | Free text |
+| Status | string | Yes | Member status, `Active` after this call | `Active` |
+| FirstName | string | Yes | Member's first name | Free text |
+| EmailAddress | string | Yes | Member's email address (lower-case) | Free text |
+| Identifier | integer | No | The member's unique id in EZ Loyalty | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId`. Populated for new members (`null` if none was sent); `null` when an existing member was renewed | Free text |
+| OrgUnits | array of org unit objects | Yes | The member's top level org units, with children nested under `Children`. Populated for new members that were given `OrgUnitLevels` that matched; `null` when an existing member was renewed | See below |
+| Action | string | Yes | Always `null` on this endpoint | `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`) has exactly these properties:
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units, same shape. `null` or `[]` when there are none | See above |
 
 ## Examples
 
@@ -193,6 +201,29 @@ Response (`200 OK`):
     "Result": "400- NOT OK"
 }
 ```
+
+### Conflict error (409)
+
+```json
+{
+    "ResultDetails": "A User already exists with that email address",
+    "Result": "400- NOT OK"
+}
+```
+
+### Other error responses for an existing member (renewal path)
+
+`500 Internal Server Error` (standard problem document):
+
+```json
+{
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+    "title": "An error occurred while processing your request.",
+    "status": 500,
+    "detail": "User subscription not renewed - <reason>"
+}
+```
+
 
 ## Common mistakes / tips
 

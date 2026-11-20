@@ -62,6 +62,55 @@ A successful response looks like:
 
 `LoginUrl` is empty, and `HubLoginUrl`, `ExternalMemberId` and `OrgUnits` are not populated on cancel responses (they are null even if the user has them stored).
 
+### Response fields
+
+The `200` body (for all three cancel routes) is a single object. All properties are always present. In cancel responses `LoginUrl` is an empty string `""`, and `HubLoginUrl`, `ExternalMemberId`, `OrgUnits` and `Action` are always `null`.
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | The user's status | `Active`, `Cancelled` (other values such as `InActive` can occur for some integrations) |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address as stored (lower case). Ends in `_cancelled` for a cancelled user | Free text |
+| Identifier | integer | No | The user's identifier, used in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId` for the user | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with children nested under `Children` | See the org unit object below |
+| Action | string | Yes | Which operation was carried out. Only set by [Upsert User](Upsert-(Create-or-Update)-User) | `New`, `Update`, or `null` |
+
+Each org unit object (in `OrgUnits` and, nested, in `Children`):
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| Id | integer | Yes | The org unit id | Whole number |
+| Name | string | No | The org unit name | Free text |
+| Children | array of org unit objects | Yes | Child org units of this unit, using this same shape. `null` or an empty list when there are none | See above |
+
+An org unit with nested children looks like this:
+
+```json
+{
+    "Children": [
+        {
+            "Children": [
+                { "Children": null, "Id": 103, "Name": "Room 1" }
+            ],
+            "Id": 102,
+            "Name": "Bristol Gymn"
+        }
+    ],
+    "Id": 101,
+    "Name": "South West"
+}
+```
+
+No other properties are returned.
+
 Error response for an unknown identifier (`404`):
 
 ```json
@@ -71,7 +120,16 @@ Error response for an unknown identifier (`404`):
 }
 ```
 
-If the cancellation could not be saved the body's `ResultDetails` is `User subscription cancelled unsuccessfully` (status 404 on this endpoint).
+If the cancellation could not be saved the body's `ResultDetails` is `User subscription cancelled unsuccessfully` (status 404 on this endpoint):
+
+```json
+{
+    "Result": "400- NOT OK",
+    "ResultDetails": "User subscription cancelled unsuccessfully"
+}
+```
+
+For the cancel and anonymise route (below) the same body is returned with status `400`.
 
 ## Cancel by email address or PartnerMemberId
 
@@ -102,6 +160,27 @@ Minimal example (by email):
 ````
 
 The `200` response has the same shape as the cancel by identifier response above.
+
+Error body examples for the cancel by email address or PartnerMemberId route. Both have exactly two string properties (`Result`, `ResultDetails`), never null.
+
+`404 Not Found`:
+
+```json
+{
+    "Result": "404- NOT OK",
+    "ResultDetails": "No matching User found with provided email address/RewardPartner AccountsUser id"
+}
+```
+
+`400 Bad Request`:
+
+```json
+{
+    "Result": "400- NOT OK",
+    "ResultDetails": "User subscription cancelled unsuccessfully"
+}
+```
+
 
 | Status | Body | Cause |
 | ------ | ---- | ----- |

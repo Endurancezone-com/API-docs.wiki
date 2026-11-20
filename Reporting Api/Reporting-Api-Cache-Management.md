@@ -63,7 +63,7 @@ DELETE https://reporting.api.myezrewards.com/api/cache/clear/users
 ```json
 {
   "message": "Cache cleared for users",
-  "clearedKeys": ["users_partner_9740111"],
+  "clearedKeys": ["users"],
   "clearedAt": "2025-11-13T10:48:00Z"
 }
 ```

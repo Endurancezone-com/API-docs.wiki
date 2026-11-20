@@ -73,6 +73,20 @@ The response that is returned from the GetAuthToken Api, will be as follows:-
 }
 ````
 
+The response body is an object with exactly one property:
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| token | string | No | The Bearer token to send in the `Authorization` header. Valid for 5 minutes. Note the property name is lower case | Opaque string, do not parse it |
+
+A `401 Unauthorized` response (missing or invalid API key) has no body. Example:
+
+````text
+HTTP/1.1 401 Unauthorized
+Content-Length: 0
+````
+
+
 Use this token in proceeding Api calls such as
 
 ## Curl (Bearer)

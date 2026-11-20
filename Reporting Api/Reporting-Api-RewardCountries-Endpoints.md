@@ -59,6 +59,17 @@ curl "https://reporting.api.myezrewards.com/odata/RewardCountries?$filter=Code e
 GET /odata/RewardCountries?$orderby=Name&$select=id,name,code
 ```
 
+With `$select=id,name,code` only those three fields come back:
+
+```json
+{
+  "value": [
+    { "id": 76, "name": "Brazil", "code": "BR" },
+    { "id": 826, "name": "United Kingdom", "code": "GB" }
+  ]
+}
+```
+
 **Search by name**
 
 ```text
@@ -69,6 +80,19 @@ GET /odata/RewardCountries?$filter=contains(Name,'United')
 
 ```text
 GET /odata/RewardCountries(826)
+```
+
+The by-id call uses the standard OData response format, so it includes `@odata.context` and property names begin with a capital letter. Every field is returned:
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#RewardCountries/$entity",
+  "Id": 826,
+  "Name": "United Kingdom",
+  "Code": "GB",
+  "CreatedAt": null,
+  "UpdatedAt": null
+}
 ```
 
 ## Paging

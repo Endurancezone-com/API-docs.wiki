@@ -37,6 +37,7 @@ This endpoint uses the standard OData response format, so the response may inclu
 | `IsActive` | true/false | True when the partner status is `Active` | |
 | `CategoryId` | number | | Always `null` |
 | `CreatedAt`, `UpdatedAt` | date-time | | Always `null` |
+| `RewardRewards` | list of rewards | Your rewards | Only present with `$expand=RewardRewards` |
 
 ## Examples
 
@@ -56,17 +57,108 @@ curl "https://reporting.api.myezrewards.com/odata/Partners" \
 }
 ```
 
-**Only the name and website**
+**By id (complete, no `$select`)**
+
+```text
+GET /odata/Partners(123)
+```
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners/$entity",
+  "Id": 123,
+  "Name": "Your Organisation",
+  "Description": "(c) Your Organisation",
+  "LogoUrl": "https://example.com/logo.png",
+  "WebsiteUrl": "https://rewards.example.com",
+  "IsActive": true,
+  "CreatedAt": null,
+  "UpdatedAt": null,
+  "CategoryId": null
+}
+```
+
+`RewardRewards` is only included when you ask for it with `$expand=RewardRewards` (see below).
+
+**Only the name and website** (with `$select=Name,WebsiteUrl`, so only those two fields come back)
 
 ```text
 GET /odata/Partners?$select=Name,WebsiteUrl
 ```
 
-**By id, with your rewards**
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners(Name,WebsiteUrl)",
+  "value": [
+    { "Name": "Your Organisation", "WebsiteUrl": "https://rewards.example.com" }
+  ]
+}
+```
+
+**By id, with your rewards** (complete: every field of the partner and of each reward)
 
 ```text
 GET /odata/Partners(123)?$expand=RewardRewards
 ```
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#Partners(RewardRewards())/$entity",
+  "Id": 123,
+  "Name": "Your Organisation",
+  "Description": "(c) Your Organisation",
+  "LogoUrl": "https://example.com/logo.png",
+  "WebsiteUrl": "https://rewards.example.com",
+  "IsActive": true,
+  "CreatedAt": null,
+  "UpdatedAt": null,
+  "CategoryId": null,
+  "RewardRewards": [
+    {
+      "Id": 1001,
+      "Name": "Free Coffee",
+      "Description": "Show your card for a free coffee.",
+      "PointsCost": null,
+      "IsActive": true,
+      "CreatedAt": "2026-01-10T09:00:00Z",
+      "UpdatedAt": null,
+      "PartnerId": 123,
+      "BrandId": 301,
+      "CountryId": null,
+      "Status": "Active",
+      "BrandName": "Alpha Brand",
+      "SubTitleText": "Any size",
+      "DiscountAmt": 0,
+      "DiscountCode": "COFFEE",
+      "DiscountString": "Free",
+      "HowToClaim": "Show your membership card at the till.",
+      "IsFeatured": true,
+      "IsHotOffer": false,
+      "BrowseUrl": "https://rewards.example.com/coffee",
+      "LocationAll": true,
+      "LocationsList": null,
+      "MemberLevelList": "Gold,Silver",
+      "OfferDescription": "Show your card for a free coffee.",
+      "PartnerHighlighted": false,
+      "DateAdded": "2026-01-10T09:00:00Z",
+      "RewardTerms": "One per member per day.",
+      "RewardUrl": "https://rewards.example.com/coffee/claim",
+      "RewardUrlInstruction": "Open the link and show the code.",
+      "SortOrder": 1,
+      "Title": "Free Coffee",
+      "UseOneTimeRewardCodes": false,
+      "UseOneTimeQrRewardCodes": false,
+      "ViewCount": 250,
+      "MinAvailLevel": "Silver",
+      "MoreInfoUrl": "https://rewards.example.com/coffee/info",
+      "ValidFrom": "2026-01-10T00:00:00Z",
+      "ValidUntil": null
+    }
+  ]
+}
+```
+
+Each item in `RewardRewards` has every field of a reward (see the [Rewards](Reporting-Api-Rewards-Endpoints) field table), but not that reward's own linked lists, brand or partner.
 
 ## Paging
 

@@ -37,13 +37,13 @@ Do not filter or sort on `cachedAt`; it is not stored data.
 | `userId` | text | The member's id | **A string**, not a number: write `UserId eq '501'` |
 | `rewardId` | number | The reward that was shown | |
 | `createdAt` | date-time | When it was shown | |
-| `user` | object | The member (only with `$expand=User`) | |
+| `user` | object | The member. `null` unless you use `$expand=User` | A complete member object (see [Users](Reporting-Api-Users-Endpoints)) |
 | `reward` | object | Always `null` | Look the reward up with [Rewards](Reporting-Api-Rewards-Endpoints) using `rewardId` |
 | `cachedAt` | date-time | Timestamp of the current 30-minute window | `null` on the by-id call |
 
 ## Examples
 
-**First 2 impressions**
+**First 2 impressions** (complete, no `$select`)
 
 ```text
 curl "https://reporting.api.myezrewards.com/odata/TrackingImpressions?$top=2" \
@@ -74,16 +74,75 @@ Response: `{ "@odata.count": 310, "value": [] }`
 GET /odata/TrackingImpressions?$filter=CreatedAt ge 2026-11-01T00:00:00Z and CreatedAt lt 2026-12-01T00:00:00Z&$orderby=CreatedAt desc
 ```
 
+**With the member (complete, `$expand=User`, no `$select`)**
+
+```text
+GET /odata/TrackingImpressions?$expand=User&$top=1
+```
+
+```json
+{
+  "value": [
+    {
+      "id": 1,
+      "userId": "501",
+      "rewardId": 77,
+      "createdAt": "2026-11-10T09:00:00Z",
+      "user": {
+        "id": 501,
+        "email": "alex@example.com",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": 123,
+        "dateJoined": "2025-03-14T10:00:00Z",
+        "dateRenewed": "2026-03-14T10:00:00Z",
+        "countryName": "United Kingdom",
+        "renewalDate": "2027-03-14T10:00:00Z",
+        "dateCancelled": null,
+        "status": "active",
+        "memberLevel": "Gold",
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": [
+          { "id": 71, "userId": 501, "orgUnitId": 5, "createdAt": null, "name": "North Region" }
+        ],
+        "cachedAt": null
+      },
+      "reward": null,
+      "cachedAt": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/TrackingImpressions?$skip=1&$top=1&$expand=User"
+}
+```
+
+The member object is complete. A member with no org units has `"accountsUsersOrgUnits": []`. `reward` is always `null`.
+
 **Include the member's org units**
 
 ```text
 GET /odata/TrackingImpressions?$expand=User($expand=AccountsUsersOrgUnits)&$top=5
 ```
 
-**One impression**
+**One impression (complete)**
 
 ```text
 GET /odata/TrackingImpressions(1)
+```
+
+The by-id call uses the standard OData response format, so it includes `@odata.context` and property names begin with a capital letter. `cachedAt` is `null` here, and `User` and `Reward` are only included if you ask for them with `$expand`.
+
+```json
+{
+  "@odata.context": "https://reporting.api.myezrewards.com/odata/$metadata#TrackingImpressions/$entity",
+  "Id": 1,
+  "UserId": "501",
+  "RewardId": 77,
+  "CreatedAt": "2026-11-10T09:00:00Z",
+  "CachedAt": null
+}
 ```
 
 ## Paging

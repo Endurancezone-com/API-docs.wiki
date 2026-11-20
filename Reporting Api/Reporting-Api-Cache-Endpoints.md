@@ -53,7 +53,27 @@ curl -X DELETE "https://reporting.api.myezrewards.com/api/cache/clear/impression
 ```
 
 ```json
-{ "message": "Cache cleared for impressions", "clearedKeys": ["impressions_partner_123", "impressions_partner_123_timestamp"], "clearedAt": "2026-11-20T09:00:00Z" }
+{ "message": "Cache cleared for impressions", "clearedKeys": ["impressions"], "clearedAt": "2026-11-20T09:00:00Z" }
+```
+
+**Clear a type that is always read live**
+
+```text
+curl -X DELETE "https://reporting.api.myezrewards.com/api/cache/clear/logins" \n  -H "Authorization: Bearer <token>"
+```
+
+```json
+{ "message": "Cache cleared for logins", "clearedKeys": ["logins (always read live - nothing cached)"], "clearedAt": "2026-11-20T09:00:00Z" }
+```
+
+**Clear everything with the `all` type**
+
+```text
+curl -X DELETE "https://reporting.api.myezrewards.com/api/cache/clear/all" \n  -H "Authorization: Bearer <token>"
+```
+
+```json
+{ "message": "Cache cleared for all", "clearedKeys": ["users", "orgunits", "impressions", "rewards", "categories", "brands", "countries"], "clearedAt": "2026-11-20T09:00:00Z" }
 ```
 
 **System-wide clear (information only)**
@@ -78,7 +98,7 @@ curl -X DELETE "https://reporting.api.myezrewards.com/api/cache/clear-all" \
 
 - Clearing takes effect immediately: the very next request reads fresh data and caches it again for 30 minutes.
 - Tracking activities, logins and `UsersElastic` are read live, and the user list is read live, so there is usually nothing to clear for them.
-- `clearedKeys` lists the names the API tried to clear, even if nothing was stored under them.
+- `clearedKeys` lists the cache types that were cleared. Types that are always read live are listed with a note that nothing was cached.
 - `/api/cache/clear-all` is the same for everyone and does not change anything.
 
 ## See also

@@ -75,6 +75,28 @@ A successful response looks like:
 }
 ```
 
+### Response fields
+
+The `200` body is a single object. All properties are always present. `ExternalMemberId`, `OrgUnits` and `Action` are always `null` on this endpoint (`OrgUnits` is never populated here, so there are no nested org unit objects).
+
+| Field | Type | Nullable | Description | Allowed values |
+| ----- | ---- | -------- | ----------- | -------------- |
+| RenewalDate | string (date, `yyyy-MM-dd`) | Yes | The date the membership renews or expires | Date |
+| API | string | No | Always `Members` | `Members` |
+| JoinDate | string (date, `yyyy-MM-dd`) | No | The date the user joined | Date |
+| LoginUrl | string | Yes | Personal link for the member to access the rewards site. It contains a member specific key - treat it like a password and only send it to that member | URL |
+| HubLoginUrl | string | Yes | Personal link for the member to access the hub. Same care as `LoginUrl` | URL |
+| Level | string | Yes | The level without spaces | `Basic`, `BasicPlus`, `Premium`, `PremiumPlus` |
+| LastName | string | Yes | The user's last name | Free text |
+| Status | string | Yes | The user's status | `Active`, `Cancelled` (other values such as `InActive` can occur for some integrations) |
+| FirstName | string | Yes | The user's first name | Free text |
+| EmailAddress | string | Yes | The user's email address as stored (lower case). Ends in `_cancelled` for a cancelled user | Free text |
+| Identifier | integer | No | The user's identifier, used in the route of the other user endpoints | Whole number |
+| ExternalMemberId | string | Yes | Your `PartnerMemberId` for the user | Free text |
+| OrgUnits | array of org unit objects | Yes | Top level org units the user belongs to, with children nested under `Children` | `null` here |
+| Action | string | Yes | Which operation was carried out. Only set by [Upsert User](Upsert-(Create-or-Update)-User) | `null` here |
+
+
 `ExternalMemberId` and `OrgUnits` are not populated in this response (they are null even when the user has them). `RenewalDate` shows only the date part.
 
 ## Errors
@@ -85,6 +107,29 @@ A successful response looks like:
 | 400 | (platform error) | Missing body, missing `RenewDate` property, or invalid date |
 | 500 | Problem document, `User subscription not renewed - <reason>` | Unexpected failure |
 | 401 | (no body) | Missing, invalid or expired Bearer token |
+
+### Error response examples
+
+`404 Not Found` (two string properties, never null):
+
+```json
+{
+    "Result": "400- NOT OK",
+    "ResultDetails": "No matching User found with provided email address/RewardPartner AccountsUser id"
+}
+```
+
+`500 Internal Server Error` (standard problem document):
+
+```json
+{
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+    "title": "An error occurred while processing your request.",
+    "status": 500,
+    "detail": "User subscription not renewed - <reason>"
+}
+```
+
 
 ## Common mistakes and tips
 

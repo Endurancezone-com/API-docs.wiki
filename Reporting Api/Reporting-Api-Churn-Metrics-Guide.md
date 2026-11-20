@@ -182,7 +182,7 @@ No parameters. It builds two lists: **by country** (`Category` = `Country`) and 
 | `ChurnRate` | Churned members divided by `TotalUsers`. Here a member counts as churned if `Status` is not `active`, **or** `DateCancelled` is now or in the past, **or** their expiry date has passed with no `DateRenewed`. |
 | `HighRiskCount` | The "at risk" number: members with status `active`, not cancelled, **with a `RenewalDate` whose expiry date falls before 30 days from now, and no `DateRenewed`**. |
 
-How the list is trimmed and sorted:
+How the list is cut down and sorted:
 
 1. Each category is sorted by `ChurnRate`, highest first, and cut to the **top 5**.
 2. The two lists are combined (up to 10 rows) and sorted again by `ChurnRate`, highest first.
@@ -197,17 +197,19 @@ Because of the top-5 cut you see only the worst-performing countries and levels,
 
 ## Worked Example
 
+The JSON property names in the responses start with a lower-case letter (`totalUsers`, `cohortMonth`, `segment`); the tables above write them with a capital for readability.
+
 Imagine a partner whose members who joined in 2024 are queried with `joinedAfter=2024-01-01&joinedBefore=2024-12-31`. `GET /api/users/counts` returns (sample numbers):
 
 ```json
 {
-  "TotalUsers": 1000,
-  "ActiveUsers": 820,
-  "ChurnedUsers": 180,
-  "RenewedUsers": 410,
-  "CancelledUsers": 95,
-  "ExpiredUsers": 70,
-  "AtRiskUsers": 0
+  "totalUsers": 1000,
+  "activeUsers": 820,
+  "churnedUsers": 180,
+  "renewedUsers": 410,
+  "cancelledUsers": 95,
+  "expiredUsers": 70,
+  "atRiskUsers": 0
 }
 ```
 
@@ -232,12 +234,12 @@ Treat the renewal share as a rough indicator only: it divides by everybody, incl
 
 ```json
 {
-  "CohortMonth": "2024-03",
-  "InitialUsers": 120,
-  "RemainingUsers": 90,
-  "ChurnedUsers": 30,
-  "RetentionRate": 0.75,
-  "ChurnRate": 0.25
+  "cohortMonth": "2024-03",
+  "initialUsers": 120,
+  "remainingUsers": 90,
+  "churnedUsers": 30,
+  "retentionRate": 0.75,
+  "churnRate": 0.25
 }
 ```
 
@@ -247,11 +249,11 @@ Read it as: "Of the 120 people who joined in March 2024, 90 are still active tod
 
 ```json
 {
-  "Segment": "Ireland",
-  "Category": "Country",
-  "TotalUsers": 200,
-  "HighRiskCount": 14,
-  "ChurnRate": 0.22
+  "segment": "Ireland",
+  "category": "Country",
+  "totalUsers": 200,
+  "highRiskCount": 14,
+  "churnRate": 0.22
 }
 ```
 

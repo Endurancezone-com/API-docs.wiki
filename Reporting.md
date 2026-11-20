@@ -39,27 +39,27 @@ Reward activity is listed for the user only when it belongs to a reward. The act
 
 Field names are exactly as shown (capitalised).
 
-| Field | Type | Nullable | Description |
-|---|---|---|---|
-| Data | array | Yes | One entry per user. `null` when there is nothing on this page. |
-| Data[].UserId | integer | No | The member's `Identifier` (as in [Lookup user](Lookup-User)). |
-| Data[].Email | string | Yes | The member's email address. |
-| Data[].Logins | array | Yes | The member's logins on this page. |
-| Data[].Activity | array | No (may be empty) | The member's reward activity on this page. |
-| RecordCount | integer | No | Currently always `0`. Do not rely on it. |
-| PageTotal | integer | No | Currently always `0`. Do not rely on it. |
-| CurrentPage | integer | No | The `page` you asked for. |
+| Field | Type | Nullable | Description | Allowed values |
+|---|---|---|---|---|
+| Data | array of user objects | Yes | One entry per user. `null` when there is nothing on this page. | See below |
+| Data[].UserId | integer | No | The member's `Identifier` (as in [Lookup user](Lookup-User)). | Whole number |
+| Data[].Email | string | Yes | The member's email address. | Free text |
+| Data[].Logins | array of login/activity records | Yes | The member's logins on this page. | See below |
+| Data[].Activity | array of login/activity records | No (may be empty `[]`) | The member's reward activity on this page. | See below |
+| RecordCount | integer | No | Currently always `0`. Do not rely on it. | `0` |
+| PageTotal | integer | No | Currently always `0`. Do not rely on it. | `0` |
+| CurrentPage | integer | No | The `page` you asked for. | Whole number, 0 or more |
 
-Each entry in `Logins` and `Activity`:
+Each entry in `Logins` and `Activity` (both lists use the same record shape, with exactly these six properties):
 
-| Field | Type | Nullable | Description |
-|---|---|---|---|
-| Id | integer | No | Identifier of this login or activity record. |
-| CreatedAt | string (date-time) | No | When it happened (ISO 8601). |
-| Type | string | No | `Login` for logins; for activity see "What is returned". |
-| UserId | integer | Yes | The member's `Identifier`. |
-| BrandName | string | Yes | The reward's brand. `null` for logins. |
-| RewardTitle | string | Yes | The reward's title. `null` for logins. |
+| Field | Type | Nullable | Description | Allowed values |
+|---|---|---|---|---|
+| Id | integer | No | Identifier of this login or activity record. | Whole number |
+| CreatedAt | string (date-time) | No | When it happened (ISO 8601). | Date-time |
+| Type | string | No | `Login` for logins; for activity see "What is returned". | `Login`, `Clicked Reward Tile`, `Navigated To Brand Site`, others possible |
+| UserId | integer | Yes | The member's `Identifier`. | Whole number |
+| BrandName | string | Yes | The reward's brand. `null` for logins. | Free text |
+| RewardTitle | string | Yes | The reward's title. `null` for logins. | Free text |
 
 A successful response looks like:
 

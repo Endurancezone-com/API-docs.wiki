@@ -43,13 +43,13 @@ Things to know about the filters:
 | `type` | text | Kind of action, for example `click` | Empty text if missing |
 | `userId` | number | The member | `0` if missing |
 | `rewardId` | number | The reward involved | `0` if missing |
-| `user` | object | The member (only with `$expand=User`) | Only `id`, `email`, `firstName`, `lastName`, `isActive` are filled in |
-| `reward` | object | The reward (only with `$expand=Reward`) | Only `id`, `title`, `brandName`, `brandId` are filled in |
+| `user` | object | The member. `null` unless you use `$expand=User` (always filled on the by-id call) | A full member object, but only `id`, `email`, `firstName`, `lastName`, `isActive` are filled in; its other fields are `null` |
+| `reward` | object | The reward. `null` unless you use `$expand=Reward` (always filled on the by-id call) | A full reward object, but only `id`, `title`, `brandName`, `brandId` are filled in; its other fields are `null` |
 | `cachedAt` | date-time | Time of your request | It is not a cache time; this data is read live |
 
 ## Examples
 
-**The latest 2 activities**
+**The latest 2 activities** (complete, no `$select`)
 
 ```text
 curl "https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=2" \
@@ -66,6 +66,96 @@ curl "https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=2" \
 }
 ```
 
+**With the member and reward (complete, `$expand=User,Reward`, no `$select`)**
+
+```text
+GET /odata/TrackingActivities?$expand=User,Reward&$top=1
+```
+
+```json
+{
+  "value": [
+    {
+      "id": 9002,
+      "userId": 501,
+      "rewardId": 77,
+      "createdAt": "2026-11-18T10:15:00Z",
+      "user": {
+        "id": 501,
+        "email": "alex@example.com",
+        "firstName": "Alex",
+        "lastName": "Example",
+        "isActive": true,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "dateJoined": null,
+        "dateRenewed": null,
+        "countryName": null,
+        "renewalDate": null,
+        "dateCancelled": null,
+        "status": null,
+        "memberLevel": null,
+        "cancelMethod": null,
+        "accountsUsersOrgUnits": null,
+        "cachedAt": null
+      },
+      "reward": {
+        "id": 77,
+        "name": null,
+        "description": null,
+        "pointsCost": null,
+        "isActive": null,
+        "createdAt": null,
+        "updatedAt": null,
+        "partnerId": null,
+        "brandId": 301,
+        "countryId": null,
+        "status": null,
+        "brandName": "Alpha Brand",
+        "subTitleText": null,
+        "discountAmt": null,
+        "discountCode": null,
+        "discountString": null,
+        "howToClaim": null,
+        "isFeatured": null,
+        "isHotOffer": null,
+        "browseUrl": null,
+        "locationAll": null,
+        "locationsList": null,
+        "memberLevelList": null,
+        "offerDescription": null,
+        "partnerHighlighted": null,
+        "dateAdded": null,
+        "rewardTerms": null,
+        "rewardUrl": null,
+        "rewardUrlInstruction": null,
+        "sortOrder": null,
+        "title": "Free Coffee",
+        "useOneTimeRewardCodes": null,
+        "useOneTimeQrRewardCodes": null,
+        "viewCount": null,
+        "minAvailLevel": null,
+        "moreInfoUrl": null,
+        "validFrom": null,
+        "validUntil": null,
+        "rewardRewardOrgUnit": null,
+        "rewardMemberlevels": null,
+        "rewardLocations": null,
+        "rewardRewardDiscountCountrys": null,
+        "rewardBrand": null,
+        "rewardPartner": null
+      },
+      "type": "click",
+      "cachedAt": "2026-11-20T09:00:00Z"
+    }
+  ],
+  "@odata.nextLink": "https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=1&$expand=User,Reward&searchAfter=..."
+}
+```
+
+The expanded `user` and `reward` objects carry every field of a member and of a reward, but only a few are filled in: `user` has `id`, `email`, `firstName`, `lastName` and `isActive`; `reward` has `id`, `title`, `brandName` and `brandId`. The rest are `null`. If the member or reward is not available, `user` or `reward` is `null`.
+
 **Clicks and views since the start of November**
 
 ```text
@@ -78,10 +168,27 @@ GET /odata/TrackingActivities?$filter=CreatedAt ge 2026-11-01T00:00:00Z and (Typ
 GET /odata/TrackingActivities?$filter=UserId eq 501 and RewardId eq 77&$orderby=CreatedAt asc
 ```
 
-**Include the member and reward names**
+**Include the member and reward names** (with `$select=id,type,createdAt`, so the record has only those fields plus the expanded objects)
 
 ```text
 GET /odata/TrackingActivities?$expand=User,Reward&$select=id,type,createdAt&$top=10
+```
+
+
+With `$expand=User,Reward&$select=id,type,createdAt`, the response has only the selected fields plus the expanded objects (each expanded object is complete, as shown above):
+
+```json
+{
+  "value": [
+    {
+      "id": 9002,
+      "type": "click",
+      "createdAt": "2026-11-18T10:15:00Z",
+      "user": { "id": 501, "email": "alex@example.com", "firstName": "Alex", "lastName": "Example", "isActive": true, "createdAt": null, "updatedAt": null, "partnerId": null, "dateJoined": null, "dateRenewed": null, "countryName": null, "renewalDate": null, "dateCancelled": null, "status": null, "memberLevel": null, "cancelMethod": null, "accountsUsersOrgUnits": null, "cachedAt": null },
+      "reward": { "id": 77, "name": null, "description": null, "pointsCost": null, "isActive": null, "createdAt": null, "updatedAt": null, "partnerId": null, "brandId": 301, "countryId": null, "status": null, "brandName": "Alpha Brand", "subTitleText": null, "discountAmt": null, "discountCode": null, "discountString": null, "howToClaim": null, "isFeatured": null, "isHotOffer": null, "browseUrl": null, "locationAll": null, "locationsList": null, "memberLevelList": null, "offerDescription": null, "partnerHighlighted": null, "dateAdded": null, "rewardTerms": null, "rewardUrl": null, "rewardUrlInstruction": null, "sortOrder": null, "title": "Free Coffee", "useOneTimeRewardCodes": null, "useOneTimeQrRewardCodes": null, "viewCount": null, "minAvailLevel": null, "moreInfoUrl": null, "validFrom": null, "validUntil": null, "rewardRewardOrgUnit": null, "rewardMemberlevels": null, "rewardLocations": null, "rewardRewardDiscountCountrys": null, "rewardBrand": null, "rewardPartner": null }
+    }
+  ]
+}
 ```
 
 **Count only**
@@ -92,13 +199,90 @@ GET /odata/TrackingActivities?$filter=Type eq 'click'&$count=true&$top=0
 
 Response: `{ "@odata.count": 1234, "value": [] }`
 
-**One activity by id**
+**One activity by id (complete)**
 
 ```text
 GET /odata/TrackingActivities(9002)
 ```
 
-Returns the record directly (no `value` wrapper), with `user` and `reward` filled in when available.
+```json
+{
+  "id": 9002,
+  "userId": 501,
+  "rewardId": 77,
+  "createdAt": "2026-11-18T10:15:00Z",
+  "user": {
+    "id": 501,
+    "email": "alex@example.com",
+    "firstName": "Alex",
+    "lastName": "Example",
+    "isActive": true,
+    "createdAt": null,
+    "updatedAt": null,
+    "partnerId": null,
+    "dateJoined": null,
+    "dateRenewed": null,
+    "countryName": null,
+    "renewalDate": null,
+    "dateCancelled": null,
+    "status": null,
+    "memberLevel": null,
+    "cancelMethod": null,
+    "accountsUsersOrgUnits": null,
+    "cachedAt": null
+  },
+  "reward": {
+    "id": 77,
+    "name": null,
+    "description": null,
+    "pointsCost": null,
+    "isActive": null,
+    "createdAt": null,
+    "updatedAt": null,
+    "partnerId": null,
+    "brandId": 301,
+    "countryId": null,
+    "status": null,
+    "brandName": "Alpha Brand",
+    "subTitleText": null,
+    "discountAmt": null,
+    "discountCode": null,
+    "discountString": null,
+    "howToClaim": null,
+    "isFeatured": null,
+    "isHotOffer": null,
+    "browseUrl": null,
+    "locationAll": null,
+    "locationsList": null,
+    "memberLevelList": null,
+    "offerDescription": null,
+    "partnerHighlighted": null,
+    "dateAdded": null,
+    "rewardTerms": null,
+    "rewardUrl": null,
+    "rewardUrlInstruction": null,
+    "sortOrder": null,
+    "title": "Free Coffee",
+    "useOneTimeRewardCodes": null,
+    "useOneTimeQrRewardCodes": null,
+    "viewCount": null,
+    "minAvailLevel": null,
+    "moreInfoUrl": null,
+    "validFrom": null,
+    "validUntil": null,
+    "rewardRewardOrgUnit": null,
+    "rewardMemberlevels": null,
+    "rewardLocations": null,
+    "rewardRewardDiscountCountrys": null,
+    "rewardBrand": null,
+    "rewardPartner": null
+  },
+  "type": "click",
+  "cachedAt": "2026-11-20T09:00:00Z"
+}
+```
+
+The by-id response is the record directly (no `value` wrapper), with `user` and `reward` filled in when available (otherwise `null`). Property names are lower camel case, as on the list.
 
 ## Paging
 

@@ -68,21 +68,23 @@ The endpoint aggregates the following data points:
 
 #### Field Definitions
 
-| Field | Type | Nullable | Description |
-|-------|------|----------|-------------|
-| TotalLogins | integer | No | The total number of user logins (every login counts) in the date range for the partner |
-| UniqueLogins | integer | No | The number of distinct users who logged in during the date range |
-| Activities | array | No (may be empty) | Reward activities in the date range, grouped by reward title and activity type |
-| Activities[].Title | string | Yes | The title of the reward associated with the activity |
-| Activities[].Total | integer | No | The total count of this activity type for the reward |
-| Activities[].Type | string | Yes | The type of activity, as recorded, for example `Click` (a click on a reward tile) or `RewardURL` (a visit to the brand's site). Other values can occur. This summary shows the raw value; the [per-user report](Reporting) shows the friendlier names `Clicked Reward Tile` and `Navigated To Brand Site` for those two. |
-| Activities[].UniqueUsers | integer | No | Number of distinct users who performed this activity |
-| Activities[].Brand | string | Yes | The brand name associated with the reward |
-| Impressions | array | No (may be empty) | Impressions (views) of rewards, grouped by reward |
-| Impressions[].Title | string | Yes | The title of the reward |
-| Impressions[].Total | integer | No | The total number of impressions for this reward |
-| Impressions[].Type | string | Yes | The type of the reward |
-| Impressions[].Brand | string | Yes | The brand name associated with the reward |
+| Field | Type | Nullable | Description | Allowed values |
+|-------|------|----------|-------------|----------------|
+| TotalLogins | integer | No | The total number of user logins (every login counts) in the date range for the partner | Whole number, 0 or more |
+| UniqueLogins | integer | No | The number of distinct users who logged in during the date range | Whole number, 0 or more |
+| Activities | array of activity objects | No (may be empty `[]`) | Reward activities in the date range, grouped by reward title and activity type | See below |
+| Activities[].Title | string | Yes | The title of the reward associated with the activity | Free text |
+| Activities[].Total | integer | No | The total count of this activity type for the reward | Whole number |
+| Activities[].Type | string | Yes | The type of activity, as recorded, for example `Click` (a click on a reward tile) or `RewardURL` (a visit to the brand's site). Other values can occur. This summary shows the raw value; the [per-user report](Reporting) shows the friendlier names `Clicked Reward Tile` and `Navigated To Brand Site` for those two. | `Click`, `RewardURL`, others possible |
+| Activities[].UniqueUsers | integer | No | Number of distinct users who performed this activity | Whole number |
+| Activities[].Brand | string | Yes | The brand name associated with the reward | Free text |
+| Impressions | array of impression objects | No (may be empty `[]`) | Impressions (views) of rewards, grouped by reward | See below |
+| Impressions[].Title | string | Yes | The title of the reward | Free text |
+| Impressions[].Total | integer | No | The total number of impressions for this reward | Whole number |
+| Impressions[].Type | string | Yes | The type of the reward | Free text |
+| Impressions[].Brand | string | Yes | The brand name associated with the reward | Free text |
+
+Each activity object has exactly the properties `Title`, `Total`, `Type`, `UniqueUsers`, `Brand`. Each impression object has exactly `Title`, `Total`, `Type`, `Brand` (impressions have no `UniqueUsers`). No other properties are returned.
 
 ### Error Responses
 
