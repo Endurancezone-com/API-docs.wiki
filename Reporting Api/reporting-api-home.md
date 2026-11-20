@@ -132,7 +132,7 @@ Authorization: Bearer your-jwt-token-here
 ## Authentication Endpoints
 
 - `GET /api/authentication/getauthtoken` - Exchange API key for JWT token
-- `GET /api/authentication/partners` - List partners for API key verification (testing only)
+- `GET /api/authentication/partners` - Verify your API key; returns only your own partner record (testing only)
 
 ## OData Endpoints
 

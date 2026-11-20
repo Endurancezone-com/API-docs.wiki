@@ -205,6 +205,8 @@ Requesting a new token does not invalidate older tokens; each one works until it
 
 The most useful rule: `401` means fix your credentials, `400` means fix your query, `404` means fix your URL or ID.
 
+In rare cases (for example a correctly signed token that does not identify a known partner) the API can answer `403 Forbidden` instead of `401`. Treat it the same way: request a fresh token, and if it persists, contact EZ Loyalty support.
+
 ## Troubleshooting
 
 ### Wrong header for the endpoint

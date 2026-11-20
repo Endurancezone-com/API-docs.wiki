@@ -798,8 +798,10 @@ $token = $response.token
 **Solution**: Use OData filters to reduce data volume:
 
 ```
-?$filter=CreatedAt gt 2024-01-01&$top=10000
+?$filter=CreatedAt gt 2024-01-01T00:00:00Z&$top=1000
 ```
+
+`$top` cannot exceed 1000 (the API returns a `400`), so narrow the date range and follow `@odata.nextLink` for further pages (see "Paging in Power Query").
 
 ### Issue: "Relationship not detected"
 
