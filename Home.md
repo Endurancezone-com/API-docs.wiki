@@ -27,3 +27,5 @@ Where ```version``` is the version of the API that you wish to access (currently
 * [Authorization](Authorisation-v2) - exchange your API key for a Bearer token
 * [Version 2 endpoints](Version-2)
 * [Frequently Asked Questions](FAQ)
+
+Other APIs: [EZ Loyalty Points API](points-api-home) | [EZ Loyalty Reporting API](reporting-api-home)
