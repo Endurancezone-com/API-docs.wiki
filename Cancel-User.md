@@ -1,19 +1,43 @@
 # Cancel user
 
-To cancel a user use the following endpoint specify the identifier of the user that should be cancelled. The user's status is set to ```Cancelled``` and ```_cancelled``` is appended to their email address.
+## What this does / when to use it
+
+Use these endpoints when a member leaves your programme or their membership lapses. Cancelling stops the user being an active member; the record is kept so it can be reinstated later with [Renew User](Renew-User) or [Extend User](Extend-User). There are three ways to cancel:
+
+| Endpoint | Identifies the user by | Effect on personal data |
+| -------- | ---------------------- | ----------------------- |
+| `[PATCH] /v2/users/{{identifier}}/cancel` | identifier in the route | Email gets `_cancelled` appended; name kept |
+| `[POST] /v2/users/cancel` | `PartnerMemberId` and/or `EmailAddress` in the body | Same as above |
+| `[PATCH] /v2/users/{{identifier}}/cancelanom` | identifier in the route | Name and email replaced with anonymous placeholders |
+
+All calls need a Bearer token - see [Authorization](Authorisation-v2). To check a user first see [Lookup User](Lookup-User).
+
+## Cancel by identifier
+
+To cancel a user use the following endpoint specify the identifier of the user that should be cancelled. The user's status is set to ```Cancelled``` and ```_cancelled``` is appended to their email address. The cancellation date is recorded.
 
 `[PATCH] /v2/users/{{identifier}}/cancel`
+
+Headers: `Authorization: Bearer {{token}}`. No request body.
 
 ## HTTP Response Values
 
 ````text
     200 - Successful cancellation of the user
+    401 - Missing, invalid or expired Bearer token
     404 - User identifier supplied could not be found, or the user could not be cancelled (the response body text is ```400- NOT OK```)
 ````
 
-| Route Parameter        | Description               |
-| ----------        | -------------               |
-| identifier      | User's identifier, can be retrieved from look up Apis - Required          |
+| Route Parameter        | Type | Required | Description               |
+| ----------        | ---- | -------- | -------------               |
+| identifier      | number | Yes | User's identifier, can be retrieved from look up Apis or from the response when the user was created          |
+
+Example:
+
+````bash
+curl --request PATCH 'https://api.test.myezrewards.com/v2/users/15140131/cancel' \
+--header 'Authorization: Bearer {{token}}'
+````
 
 A successful response looks like:
 
@@ -36,3 +60,115 @@ A successful response looks like:
 }
 ```
 
+`LoginUrl` is empty, and `HubLoginUrl`, `ExternalMemberId` and `OrgUnits` are not populated on cancel responses (they are null even if the user has them stored).
+
+Error response for an unknown identifier (`404`):
+
+```json
+{
+    "Result": "400- NOT OK",
+    "ResultDetails": "No matching User found with provided email address/RewardPartner AccountsUser id"
+}
+```
+
+If the cancellation could not be saved the body's `ResultDetails` is `User subscription cancelled unsuccessfully` (status 404 on this endpoint).
+
+## Cancel by email address or PartnerMemberId
+
+Use this if you do not store the EZ Loyalty identifier.
+
+`[POST] /v2/users/cancel`
+
+Headers: `Authorization: Bearer {{token}}`, `Content-Type: application/json`
+
+````json
+{
+    "PartnerMemberId": "your-identifier",
+    "EmailAddress": "test@ez-loyalty.com"
+}
+````
+
+| Field | Type | Required | Description | Rules |
+| ----- | ---- | -------- | ----------- | ----- |
+| PartnerMemberId | string | One of the two | Your identifier for the user | Takes precedence: if a user has this PartnerMemberId (not case sensitive) they are cancelled. If none does and an EmailAddress was also sent, the email is tried next |
+| EmailAddress | string | One of the two | The user's email address | Not case sensitive. Used only when PartnerMemberId is absent or finds no user |
+
+Other fields of the user body (name, country, level) are accepted but ignored; no other validation is applied. If neither field is supplied no user is found and `404` is returned.
+
+Minimal example (by email):
+
+````json
+{ "EmailAddress": "test@ez-loyalty.com" }
+````
+
+The `200` response has the same shape as the cancel by identifier response above.
+
+| Status | Body | Cause |
+| ------ | ---- | ----- |
+| 200 | User, status `Cancelled` | Cancelled |
+| 404 | `Result`: `404- NOT OK`, `ResultDetails`: `No matching User found with provided email address/RewardPartner AccountsUser id` | No user found |
+| 400 | `Result`: `400- NOT OK`, `ResultDetails`: `User subscription cancelled unsuccessfully` | The cancellation could not be saved |
+| 401 | (no body) | Missing, invalid or expired Bearer token |
+
+## Cancel and anonymise
+
+Use this when the user has asked for their personal details to be removed. As well as cancelling the user it overwrites their personal details with placeholders.
+
+`[PATCH] /v2/users/{{identifier}}/cancelanom`
+
+Headers: `Authorization: Bearer {{token}}`. No request body.
+
+Effect on the user, where `15140131` stands for the user's identifier:
+
+| Field | Becomes |
+| ----- | ------- |
+| EmailAddress | `15140131@cancelled.com` |
+| FirstName | `15140131_first_cancelled` |
+| LastName | `15140131_last_cancelled` |
+| Status | `Cancelled` |
+
+This cannot be undone through the API: the original name and email are overwritten.
+
+Example:
+
+````bash
+curl --request PATCH 'https://api.test.myezrewards.com/v2/users/15140131/cancelanom' \
+--header 'Authorization: Bearer {{token}}'
+````
+
+Response (`200 OK`):
+
+```json
+{
+    "RenewalDate": "2027-05-26",
+    "API": "Members",
+    "JoinDate": "2026-05-27",
+    "LoginUrl": "",
+    "HubLoginUrl": null,
+    "Level": "Basic",
+    "LastName": "15140131_last_cancelled",
+    "Status": "Cancelled",
+    "FirstName": "15140131_first_cancelled",
+    "EmailAddress": "15140131@cancelled.com",
+    "Identifier": 15140131,
+    "ExternalMemberId": null,
+    "OrgUnits": null,
+    "Action": null
+}
+```
+
+| Status | Body | Cause |
+| ------ | ---- | ----- |
+| 200 | User as above | Anonymised and cancelled |
+| 404 | `Result`: `400- NOT OK`, `ResultDetails`: `No matching User found with provided email address/RewardPartner AccountsUser id` | Identifier not found |
+| 400 | `Result`: `400- NOT OK`, `ResultDetails`: `User subscription cancelled unsuccessfully` | The change could not be saved |
+| 401 | (no body) | Missing, invalid or expired Bearer token |
+
+## Common mistakes and tips
+
+- Cancelling is reversible, anonymising is not. Only use `cancelanom` when personal data really must be removed.
+- After a normal cancel, the user's email is `<original>_cancelled`, so a lookup by the original email address will no longer find them (look up by identifier or PartnerMemberId), and the original email can be used to [create a new user](Create-New-User).
+- To reinstate a cancelled user use [Renew User](Renew-User) (by email or PartnerMemberId) or [Extend User](Extend-User) (by identifier); both set the status back to `Active` and remove `_cancelled` from the email. Anonymised names are not restored.
+- Cancelling the same identifier twice is not blocked and returns `200` again; avoid repeating the call.
+- A `404` means the user was not found in your account (users of other partners are never visible).
+- Related: [Create New user](Create-New-User), [Manage User](Manage-User), [Renew User](Renew-User), [Extend User](Extend-User), [Lookup User](Lookup-User).

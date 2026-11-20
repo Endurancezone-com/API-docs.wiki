@@ -58,4 +58,5 @@
       * [Org units](Org-Units)
       * [Analytics](Analytics)
       * [Reporting](Reporting)
+      * [Member Events](Member-Events)
     * [Country List](Country-List)

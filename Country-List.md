@@ -1,5 +1,44 @@
 
+# Country List
+
+## What this is and where it is used
+
+`Country` is a required field when you create or update a user ([Create New User](Create-New-User), [Upsert User](Upsert-(Create-or-Update)-User), [Manage User](Manage-User)). This page lists the values that are accepted. Members' countries are also returned as `CountryName` by [Lookup users who joined since a date](Lookup-User#lookup-users-who-joined-since-a-date). See [Version 2 endpoints](Version-2) for the other pages.
+
+## How the value is matched
+
 The `Country` field accepts the Name, Code (two-letter) or Iso Code (three-letter) of any country in the list below (case insensitive).
+
+* The value you send is compared with the **Name**, the **Code** and the **Iso Code** columns. The first country where any one of them matches is used.
+* Matching is not case sensitive (`gbr`, `GBR` and `Gbr` are the same), but otherwise it must be an exact match. Spaces, accents and punctuation must be exactly as in the table, and leading or trailing spaces are not removed.
+* The one special case is the exact value `US`, which is treated as `USA`.
+* A few countries (for example Iran, Tanzania, Venezuela) have an extra row in the table where the Code is the country's short name and there is no Iso Code. Those short names are accepted as well as the official ones. If you are unsure, use the three-letter Iso Code, which is the least ambiguous.
+* The United Kingdom is listed as `UK` (code `UK`, Iso Code `GBR`). The code `GB` is **not** in the list.
+* The `Country` value is required: an empty value returns `400` with `Country is required`, and a value that matches nothing returns `400` with `Invalid Country`. On an update to an existing user, a value that matches nothing leaves the user's country unchanged.
+* The set of countries is held by EZ Loyalty as configuration, not fixed in the API itself, so it can be extended. If a country you need is rejected with `Invalid Country`, contact EZ Loyalty support.
+* Countries are stored and returned by their **Name** from the table (for example a member created with `GBR` has the country name `UK`).
+
+### Examples
+
+| You send | Result |
+|---|---|
+| `GBR` | United Kingdom (`UK`) |
+| `uk` | United Kingdom (`UK`) |
+| `US` or `USA` or `usa` | United States (`USA`) |
+| `Germany`, `DE` or `DEU` | Germany |
+| `GB` | `400` - `Invalid Country` |
+| `` (empty) | `400` - `Country is required` |
+
+### Error example
+
+```json
+{
+    "ResultDetails": "Invalid Country",
+    "Result": "400- NOT OK"
+}
+```
+
+## The list
 
 Name | Code | Iso Code
 -- | -- | --
