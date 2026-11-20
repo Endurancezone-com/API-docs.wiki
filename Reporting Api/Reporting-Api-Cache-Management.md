@@ -1,9 +1,26 @@
 # Cache Management Guide
 
+## What this is / when to use it
+
+To keep responses fast, the API remembers (caches) the results of some queries for 30 minutes. That means a record changed a minute ago may not show up in the API straight away. This page explains what is cached, how to check how old your data is, and how to force a refresh. Most integrations never need to clear the cache: waiting up to 30 minutes is normal.
+
+**Caching** means keeping a ready-made copy of an answer so the next identical request does not have to go back to the database. The trade-off is that the copy can be slightly out of date.
+
 ## Overview
 The Reporting API uses LazyCache with a 30-minute expiration for all database queries. This improves performance but means data can be up to 30 minutes old.
 
+## How it works
+
+1. Your first request for, say, users reads from the source and stores the result in the cache against your partner.
+2. For the next 30 minutes, requests are answered from that stored copy.
+3. After 30 minutes the copy expires and the next request refreshes it.
+4. If you call a clear endpoint, your partner's copy is removed straight away and the next request refreshes it.
+
+Caches are kept per partner, so clearing yours does not affect anyone else and no one else can clear yours.
+
 ## Cache Invalidation Endpoints
+
+These endpoints use the same Bearer token as the data endpoints (see [Authentication](Reporting-Api-Authentication)). They use the `DELETE` HTTP method, not `GET`.
 
 ### Clear All Cache for Your Partner
 Clears cached data (users, logins, activities) for the authenticated partner. Organization unit entries always expire naturally and are not cleared by this endpoint; tracking impressions are not cached (only a timestamp is stored) so there's nothing to clear for them.
@@ -51,6 +68,8 @@ DELETE https://reporting.api.myezrewards.com/api/cache/clear/users
 }
 ```
 
+If you use an invalid cache type, the API returns `400 Bad Request` with a message listing the valid types: `users, logins, activities, impressions, orgunits, all`. Matching is not case sensitive.
+
 ### Clear-All Endpoint
 
 ```http
@@ -59,6 +78,14 @@ Authorization: Bearer {your-jwt-token}
 ```
 
 **Note:** This endpoint does not currently clear any cache entries. It returns a message pointing you to the `/clear` endpoint instead, which does clear your partner's cached data. Use `/clear` (or `/clear/{cacheType}`) rather than `/clear-all`.
+
+## Troubleshooting
+
+- **`401 Unauthorized`**: missing, wrong or expired Bearer token. These endpoints need a token, not the API key.
+- **`400 Bad Request`**: the `{cacheType}` is not one of the valid types above.
+- **Nothing happens or an error about the method**: these endpoints must be called with `DELETE`. A plain browser address-bar request is a `GET` and will not clear anything.
+- **Cleared the cache but data still looks old**: the cache only holds what the API read from its source. If the change is not in the source data yet, clearing will not make it appear.
+- **You get a success message for `orgunits`**: this is expected, but nothing is actually removed on demand. Those entries expire naturally within 30 minutes.
 
 ## PowerShell Examples
 
@@ -135,6 +162,8 @@ Each cache entry has a corresponding timestamp key:
 - `{cacheKey}_timestamp` - Stores when cache was created
 
 ## Monitoring Cache Age
+
+Look at the `CachedAt` value on a record to see when the data was put into the cache. If it is close to 30 minutes old, a refresh is about to happen anyway. If you need newer data than that, clear the relevant cache type and call again; the new `CachedAt` should be recent.
 
 Check the `CachedAt` field in any response to see how old the cached data is:
 

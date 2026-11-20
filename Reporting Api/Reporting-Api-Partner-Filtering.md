@@ -1,8 +1,24 @@
 # Partner-Based Data Filtering
 
+## What this is / when to use it
+
+The Reporting API is shared by many partners, but you only ever see your own data. This page explains how that works, which endpoints are affected, and what to expect when a query returns less (or nothing) than you thought. Read it if you are wondering "why can't I see X?" or "can other partners see my data?".
+
+In short: you never pass a partner ID in your requests. The API takes it from your token, and adds it to every query for you.
+
 All OData endpoints now automatically filter data based on the authenticated partner's ID from the JWT token.
 
 ## How It Works
+
+(For readers who are not familiar with tokens: a **JWT** or **Bearer token** is the temporary pass you get by exchanging your API key. See [Authentication](Reporting-Api-Authentication).)
+
+In plain English:
+
+- When you swap your API key for a token, the API writes your partner ID inside the token and signs it, so it cannot be changed without the API noticing.
+- On each request the API reads the partner ID from your token and restricts the query to that partner before running it.
+- You cannot ask for another partner's data by changing a filter or an ID, because the partner restriction is applied first and your own `$filter` only narrows within it.
+
+The technical steps:
 
 1. **JWT Token Contains PartnerId** - Generated from API key authentication
 2. **Controllers Extract PartnerId** - Using `User.GetPartnerId()` extension method
@@ -30,6 +46,17 @@ These entities are filtered through user relationships:
 This is shared reference data available to all partners:
 
 - **RewardCountries** (`/odata/RewardCountries`)
+
+## What the results look like
+
+The restriction is invisible: you get the same JSON shape as any other request (`value` array, optional `@odata.count` and `@odata.nextLink`), just containing your own records. Counts from `$count=true` also reflect only your data.
+
+Examples of what to expect:
+
+- `/odata/Partners` returns only your own partner record.
+- `/odata/Partners({id})` with an ID other than your own returns `404 Not Found`, as if it did not exist.
+- `/odata/Users(<id of another partner's user>)` returns `404 Not Found`.
+- A list that comes back empty with `200 OK` means the query is valid but nothing of yours matches.
 
 ## Example Queries
 
@@ -94,6 +121,18 @@ var activities = _context.TrackingActivities
     .Select(x => x.activity)
     .ProjectTo<TrackingActivityDto>(_mapper.ConfigurationProvider);
 ```
+
+## Common questions and troubleshooting
+
+**I get `404` for an ID I know exists.** It most likely belongs to a different partner. A `404` is returned instead of "forbidden" so that other partners' IDs are not revealed.
+
+**My list is empty.** Check your `$filter` is not too narrow (for example a date range with no records), and remember the data is cached for up to 30 minutes (see [Cache Management](Reporting-Api-Cache-Management)).
+
+**I get `401`.** That is a credentials problem, not a filtering one. See [Authentication](Reporting-Api-Authentication).
+
+**I get `400`.** The query is invalid. Read the `message` in the response body. See the [Field Query Guide](Reporting-Api-Field-Query-Guide) for which fields and filters each endpoint accepts.
+
+**RewardCountries shows the same data for everyone.** This is by design: it is shared reference data (see above).
 
 ## Testing
 

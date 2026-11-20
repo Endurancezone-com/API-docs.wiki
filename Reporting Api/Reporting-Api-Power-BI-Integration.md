@@ -20,6 +20,34 @@ Power BI has native OData connector support, making it perfect for showcasing yo
 2. **Partner API Key** - Provided by your administrator
 3. **API URL** - Your OData endpoint (e.g., `https://reporting.api.myezrewards.com/odata`)
 
+## How Power BI Connects, in Plain English
+
+Power BI is a reporting tool that pulls data into its own data model, then draws charts from that copy. It does not query your API live every time someone clicks a chart (in the default "Import" mode). Instead:
+
+1. **You tell Power BI where the data is** (a URL such as `https://reporting.api.myezrewards.com/odata/Users`).
+2. **Power BI's Power Query engine sends an HTTPS GET request** to that URL, exactly as PowerShell or curl would.
+3. **The API checks your token** and returns JSON, scoped to your partner only.
+4. **Power Query turns the JSON into a table**, which you can reshape, filter and load into the report.
+5. **On refresh, steps 2 to 4 repeat** and the report is updated with the latest data.
+
+Because this API needs a JWT Bearer token in the `Authorization` header, the **Web connector (Get Data, Web, Advanced)** or a **blank query using `Web.Contents`** lets you add that header yourself. This is why the guide shows both options. Power BI's built-in credential dialog is then set to **Anonymous**: the credentials are already in the header, so Power BI has nothing extra to send.
+
+### The token exchange
+
+Your partner API key is a long-lived secret. The JWT token is a short-lived pass that you get in exchange for it by calling `GET /api/authentication/getauthtoken` with the `apikey` header. The JWT is valid for **24 hours**. Think of the API key as your passport and the token as a day pass.
+
+### What a refresh does
+
+A refresh re-runs every query in the report. Each query makes one or more HTTP calls to the API, so it needs a valid token at that moment. If the token has expired, the call fails with `401` and the refresh fails.
+
+### Three things to plan for
+
+| Topic | What happens | What to do |
+|---|---|---|
+| **24-hour token expiry** | A token pasted into the `JWTToken` parameter stops working after 24 hours. Refreshes after that return `401`. | For manual use: get a new token and update the parameter (steps are in "Refresh Token (After 24 Hours)" below). For unattended refresh: see "Keeping Refreshes Working Past 24 Hours" below. |
+| **30-minute server cache** | Some endpoints (for example `Users` and the reference data like `Rewards`) cache results on the server for 30 minutes. Refreshing twice in quick succession can return the same data. | This is normal. Do not schedule refreshes more often than every 30 minutes. If a record has a `cachedAt` field, load it into your report to show data freshness. To force fresh data, see [Cache Management](Reporting-Api-Cache-Management). |
+| **Paging** | The API returns pages of results (up to 1000 rows per page by default), and the example M code below only reads the **first page**. | See "Paging in Power Query" below. |
+
 ## Authentication Flow
 
 Your API uses a two-step authentication process:
@@ -502,6 +530,78 @@ Use Power BI streaming datasets for real-time updates:
 2. Push data via REST API
 3. Display in real-time dashboard
 
+## Paging in Power Query
+
+**Why it matters:** the simple queries in this guide call `Web.Contents` once and read `source[value]`. That returns only the first page. If your partner has more rows than the page size (1000 by default; the maximum `$top` is 1000, except `UsersElastic`), your report will silently show only part of the data.
+
+**How the API pages:** when more rows exist, the JSON response includes an `@odata.nextLink` field containing the full URL of the next page. When the field is missing, you have the last page. (For Elasticsearch-backed endpoints such as `TrackingActivities`, `TrackingLogins` and `UsersElastic`, the link switches to a `searchAfter` value for deep paging. Following the link as given handles this for you.)
+
+**A pattern that follows the links.** The query below calls the API repeatedly, using each response's `@odata.nextLink` as the next URL, and combines the pages. It uses standard Power Query functions (`List.Generate`, `Web.Contents`, `Json.Document`), but test it against a small entity first and adjust it for your environment:
+
+```m
+let
+    startUrl = "https://reporting.api.myezrewards.com/odata/TrackingActivities?$top=1000&$orderby=CreatedAt desc",
+    headers = [Authorization = "Bearer " & JWTToken],
+
+    GetPage = (url as text) =>
+        Json.Document(Web.Contents(url, [Headers = headers])),
+
+    pages = List.Generate(
+        () => GetPage(startUrl),
+        each _ <> null,
+        each if Record.HasFields(_, "@odata.nextLink")
+             then GetPage(Record.Field(_, "@odata.nextLink"))
+             else null
+    ),
+
+    rows = List.Combine(List.Transform(pages, each [value])),
+    toTable = Table.FromRecords(rows)
+in
+    toTable
+```
+
+Tips:
+
+- **Filter first.** Use `$filter` (for example a date range) so you are not downloading years of history on every refresh.
+- **Large datasets can be slow.** Each page is a separate HTTP call. If refresh takes too long, narrow the date range or consider incremental refresh (listed under "Advanced Features").
+- **Dynamic URLs and the Power BI Service.** Power BI can be strict about data sources whose URLs are built dynamically (such as following `nextLink`) when refreshing in the Power BI Service. If the query works in Desktop but fails on scheduled refresh, check Microsoft's Power Query documentation on `Web.Contents` with `RelativePath` and `Query`, or fall back to fixed pages using `$top` and `$skip`. Service-side behaviour can vary, so test a scheduled refresh before relying on it.
+- **Do not use `$top` above 1000.** The API rejects it with a `400` error (except on `UsersElastic`, which differs).
+
+## Keeping Refreshes Working Past 24 Hours
+
+A pasted token is fine for building a report, but a scheduled refresh running tomorrow will fail with `401`. Your options:
+
+1. **Manual:** get a new token each day and update the `JWTToken` parameter. Simple, but not hands-off.
+2. **Fetch the token inside the query.** Power Query can call the token endpoint itself with your API key, then use the result. This means each refresh gets a fresh token:
+
+```m
+let
+    // Store the key in a Power Query parameter named ApiKey - never hard-code it in shared files
+    tokenResponse = Json.Document(
+        Web.Contents(
+            "https://reporting.api.myezrewards.com",
+            [RelativePath = "api/authentication/getauthtoken",
+             Headers = [apikey = ApiKey]]
+        )
+    ),
+    token = tokenResponse[token],
+    data = Json.Document(
+        Web.Contents(
+            "https://reporting.api.myezrewards.com",
+            [RelativePath = "odata/Users",
+             Query = [#"$top" = "100"],
+             Headers = [Authorization = "Bearer " & token]]
+        )
+    ),
+    toTable = Table.FromRecords(data[value])
+in
+    toTable
+```
+
+This relies on documented Power Query behaviour for `Web.Contents` with `RelativePath`, but whether it refreshes cleanly in the Power BI Service depends on your tenant and privacy-level settings, so test it. Treat the API key like a password: anyone who can open the `.pbix` file or edit the dataset can see a parameter value.
+
+3. **Automate externally.** Run a scheduled script that gets a token and stores or pushes it where your refresh process can use it. That is outside the scope of this guide.
+
 ## Sample Power Query Templates
 
 ### Template 1: All Active Users with Org Units
@@ -711,6 +811,36 @@ $token = $response.token
 1. Check data source credentials
 2. Verify API is accessible from Power BI Service
 3. Use Power BI Gateway if API is on-premises
+
+### Issue: "401 Unauthorized" or "Access to the resource is forbidden"
+
+**Cause:** the JWT token is missing, mistyped (for example `Bearer` typed twice) or older than 24 hours.
+
+**Solution:** get a new token and update the `JWTToken` parameter. The header must read exactly `Bearer <token>`.
+
+### Issue: "400 Bad Request" on a query that worked before
+
+**Cause:** the API returns HTTP 400 with a JSON body like `{"error":{"code":"BadRequest","message":"..."}}` for invalid OData, such as a mistyped field in `$filter` or `$select`, or `$top` above 1000. Power BI may only show a generic "web request failed" message.
+
+**Solution:** paste the same URL into Postman or curl with your token to read the exact `error.message`, then fix the query. Remember that Elasticsearch-backed endpoints (`TrackingActivities`, `TrackingLogins`, `UsersElastic`) accept only a limited `$filter`.
+
+### Issue: "Credentials" or "privacy level" prompts
+
+**Cause:** Power BI asks how to authenticate every new data source.
+
+**Solution:** choose **Anonymous** (the token is already in the header). If Power BI complains about combining data sources with different privacy levels, set them to the same level in the data source settings.
+
+### Issue: Report shows fewer rows than expected
+
+**Cause:** only the first page of results was loaded.
+
+**Solution:** use the paging pattern in "Paging in Power Query".
+
+### Issue: Data does not change between refreshes
+
+**Cause:** the API caches some endpoints for 30 minutes.
+
+**Solution:** wait 30 minutes, or clear the cache. See [Cache Management](Reporting-Api-Cache-Management).
 
 ## Best Practices
 
