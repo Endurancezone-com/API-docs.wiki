@@ -8,12 +8,12 @@ If you have never used OAuth2 before, read **[OAuth2 in plain English](#oauth2-i
 
 EZ Loyalty works in **both directions**. Which one applies to you depends on who holds the member's login.
 
-| Role | Informal name | What it means | Guide |
+| Role | Standard term | What it means | Guide |
 |---|---|---|---|
-| **EZ Loyalty is the Identity Provider** | "Master" | Members have an EZ Loyalty account. **Your** website or app sends them to EZ Loyalty to sign in, then receives a token and the member's profile. Use this when you want a "Sign in with EZ Loyalty" button on your own site. | [Provider Guide](OAuth2-Provider-Guide) |
-| **EZ Loyalty is the Client** | "Slave" | Members have an account with **you** (your own login system). EZ Loyalty sends them to **your** identity server to sign in, then creates or updates their EZ Loyalty membership automatically. Use this to give your members single sign-on into their EZ Loyalty rewards site. | [Client Guide](OAuth2-Client-Guide) |
+| **EZ Loyalty is the Identity Provider** | Authorization Server / Identity Provider (IdP) | Members have an EZ Loyalty account. **Your** website or app sends them to EZ Loyalty to sign in, then receives a token and the member's profile. Use this when you want a "Sign in with EZ Loyalty" button on your own site. | [Provider Guide](OAuth2-Provider-Guide) |
+| **EZ Loyalty is the Client** | Client / Relying Party (RP) | Members have an account with **you** (your own login system). EZ Loyalty sends them to **your** identity server to sign in, then creates or updates their EZ Loyalty membership automatically. Use this to give your members single sign-on into their EZ Loyalty rewards site. | [Client Guide](OAuth2-Client-Guide) |
 
-> **A note on wording.** "Master" and "slave" are informal names for these two roles and are used inside the company. The standard OAuth2 terms are **Authorization Server / Identity Provider (IdP)** for the system that owns the login and **Client / Relying Party (RP)** for the system that wants the member signed in. This documentation uses the standard terms, with "master" and "slave" shown in brackets where it helps.
+> **Terms used in this section.** The **Identity Provider (IdP)**, also called the Authorization Server, is the system that owns the login. The **Client**, also called the Relying Party (RP), is the system that wants the member signed in.
 
 Both roles can be used at the same time by the same partner, for different purposes.
 

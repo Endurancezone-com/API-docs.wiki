@@ -1,6 +1,6 @@
 # OAuth2 Client Guide: signing members in through your identity server
 
-In this guide **EZ Loyalty is the OAuth2 client** (the "slave", or Relying Party). **You** run the identity server that knows your members, such as Okta, Azure AD / Entra ID, Auth0, Keycloak, Ping, or your own OAuth2 server. When a member opens their rewards site, EZ Loyalty sends them to **your** login, and when they come back signed in, EZ Loyalty creates or updates their membership and signs them in automatically.
+In this guide **EZ Loyalty is the OAuth2 client** (also called the Relying Party). **You** run the identity server that knows your members, such as Okta, Azure AD / Entra ID, Auth0, Keycloak, Ping, or your own OAuth2 server. When a member opens their rewards site, EZ Loyalty sends them to **your** login, and when they come back signed in, EZ Loyalty creates or updates their membership and signs them in automatically.
 
 If instead you want to sign members in to **your** site using their EZ Loyalty account, see the [Provider Guide](OAuth2-Provider-Guide).
 

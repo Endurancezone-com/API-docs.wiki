@@ -126,9 +126,6 @@ Send EZ Loyalty support the **approximate time (with time zone)**, your `client_
 **Which flow should I use?**
 Authorization Code, with PKCE where you can. It is the only flow we recommend.
 
-**Is "master / slave" an official term?**
-No. It is internal shorthand. "Master" = EZ Loyalty is the **Identity Provider**. "Slave" = EZ Loyalty is the **Client**. See the [overview](oauth2-home#the-two-roles-we-support).
-
 **Can one partner use both roles?**
 Yes. For example you might let members sign in to EZ Loyalty through your identity server (Client role) **and** use EZ Loyalty sign-in on your own app (Provider role). The two are configured separately.
 

@@ -1,6 +1,6 @@
 # OAuth2 Provider Guide: "Sign in with EZ Loyalty"
 
-In this guide **EZ Loyalty is the Identity Provider** (the "master"). Your website or app is the **client**. Members sign in on the EZ Loyalty member site, approve your access, and you receive their profile.
+In this guide **EZ Loyalty is the Identity Provider** (also called the Authorization Server). Your website or app is the **client**. Members sign in on the EZ Loyalty member site, approve your access, and you receive their profile.
 
 For exact URLs and parameters see the [Provider Endpoint Reference](OAuth2-Provider-Endpoints). For the fields you receive see [Tokens, Scopes and Claims](OAuth2-Tokens-Scopes-And-Claims). New to OAuth2? Read [OAuth2 in plain English](oauth2-home#oauth2-in-plain-english) first.
 
