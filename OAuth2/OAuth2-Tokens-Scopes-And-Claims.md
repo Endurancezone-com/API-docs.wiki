@@ -135,7 +135,7 @@ Typical payload (profile claims as above are also included):
 | `nonce` | Copy of your `nonce` request parameter |
 | `at_hash` | Hash of the access token, for binding the two together |
 
-**Signing:** each client is registered for **RS256** (asymmetric; verify with the public keys at [JWKS](OAuth2-Provider-Endpoints#jwks-signing-keys)) or **HS256** (symmetric; verify with your `client_secret`). RS256 is recommended because you never need to share a secret to verify tokens. The algorithm is in the token header's `alg` field. **Always check the algorithm is the one you expect.** Never accept `none`.
+**Signing:** each client is registered for **RS256** (asymmetric; verify with the public keys at [JWKS](OAuth2-Provider-Endpoints#jwks-signing-keys)) or **HS256** (symmetric; verify with your `client_secret`, which requires the application to have been registered with **Hash client secret** unticked; see [Registering your application](OAuth2-Provider-Guide#registering-your-application)). RS256 is recommended because you never need to share a secret to verify tokens. An application left on the default "No OIDC support" algorithm receives no ID token. The algorithm is in the token header's `alg` field. **Always check the algorithm is the one you expect.** Never accept `none`.
 
 ### Issuer (`iss`) value
 

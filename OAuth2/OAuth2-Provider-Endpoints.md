@@ -24,7 +24,9 @@ This page lists every endpoint EZ Loyalty exposes when it acts as the **Identity
 | Environment | Base URL (`{base}`) |
 |---|---|
 | Production | `https://members.myezrewards.com` |
-| Test | Supplied by EZ Loyalty |
+| Test | `https://members.test.myezrewards.com` |
+
+Application registration is at `{base}/o/applications/` (see [Registering your application](OAuth2-Provider-Guide#registering-your-application)). Examples in these pages use the production host; substitute the test host while testing.
 
 Every endpoint ends with your **partner slug** (`{partnerSlug}`), for example `https://members.myezrewards.com/o/token/acme`. Use the URLs on this page exactly. Unlike most REST APIs the slug is the **last path segment**, and (except for JWKS and discovery) there is **no trailing slash** after it.
 
@@ -224,7 +226,7 @@ Responses are cacheable for one hour (`max-age=3600`) and sent with `Access-Cont
 
 ## Grant types
 
-What your client may use depends on how it is registered by EZ Loyalty:
+What your client may use depends on the **Authorization grant type** chosen when you register it:
 
 | Grant type | Use |
 |---|---|

@@ -58,7 +58,7 @@ See [Errors members may see](OAuth2-Client-Guide#errors-members-may-see).
 Check, in order: (1) are you using the code more than once (browsers and libraries sometimes call the callback twice, for example a prefetch or a double refresh)? (2) Is more than 60 seconds passing between receiving the code and exchanging it? (3) Is `redirect_uri` byte-for-byte identical to the one in the authorization request, including `https`, case and trailing slash? (4) If you use PKCE, is the `code_verifier` the one that produced the challenge?
 
 **"The redirect goes to an EZ Loyalty error page."**
-Almost always the `redirect_uri` is not registered exactly as sent, or the `client_id` is wrong (or belongs to the other environment). Ask EZ Loyalty to confirm what is registered.
+Almost always the `redirect_uri` is not registered exactly as sent, or the `client_id` is wrong (or belongs to the other environment: a test application does not exist on production, and vice versa). Open your application at `{base}/o/applications/` and compare it with what you send.
 
 **"The member has to sign in every time."**
 The sign-in uses the member's EZ Loyalty browser session. If the browser blocks cookies for EZ Loyalty (typical in embedded web views, privacy modes, or when the sign-in runs in an iframe), the session cannot be kept. Open the authorization URL in a full browser window, or the system browser from a mobile app.
@@ -86,7 +86,7 @@ Send EZ Loyalty support the **approximate time (with time zone)**, your `client_
 ### Both roles
 
 - [ ] **Everything over HTTPS.** Never register or use `http://` redirect or callback URLs, except `localhost` during local development with a test client
-- [ ] **Secrets stay on the server.** Keep `client_secret` in a secrets manager or environment variable, not in code, front-end bundles, mobile apps, logs, tickets or chat. Rotate it if exposed (ask EZ Loyalty to issue a new one)
+- [ ] **Secrets stay on the server.** Keep `client_secret` in a secrets manager or environment variable, not in code, front-end bundles, mobile apps, logs, tickets or chat. Rotate it immediately if exposed (see [How do I rotate a secret?](#frequently-asked-questions))
 - [ ] **Register exact redirect URIs.** No wildcards and no open redirects on your own site
 - [ ] **Use and verify `state`** (random, unguessable, single use, tied to the browser session that started the sign-in)
 
@@ -116,7 +116,7 @@ Send EZ Loyalty support the **approximate time (with time zone)**, your `client_
 | Single-use, short-lived codes | Authorization codes live 60 seconds and are used once |
 | Exact redirect URI matching | Codes are only sent to registered addresses |
 | CSRF protection with `state` | Enforced when EZ Loyalty is the client; supported when it is the provider |
-| Secrets stored hashed | Client secrets are not stored in readable form on the provider side |
+| Secrets stored hashed (default) | Unless you untick **Hash client secret** when registering, your client secret is not stored in readable form |
 | Rotating refresh tokens | A leaked old refresh token stops working once the newest one is used |
 | Signed ID tokens | RS256 with published keys, or HS256 with your client secret |
 | Secure cookies | Session cookies are `Secure`, and HSTS is enabled |
@@ -154,10 +154,10 @@ No. Single logout is not enabled. Revoke tokens and clear your own session.
 EZ Loyalty can serve a partner's member site from its own domain. If your partner uses one, you will be given the exact base URL (and callback host for the Client role).
 
 **What happens if I change my redirect URI?**
-Ask EZ Loyalty to add the new one before you deploy. Keep the old one registered until the change is live.
+Edit your application at `{base}/o/applications/` and add the new one before you deploy. Keep the old one listed until the change is live.
 
 **How do I rotate a secret?**
-Ask EZ Loyalty for a new secret, deploy it, then confirm so the old one can be retired.
+Register a second application at `{base}/o/applications/`, deploy its credentials, then delete the old application.
 
 **What about test data?**
 Test and production are separate: separate clients, secrets, members and sign-in pages.

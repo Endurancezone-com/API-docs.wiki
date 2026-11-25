@@ -97,12 +97,14 @@ Your slug is supplied by EZ Loyalty. In this documentation it appears as `{partn
 
 ## Environments
 
-| Environment | Member site base URL |
-|---|---|
-| Production | `https://members.myezrewards.com` |
-| Test | Supplied by EZ Loyalty when your test client is created |
+All OAuth2 endpoints are served from the member site:
 
-Always build and test against the **test** environment first. Test and production clients, secrets and members are separate. Partners that use a custom member-site domain use that domain in place of the production base URL, so confirm the exact base URL with EZ Loyalty when your client is set up.
+| Environment | Base URL (`{base}`) | Create OAuth2 credentials at |
+|---|---|---|
+| Production | `https://members.myezrewards.com` | `https://members.myezrewards.com/o/applications/` |
+| Test | `https://members.test.myezrewards.com` | `https://members.test.myezrewards.com/o/applications/` |
+
+Always build and test against the **test** environment first. Test and production are completely separate: credentials, applications, members and sign-in pages created in one do not exist in the other, so you register your application once in each.
 
 All OAuth2 traffic **must use HTTPS**.
 
@@ -119,16 +121,16 @@ All OAuth2 traffic **must use HTTPS**.
 
 ## Getting set up
 
-OAuth2 clients are registered by EZ Loyalty. Contact your EZ Loyalty account manager or support with:
-
 **If you want to sign members in with EZ Loyalty (Provider role):**
 
-1. Your partner slug (or the partner you are building for).
-2. One or more **redirect URIs** (exact addresses on your site that receive the `code`).
-3. Whether your client is **confidential** (a server-side app that can keep a secret) or **public** (a mobile or single-page app that cannot). Public clients should use PKCE.
-4. Which ID token signing algorithm you prefer, **RS256** (recommended) or HS256.
+You create your own OAuth2 credentials on the member site:
 
-You will receive a `client_id` and a `client_secret` for test and, later, production. Treat the secret like a password.
+1. **Get an account.** EZ Loyalty sets up a member-site account for you first. Contact your EZ Loyalty account manager or support.
+2. **Sign in and open the applications page:** [https://members.test.myezrewards.com/o/applications/](https://members.test.myezrewards.com/o/applications/) for test, [https://members.myezrewards.com/o/applications/](https://members.myezrewards.com/o/applications/) for production.
+3. **Register a new application.** See [Registering your application](OAuth2-Provider-Guide#registering-your-application) for what to enter in each field.
+4. **Copy your `client_id` and `client_secret`.** Treat the secret like a password.
+
+You will also need your **partner slug** (supplied by EZ Loyalty), which goes in the URL of every endpoint.
 
 **If you want EZ Loyalty to sign members in through your identity server (Client role):**
 

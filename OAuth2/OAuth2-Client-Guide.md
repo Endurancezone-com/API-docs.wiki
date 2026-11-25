@@ -47,7 +47,7 @@ EZ Loyalty configures this for each partner. Send the following to your EZ Loyal
 https://{member-site-domain}/oauth/callback/{partnerSlug}
 ```
 
-For example `https://members.myezrewards.com/oauth/callback/acme`. EZ Loyalty will tell you the exact `{member-site-domain}` for your programme. It is the partner's configured member-site domain, and it is always `https`. Register the URI **exactly**, with no trailing slash.
+For example `https://members.myezrewards.com/oauth/callback/acme` (production) or `https://members.test.myezrewards.com/oauth/callback/acme` (test). Register both if you have a separate identity-server client for each. EZ Loyalty will tell you the exact `{member-site-domain}` for your programme. It is the partner's configured member-site domain, and it is always `https`. Register the URI **exactly**, with no trailing slash.
 
 Choose the **Authorization Code** grant for the client. Implicit, password and client-credentials grants are not used.
 

@@ -35,15 +35,41 @@ You never see the member's password or verification code.
 
 ## Before you start
 
-You need the following from EZ Loyalty (see [Getting set up](oauth2-home#getting-set-up)):
+You need:
 
 | Item | Example | Notes |
 |---|---|---|
-| Partner slug | `acme` | Goes in the URL of every OAuth2 endpoint |
-| Client ID | `Xk2...` | Public identifier of your app |
-| Client secret | A long random string | Secret. Server-side only. Never put it in a web page, mobile app or public repository |
+| Partner slug | `acme` | Supplied by EZ Loyalty. Goes in the URL of every OAuth2 endpoint |
+| Client ID | `Xk2...` | Public identifier of your app, created when you [register your application](#registering-your-application) |
+| Client secret | A long random string | Created at the same time. Secret. Server-side only. Never put it in a web page, mobile app or public repository |
 | Registered redirect URI(s) | `https://app.example.com/auth/callback` | The `redirect_uri` you send must match one of these **exactly** (scheme, host, path, case) |
-| Base URL | `https://members.myezrewards.com` | Test base URL is supplied separately |
+| Base URL | Production `https://members.myezrewards.com`; test `https://members.test.myezrewards.com` | Register a separate application in each |
+
+### Registering your application
+
+You create your own OAuth2 credentials on the member site. First EZ Loyalty must have set up a member-site account for you; ask your account manager if you do not have one.
+
+1. Sign in to the member site and open **`{base}/o/applications/`**: [test](https://members.test.myezrewards.com/o/applications/) or [production](https://members.myezrewards.com/o/applications/). This lists your registered applications.
+2. Choose **New Application** (`/o/applications/register/`) and fill in the form:
+
+| Field | What to enter |
+|---|---|
+| **Name** | The name members will see on the consent screen ("Authorize *Name*?"). Use your app's recognisable name |
+| **Client id** | Generated for you. Leave as is |
+| **Client secret** | Generated for you. **Copy it before you save.** What happens next depends on the **Hash client secret** option below |
+| **Hash client secret** | **Ticked (default, recommended):** the secret is stored hashed and **cannot be shown again**. If you lose it, register a new application. **Unticked:** the secret is stored as plain text and stays visible on your application's detail page. Choose this only if you need to look the secret up later, and remember anyone who can sign in to your account can then read it |
+| **Client type** | **Confidential** for a server-side app that can keep a secret. **Public** for a mobile or single-page app, which must then use [PKCE](#using-pkce) |
+| **Authorization grant type** | **Authorization code** (recommended). See [Grant types](OAuth2-Provider-Endpoints#grant-types) |
+| **Redirect uris** | One or more addresses on your site that receive the `code`, separated by spaces or new lines. Must be `https` and are matched exactly |
+| **Post logout redirect uris** | Not used today (single logout is not enabled). Leave blank |
+| **Allowed origins** | Only for browser-based (single-page) apps calling the token endpoint with CORS. Leave blank for server-side apps |
+| **Algorithm** | ID token signing: **RS256** (recommended) or HS256. **The default is "No OIDC support"; leave it there and you will not receive an ID token.** Choose RS256 or HS256 if you use the `openid` scope. **HS256 signs with the secret exactly as stored, so it only works usefully if you also untick Hash client secret**; with a hashed secret the signing key is the hash, which you do not have. Prefer RS256. See [The ID token](OAuth2-Tokens-Scopes-And-Claims#the-id-token) |
+
+3. Save, then keep your client ID and secret safe (secrets manager or environment variable, never source control). Each application belongs to the account that created it, and you only see your own in the list.
+
+To change a redirect URI later, open the application from the list and use **Edit**. To retire credentials, use **Delete**. To rotate a secret, register a second application, switch your app over, then delete the old one.
+
+The "trusted application" setting that skips the consent screen is **not** on this form; it can only be set by EZ Loyalty.
 
 In the examples below, `{base}` is the member-site base URL and `{partnerSlug}` is your slug.
 
