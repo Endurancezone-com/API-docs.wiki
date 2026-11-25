@@ -144,6 +144,7 @@ You should get the member's details back. If you see `401`, your token has proba
 | Building an app that shows points and rewards | [EZ Loyalty Points API](points-api-home) |
 | Building dashboards or analysing engagement and churn | [EZ Loyalty Reporting API](reporting-api-home) and its [Quick Start](Reporting-Api-Quick-Start) |
 | Connecting Power BI | [Power BI Integration](Reporting-Api-Power-BI-Integration) |
+| Letting members sign in with EZ Loyalty, or signing members in through your own identity server (single sign-on) | [OAuth2 / Single Sign-On](oauth2-home) |
 | Stuck on something | [Frequently Asked Questions](FAQ) |
 
 ## The APIs in this wiki
@@ -151,3 +152,4 @@ You should get the member's details back. If you see `401`, your token has proba
 * **[EZ Loyalty Admin API](Version-2)** - manage members and read summary analytics
 * **[EZ Loyalty Points API](points-api-home)** - points, rewards, leaderboards and competitions
 * **[EZ Loyalty Reporting API](reporting-api-home)** - flexible querying and churn analysis for reporting tools
+* **[EZ Loyalty OAuth2 / Single Sign-On](oauth2-home)** - member sign-in with OAuth2 and OpenID Connect, with EZ Loyalty as either the identity provider or the client. This is separate from the three APIs above and does not use API keys
