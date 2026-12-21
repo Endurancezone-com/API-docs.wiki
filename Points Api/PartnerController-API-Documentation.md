@@ -213,7 +213,7 @@ The object contains the partner's configuration. Fields you are most likely to n
 | `isUsingPointsSystem` | boolean | The partner uses the points system |
 | `socialFacebook`, `socialInstagram`, `socialLinkedIn`, `socialTiktok`, `socialTwitter`, `socialYoutube` | string | Social page URLs |
 
-The object contains many further configuration fields (colours, labels, options, switches); all of them are shown in the example below. The properties ending in `s` that are arrays (for example `rewardBrands`) hold related records and are always empty here. `rewardCountry`, `rewardPartnerOAuthClient` and `stackHolderUser` are always `null`. Most of these fields are internal partner configuration that you do not need; ignore them, and ignore any properties you do not recognise. For the look and feel of a partner use [Branding End Points](BrandingController-API-Documentation) rather than this endpoint.
+The object contains many further configuration fields (colours, labels, options, switches); all of them are shown in the example below. Only simple values are returned: related records (lists and nested objects such as `rewardBrands`, `rewardCountry` and `stackHolderUser`) are not included. The partner's API key and other internal or commercial values are never returned by this endpoint. Most of these fields are internal partner configuration that you do not need; ignore them, and ignore any properties you do not recognise. For the look and feel of a partner use [Branding End Points](BrandingController-API-Documentation) rather than this endpoint.
 
 **Example Request**:
 ```http
@@ -221,13 +221,12 @@ GET /api/Partner/example-partner/slug HTTP/1.1
 Host: your-api-domain.com
 ```
 
-**Example Response** (every property is returned; most are `null`, `false`, `0` or `[]` unless the partner has configured them):
+**Example Response** (every simple property is returned; most are `null`, `false`, `0` or `[]` unless the partner has configured them):
 ```json
 {
   "defaultBurnDownTimeForOneTimeCodes": 1,
   "getMorePointsOverrideUrl": null,
   "id": 123,
-  "apiKey": "{partner_api_key}",
   "appMode": null,
   "brandingButtonTextColor": null,
   "brandingFooterBack": null,
@@ -245,7 +244,6 @@ Host: your-api-domain.com
   "footerCopyright": null,
   "loginButtonColor": null,
   "logoUrl": "https://example.com/logo.png",
-  "memberBillingType": null,
   "memberFeeBasic": 0.5,
   "memberFeeBasicPlus": 0.5,
   "memberFeePremium": 0.5,
@@ -274,7 +272,6 @@ Host: your-api-domain.com
   "whiteLabelHeaderColor": null,
   "whiteLabelShowJoinNow": false,
   "onlyCheckEmailAddressOnNew": false,
-  "emailAddressFrom": null,
   "footerCopyrightLink": null,
   "slug": "example-partner",
   "brandingCategoriesLabel": null,
@@ -300,11 +297,8 @@ Host: your-api-domain.com
   "optionShowCategoriesInSideBar": false,
   "optionAllowShowProfilePopup": false,
   "aiSearchMode": 1,
-  "aiTemperature": 0.5,
-  "aiTopP": 0.5,
   "template": null,
   "templateDate": "2025-01-01T00:00:00Z",
-  "aiInstructions": null,
   "optionAllowAiSearching": false,
   "optionShouldShowRecomendationsFloat": false,
   "optionHideFavourites": false,
@@ -358,7 +352,6 @@ Host: your-api-domain.com
   "memberFeeBasicPlusPercent": 1,
   "memberFeePremiumPercent": 1,
   "memberFeePremiumPlusPercent": 1,
-  "subscriptionType": null,
   "brandingLoginBkgrdImageUrl": null,
   "brandingLoginBkgrdImageUrlM": null,
   "brandingLoginCaptionText": null,
@@ -394,23 +387,8 @@ Host: your-api-domain.com
   "getMorePointsText": null,
   "unlockText": null,
   "unlockConfirmationText": null,
-  "translationApiKey": null,
   "brandingCategoryMenuBackgroundColour": null,
   "brandingCategoryMenuForegroundColour": null,
-  "accountsSurveyresults": [],
-  "accountsUsers": [],
-  "accountsUsersurveys": [],
-  "notificationNotifications": [],
-  "orgUnits": [],
-  "paymentPayments": [],
-  "rewardBrands": [],
-  "rewardCarltonstorefronts": [],
-  "rewardPartnercategories": [],
-  "rewardPartnercategoryrewardsstandings": [],
-  "rewardPartnerfaqs": [],
-  "rewardPartnergiftcardauthications": [],
-  "rewardRewards": [],
-  "saml2SpIdentityprovider": [],
   "rewardPartnerOAuthClient": null,
   "rewardCountry": null,
   "pointsApiUrl": null,
@@ -434,17 +412,8 @@ Host: your-api-domain.com
   "optionShowHeroPauseButton": false,
   "optionHeroSlideTimeMs": 1,
   "optionNewBadgeDays": 1,
-  "xeroContactId": null,
-  "paymentOverdueDate": "2025-01-01T00:00:00Z",
-  "paymentOverDueClosureDays": 1,
-  "paymentOverDueClosureDate": "2025-01-01T00:00:00Z",
   "verificationEmailText": null,
-  "stackHolderUserId": null,
   "stackHolderUser": null,
-  "becameInactiveAt": "2025-01-01T00:00:00Z",
-  "inactiveReminder1SentAt": "2025-01-01T00:00:00Z",
-  "inactiveReminder2SentAt": "2025-01-01T00:00:00Z",
-  "inactiveReminder3SentAt": "2025-01-01T00:00:00Z",
   "hubAllowCompetitions": false,
   "hubAllowPoints": false,
   "hubAllowChallenges": false,

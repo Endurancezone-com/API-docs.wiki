@@ -163,7 +163,7 @@ Invoke-RestMethod -Uri "https://reporting.api.myezrewards.com/odata/Partners?`$e
 ## Available Endpoints
 
 ### Authentication (Requires API Key in `apikey` header):
-- `GET /api/authentication/partners` - Returns your own partner record (Id, name and API key), useful for checking that your API key is valid
+- `GET /api/authentication/partners` - Returns your own partner record (Id, name and the last four characters of your API key), useful for checking that your API key is valid
 - `GET /api/authentication/getauthtoken` - Generate JWT token
 
 ### OData Endpoints (Require Bearer token):

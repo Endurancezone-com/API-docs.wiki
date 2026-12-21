@@ -67,7 +67,7 @@ curl "https://reporting.api.myezrewards.com/api/authentication/partners" \
 
 ```json
 {
-  "partners": [ { "id": 123, "partnerName": "Your Organisation", "apiKey": "<your-api-key>" } ],
+  "partners": [ { "id": 123, "partnerName": "Your Organisation", "apiKeyHint": "f3a9" } ],
   "message": "Use your API key in the 'apikey' header to call /api/authentication/getauthtoken"
 }
 ```
@@ -77,7 +77,7 @@ curl "https://reporting.api.myezrewards.com/api/authentication/partners" \
 | `partners` | A list with one item, your own partner |
 | `partners[].id` | Your partner id (number) |
 | `partners[].partnerName` | Your organisation name |
-| `partners[].apiKey` | Your API key |
+| `partners[].apiKeyHint` | The last four characters of your API key, so you can tell which key you used. The full key is never returned |
 | `message` | A reminder of how to use your key |
 
 ## Errors
@@ -89,7 +89,7 @@ curl "https://reporting.api.myezrewards.com/api/authentication/partners" \
 ## Notes and gotchas
 
 - The header is named `apikey`. Upper or lower case in the key itself does not matter.
-- Treat the response of `partners` as sensitive because it contains your API key.
+- The response never contains your API key, only the last four characters.
 - A key you have just had changed or removed can keep working for a few hours because partner details are remembered briefly by the API.
 
 ## See also
